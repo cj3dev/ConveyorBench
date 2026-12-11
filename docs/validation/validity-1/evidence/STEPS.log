@@ -1,0 +1,21 @@
+2026-11-16T20:14:26Z start head=bb1db4ad585c5e63481e76cb1c48d46ffce5bbb1 cgroup=/user.slice/user-1000.slice/user@1000.service/app.slice/agent-builds
+2026-11-16T20:15:55Z draw exit=0
+2026-11-16T20:15:55Z eval ref_a begin
+2026-11-16T20:57:22Z eval ref_a exit=0
+2026-11-16T20:57:22Z eval ref_b begin
+2026-11-16T22:40:25Z eval ref_b exit=0
+2026-11-16T22:40:25Z eval noop begin
+2026-11-16T23:30:04Z eval noop exit=0
+2026-11-16T23:30:04Z eval naive begin
+2026-11-16T23:53:01Z eval naive exit=0
+2026-11-16T23:53:01Z eval safe_static begin
+2026-11-17T00:16:12Z eval safe_static exit=0
+2026-11-17T00:16:12Z eval trivial_all_stop begin
+2026-11-17T01:04:47Z eval trivial_all_stop exit=0
+2026-11-17T01:04:47Z eval trivial_nearest begin
+2026-11-17T01:45:57Z eval trivial_nearest exit=0
+2026-11-17T01:45:57Z eval trivial_random begin
+2026-11-17T02:14:41Z eval trivial_random exit=0
+2026-11-17T02:14:41Z eval trivial_recirculate begin
+2026-11-17T03:05:52Z eval trivial_recirculate exit=0
+2026-11-17T03:05:53Z verdict exit=1

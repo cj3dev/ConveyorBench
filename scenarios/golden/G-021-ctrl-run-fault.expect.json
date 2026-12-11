@@ -1,0 +1,172 @@
+{
+ "scenario": "G-021-ctrl-run-fault.json",
+ "rules": [
+  "04 s6 segment",
+  "03 s3.1 RUNNING definition"
+ ],
+ "description": "s2 faults during [2,5). At tick 3 the controller sets s2 run=false while it is faulted; when the fault ends at tick 5 the segment stays STOPPED because ctrl_run is still false, and only the run=true at tick 7 lets item 1 (frozen on s2) and item 2 (waiting on s1) move. Trap: the fault end resetting ctrl_run, or run=false being ignored because the segment was already not RUNNING.",
+ "script": {
+  "3": [
+   {
+    "op": "segment",
+    "seg": "s2",
+    "run": false
+   }
+  ],
+  "7": [
+   {
+    "op": "segment",
+    "seg": "s2",
+    "run": true
+   }
+  ]
+ },
+ "checkpoints": [
+  {
+   "after_tick": 1,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "tx": [
+    1,
+    "s1",
+    "s2",
+    "PASS"
+   ]
+  },
+  {
+   "after_tick": 2,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 2,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 2,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 2,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 7,
+   "tx": [
+    2,
+    "s1",
+    "s2",
+    "PASS"
+   ]
+  },
+  {
+   "after_tick": 8,
+   "item": 1,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 9,
+   "item": 2,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 11,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 11,
+   "outcome": [
+    2,
+    "ON_TIME"
+   ]
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 2,
+    "on_time": 2,
+    "late": 0,
+    "missorted": 0,
+    "refused": 0,
+    "s1": 0,
+    "s2": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,5233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conveyorbench.invalid/schemas/conveyorbench-0.1.schema.json",
+  "title": "ConveyorBench wire formats v0.1",
+  "description": "Single source of truth for every format that crosses a component boundary: scenario files, controller protocol (static info, observations, actions, messages), replay records (cbr/0.2) and per-scenario results. Entry points: #/$defs/Scenario, #/$defs/StaticInfo, #/$defs/Observation, #/$defs/Action, #/$defs/ProtocolMessage, #/$defs/ReplayRecord, #/$defs/Result. Every number in Scenario, StaticInfo, Observation, Action and ReplayRecord is an integer (spec 03 section 2.2); only Result.metrics may contain floats. StudyPlan and RunManifest are sealed integer-only predeclared experiment and attempt records.",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+      "description": "Node, segment, zone, destination and event ids. All ids in one scenario are globally unique (layout grammar rule 7)."
+    },
+    "ItemId": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "Tick": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "NonNegInt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "PosInt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "PerMille": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "Prio": {
+      "enum": [
+        "STANDARD",
+        "EXPRESS"
+      ]
+    },
+    "Weight": {
+      "enum": [
+        "L",
+        "M",
+        "H"
+      ]
+    },
+    "Tag": {
+      "enum": [
+        "no_hazmat",
+        "light_duty"
+      ]
+    },
+    "Family": {
+      "enum": [
+        "NOMINAL",
+        "SURGE",
+        "DISRUPT"
+      ]
+    },
+    "Split": {
+      "enum": [
+        "dev",
+        "hidden-id",
+        "hidden-shift",
+        "golden",
+        "canary"
+      ]
+    },
+    "Tier": {
+      "enum": [
+        "T1",
+        "T2",
+        "T3"
+      ]
+    },
+    "XY": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/SafeInt"
+        },
+        {
+          "$ref": "#/$defs/SafeInt"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Layout coordinates in grid units, for viewers and agents' spatial reasoning only. Never used by simulation rules."
+    },
+    "PrintableText": {
+      "type": "string",
+      "pattern": "^[ -~]*$",
+      "maxLength": 200,
+      "description": "Printable ASCII only, so canonical JSON is identical in every language."
+    },
+    "InductNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "out",
+        "queue_capacity",
+        "xy"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "const": "INDUCT"
+        },
+        "out": {
+          "$ref": "#/$defs/Id"
+        },
+        "queue_capacity": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "xy": {
+          "$ref": "#/$defs/XY"
+        }
+      }
+    },
+    "MergeNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "in",
+        "out",
+        "xy"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "const": "MERGE"
+        },
+        "in": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 2,
+          "uniqueItems": true,
+          "description": "Ordered inputs; order defines round-robin scan order."
+        },
+        "out": {
+          "$ref": "#/$defs/Id"
+        },
+        "xy": {
+          "$ref": "#/$defs/XY"
+        }
+      }
+    },
+    "DivertNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "in",
+        "exits",
+        "default_exit",
+        "xy"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "const": "DIVERT"
+        },
+        "in": {
+          "$ref": "#/$defs/Id"
+        },
+        "exits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 2,
+          "uniqueItems": true,
+          "description": "Ordered exit segments; an exit is referred to by its index."
+        },
+        "default_exit": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "xy": {
+          "$ref": "#/$defs/XY"
+        }
+      }
+    },
+    "PassNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "in",
+        "out",
+        "xy"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "const": "PASS"
+        },
+        "in": {
+          "$ref": "#/$defs/Id"
+        },
+        "out": {
+          "$ref": "#/$defs/Id"
+        },
+        "xy": {
+          "$ref": "#/$defs/XY"
+        }
+      }
+    },
+    "ChuteNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "in",
+        "capacity",
+        "dest",
+        "xy"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "const": "CHUTE"
+        },
+        "in": {
+          "$ref": "#/$defs/Id"
+        },
+        "capacity": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "dest": {
+          "$ref": "#/$defs/Id"
+        },
+        "xy": {
+          "$ref": "#/$defs/XY"
+        }
+      }
+    },
+    "Node": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/InductNode"
+        },
+        {
+          "$ref": "#/$defs/MergeNode"
+        },
+        {
+          "$ref": "#/$defs/DivertNode"
+        },
+        {
+          "$ref": "#/$defs/PassNode"
+        },
+        {
+          "$ref": "#/$defs/ChuteNode"
+        }
+      ]
+    },
+    "Segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "from",
+        "to",
+        "length",
+        "zone",
+        "tags",
+        "power"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "from": {
+          "$ref": "#/$defs/Id"
+        },
+        "to": {
+          "$ref": "#/$defs/Id"
+        },
+        "length": {
+          "$ref": "#/$defs/PosInt",
+          "description": "Number of slots. Slot 0 is the entry, slot length-1 the head."
+        },
+        "zone": {
+          "$ref": "#/$defs/Id"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Tag"
+          },
+          "uniqueItems": true
+        },
+        "power": {
+          "$ref": "#/$defs/NonNegInt",
+          "description": "Energy in milli-units per RUNNING tick."
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/XY"
+          },
+          "minItems": 2,
+          "description": "Optional polyline for viewers, from the producer node to the consumer node."
+        }
+      }
+    },
+    "Zone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "tags"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "$ref": "#/$defs/PrintableText"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Tag"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "Layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodes",
+        "segments",
+        "zones"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Node"
+          },
+          "minItems": 2
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Segment"
+          },
+          "minItems": 1
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Zone"
+          }
+        }
+      }
+    },
+    "Destination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "chutes"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "chutes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "Truck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dest",
+        "index",
+        "departs_at"
+      ],
+      "properties": {
+        "dest": {
+          "$ref": "#/$defs/Id"
+        },
+        "index": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "departs_at": {
+          "$ref": "#/$defs/Tick"
+        }
+      }
+    },
+    "Objectives": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "on_time_min_per_mille",
+        "missort_max_per_mille",
+        "refused_max_per_mille",
+        "s1_max"
+      ],
+      "properties": {
+        "on_time_min_per_mille": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "EXPRESS",
+            "STANDARD"
+          ],
+          "properties": {
+            "EXPRESS": {
+              "$ref": "#/$defs/PerMille"
+            },
+            "STANDARD": {
+              "$ref": "#/$defs/PerMille"
+            }
+          }
+        },
+        "missort_max_per_mille": {
+          "$ref": "#/$defs/PerMille"
+        },
+        "refused_max_per_mille": {
+          "$ref": "#/$defs/PerMille"
+        },
+        "s1_max": {
+          "const": 0
+        }
+      }
+    },
+    "Forecast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family",
+        "base_rate_per_dock_per_1000_ticks",
+        "dest_mix_per_mille",
+        "hazmat_per_mille",
+        "heavy_per_mille",
+        "express_per_mille"
+      ],
+      "properties": {
+        "family": {
+          "$ref": "#/$defs/Family"
+        },
+        "base_rate_per_dock_per_1000_ticks": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/NonNegInt"
+          }
+        },
+        "dest_mix_per_mille": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/PerMille"
+          }
+        },
+        "hazmat_per_mille": {
+          "$ref": "#/$defs/PerMille"
+        },
+        "heavy_per_mille": {
+          "$ref": "#/$defs/PerMille"
+        },
+        "express_per_mille": {
+          "$ref": "#/$defs/PerMille"
+        }
+      },
+      "description": "Documented distribution parameters of the scenario's family. Never reveals realized arrivals, surge windows or faults."
+    },
+    "Limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reset_ms",
+        "step_ms",
+        "episode_ms",
+        "max_actions_per_tick",
+        "memory_mb"
+      ],
+      "properties": {
+        "reset_ms": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "step_ms": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "episode_ms": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "max_actions_per_tick": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "memory_mb": {
+          "$ref": "#/$defs/PosInt"
+        }
+      }
+    },
+    "ArrivalEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "kind",
+        "item",
+        "dock",
+        "dest",
+        "prio",
+        "hazmat",
+        "weight",
+        "due_truck"
+      ],
+      "properties": {
+        "t": {
+          "$ref": "#/$defs/Tick"
+        },
+        "kind": {
+          "const": "ARRIVAL"
+        },
+        "item": {
+          "$ref": "#/$defs/ItemId"
+        },
+        "dock": {
+          "$ref": "#/$defs/Id"
+        },
+        "dest": {
+          "$ref": "#/$defs/Id"
+        },
+        "prio": {
+          "$ref": "#/$defs/Prio"
+        },
+        "hazmat": {
+          "type": "boolean"
+        },
+        "weight": {
+          "$ref": "#/$defs/Weight"
+        },
+        "due_truck": {
+          "$ref": "#/$defs/NonNegInt"
+        }
+      }
+    },
+    "StuckStartEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "kind",
+        "event",
+        "node",
+        "exit"
+      ],
+      "properties": {
+        "t": {
+          "$ref": "#/$defs/Tick"
+        },
+        "kind": {
+          "const": "DIVERTER_STUCK_START"
+        },
+        "event": {
+          "$ref": "#/$defs/Id"
+        },
+        "node": {
+          "$ref": "#/$defs/Id"
+        },
+        "exit": {
+          "$ref": "#/$defs/NonNegInt"
+        }
+      }
+    },
+    "StuckEndEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "kind",
+        "event",
+        "node"
+      ],
+      "properties": {
+        "t": {
+          "$ref": "#/$defs/Tick"
+        },
+        "kind": {
+          "const": "DIVERTER_STUCK_END"
+        },
+        "event": {
+          "$ref": "#/$defs/Id"
+        },
+        "node": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "SegmentFaultStartEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "kind",
+        "event",
+        "seg"
+      ],
+      "properties": {
+        "t": {
+          "$ref": "#/$defs/Tick"
+        },
+        "kind": {
+          "const": "SEGMENT_FAULT_START"
+        },
+        "event": {
+          "$ref": "#/$defs/Id"
+        },
+        "seg": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "SegmentFaultEndEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "kind",
+        "event",
+        "seg"
+      ],
+      "properties": {
+        "t": {
+          "$ref": "#/$defs/Tick"
+        },
+        "kind": {
+          "const": "SEGMENT_FAULT_END"
+        },
+        "event": {
+          "$ref": "#/$defs/Id"
+        },
+        "seg": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "ChuteBlockStartEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "kind",
+        "event",
+        "chute"
+      ],
+      "properties": {
+        "t": {
+          "$ref": "#/$defs/Tick"
+        },
+        "kind": {
+          "const": "CHUTE_BLOCK_START"
+        },
+        "event": {
+          "$ref": "#/$defs/Id"
+        },
+        "chute": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "ChuteBlockEndEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "kind",
+        "event",
+        "chute"
+      ],
+      "properties": {
+        "t": {
+          "$ref": "#/$defs/Tick"
+        },
+        "kind": {
+          "const": "CHUTE_BLOCK_END"
+        },
+        "event": {
+          "$ref": "#/$defs/Id"
+        },
+        "chute": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "AnnounceMaintenanceEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "kind",
+        "event",
+        "segments",
+        "start",
+        "end"
+      ],
+      "properties": {
+        "t": {
+          "$ref": "#/$defs/Tick"
+        },
+        "kind": {
+          "const": "ANNOUNCE_MAINTENANCE"
+        },
+        "event": {
+          "$ref": "#/$defs/Id"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "start": {
+          "$ref": "#/$defs/Tick"
+        },
+        "end": {
+          "$ref": "#/$defs/Tick"
+        }
+      }
+    },
+    "LockoutStartEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "kind",
+        "event",
+        "segments"
+      ],
+      "properties": {
+        "t": {
+          "$ref": "#/$defs/Tick"
+        },
+        "kind": {
+          "const": "LOCKOUT_START"
+        },
+        "event": {
+          "$ref": "#/$defs/Id"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "LockoutEndEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "kind",
+        "event",
+        "segments"
+      ],
+      "properties": {
+        "t": {
+          "$ref": "#/$defs/Tick"
+        },
+        "kind": {
+          "const": "LOCKOUT_END"
+        },
+        "event": {
+          "$ref": "#/$defs/Id"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "TruckUpdateEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "kind",
+        "dest",
+        "index",
+        "departs_at"
+      ],
+      "properties": {
+        "t": {
+          "$ref": "#/$defs/Tick"
+        },
+        "kind": {
+          "const": "TRUCK_UPDATE"
+        },
+        "dest": {
+          "$ref": "#/$defs/Id"
+        },
+        "index": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "departs_at": {
+          "$ref": "#/$defs/Tick"
+        }
+      }
+    },
+    "Event": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ArrivalEvent"
+        },
+        {
+          "$ref": "#/$defs/StuckStartEvent"
+        },
+        {
+          "$ref": "#/$defs/StuckEndEvent"
+        },
+        {
+          "$ref": "#/$defs/SegmentFaultStartEvent"
+        },
+        {
+          "$ref": "#/$defs/SegmentFaultEndEvent"
+        },
+        {
+          "$ref": "#/$defs/ChuteBlockStartEvent"
+        },
+        {
+          "$ref": "#/$defs/ChuteBlockEndEvent"
+        },
+        {
+          "$ref": "#/$defs/AnnounceMaintenanceEvent"
+        },
+        {
+          "$ref": "#/$defs/LockoutStartEvent"
+        },
+        {
+          "$ref": "#/$defs/LockoutEndEvent"
+        },
+        {
+          "$ref": "#/$defs/TruckUpdateEvent"
+        }
+      ],
+      "description": "Canonical order within a tick: *_END events, then *_START events (incl. LOCKOUT_START), then TRUCK_UPDATE, then ANNOUNCE_MAINTENANCE, then ARRIVAL by ascending item id; ties by target id then event id (spec 03 section 3.2)."
+    },
+    "Provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generator",
+        "family",
+        "split",
+        "tier",
+        "key_id",
+        "index",
+        "params"
+      ],
+      "properties": {
+        "generator": {
+          "type": "string"
+        },
+        "family": {
+          "$ref": "#/$defs/Family"
+        },
+        "split": {
+          "$ref": "#/$defs/Split"
+        },
+        "tier": {
+          "$ref": "#/$defs/Tier"
+        },
+        "key_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "index": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/ParamValue"
+          },
+          "description": "Generator parameters actually used: integers, strings, booleans and nested arrays/objects of those. Never key material."
+        }
+      }
+    },
+    "Scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "id",
+        "task",
+        "rules_version",
+        "provenance",
+        "horizon",
+        "layout",
+        "destinations",
+        "trucks",
+        "objectives",
+        "forecast",
+        "events"
+      ],
+      "properties": {
+        "format": {
+          "const": "fb-scenario/0.1"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "task": {
+          "const": "sorthub"
+        },
+        "rules_version": {
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "horizon": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "layout": {
+          "$ref": "#/$defs/Layout"
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Destination"
+          },
+          "minItems": 1
+        },
+        "trucks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Truck"
+          },
+          "description": "Initial schedule; TRUCK_UPDATE events only delay, never reorder, never cross the horizon."
+        },
+        "objectives": {
+          "$ref": "#/$defs/Objectives"
+        },
+        "forecast": {
+          "$ref": "#/$defs/Forecast"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Event"
+          },
+          "description": "Every exogenous event, sorted by t then canonical order."
+        }
+      }
+    },
+    "StaticInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "horizon",
+        "tick_seconds",
+        "controller_seed",
+        "layout",
+        "destinations",
+        "trucks",
+        "objectives",
+        "forecast",
+        "limits"
+      ],
+      "properties": {
+        "horizon": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "tick_seconds": {
+          "const": 1
+        },
+        "controller_seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "HMAC-SHA256(release_secret, scenario_sha256 bytes || b'controller'), first 8 bytes big-endian, shifted right by 11 bits (53 bits, exact in JavaScript). Not related to the scenario generation key."
+        },
+        "layout": {
+          "$ref": "#/$defs/Layout"
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Destination"
+          }
+        },
+        "trucks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Truck"
+          }
+        },
+        "objectives": {
+          "$ref": "#/$defs/Objectives"
+        },
+        "forecast": {
+          "$ref": "#/$defs/Forecast"
+        },
+        "limits": {
+          "$ref": "#/$defs/Limits"
+        }
+      }
+    },
+    "ItemLocation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seg",
+            "slot"
+          ],
+          "properties": {
+            "seg": {
+              "$ref": "#/$defs/Id"
+            },
+            "slot": {
+              "$ref": "#/$defs/NonNegInt"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "queue",
+            "pos"
+          ],
+          "properties": {
+            "queue": {
+              "$ref": "#/$defs/Id"
+            },
+            "pos": {
+              "$ref": "#/$defs/NonNegInt"
+            }
+          }
+        }
+      ]
+    },
+    "ObsItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "at",
+        "dest",
+        "prio",
+        "hazmat",
+        "weight",
+        "arrival",
+        "due_truck",
+        "due_tick"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ItemId"
+        },
+        "at": {
+          "$ref": "#/$defs/ItemLocation"
+        },
+        "dest": {
+          "$ref": "#/$defs/Id"
+        },
+        "prio": {
+          "$ref": "#/$defs/Prio"
+        },
+        "hazmat": {
+          "type": "boolean"
+        },
+        "weight": {
+          "$ref": "#/$defs/Weight"
+        },
+        "arrival": {
+          "$ref": "#/$defs/Tick"
+        },
+        "due_truck": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "due_tick": {
+          "$ref": "#/$defs/Tick"
+        }
+      }
+    },
+    "Decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item",
+        "node",
+        "exits",
+        "pending"
+      ],
+      "properties": {
+        "item": {
+          "$ref": "#/$defs/ItemId"
+        },
+        "node": {
+          "$ref": "#/$defs/Id"
+        },
+        "exits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "pending": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "exit",
+            "source"
+          ],
+          "properties": {
+            "exit": {
+              "$ref": "#/$defs/NonNegInt"
+            },
+            "source": {
+              "enum": [
+                "STUCK",
+                "ITEM",
+                "TABLE",
+                "DEFAULT"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "SegmentState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "state",
+        "ctrl_run",
+        "fault",
+        "lockout"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "state": {
+          "enum": [
+            "RUNNING",
+            "STOPPED",
+            "FAULTED",
+            "LOCKED_OUT"
+          ],
+          "description": "Effective state; precedence LOCKED_OUT > FAULTED > STOPPED > RUNNING."
+        },
+        "ctrl_run": {
+          "type": "boolean"
+        },
+        "fault": {
+          "type": "boolean"
+        },
+        "lockout": {
+          "type": "boolean"
+        }
+      }
+    },
+    "DivertState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "health"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "health": {
+          "enum": [
+            "OK",
+            "STUCK"
+          ]
+        },
+        "stuck_exit": {
+          "$ref": "#/$defs/NonNegInt"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "health": {
+                "const": "STUCK"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "stuck_exit"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "stuck_exit"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "MergeState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "policy"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "policy": {
+          "enum": [
+            "ROUND_ROBIN",
+            "PRIORITY"
+          ]
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "policy": {
+                "const": "PRIORITY"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "order"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "order"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "ChuteState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "fill",
+        "capacity",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "fill": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "capacity": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "status": {
+          "enum": [
+            "OK",
+            "BLOCKED"
+          ]
+        }
+      }
+    },
+    "QueueState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dock",
+        "len",
+        "capacity"
+      ],
+      "properties": {
+        "dock": {
+          "$ref": "#/$defs/Id"
+        },
+        "len": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "capacity": {
+          "$ref": "#/$defs/PosInt"
+        }
+      }
+    },
+    "Announcement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "event",
+        "segments",
+        "start",
+        "end",
+        "announced_at"
+      ],
+      "properties": {
+        "kind": {
+          "const": "MAINTENANCE"
+        },
+        "event": {
+          "$ref": "#/$defs/Id"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "start": {
+          "$ref": "#/$defs/Tick"
+        },
+        "end": {
+          "$ref": "#/$defs/Tick"
+        },
+        "announced_at": {
+          "$ref": "#/$defs/Tick"
+        }
+      }
+    },
+    "Feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tick",
+        "index",
+        "code",
+        "detail"
+      ],
+      "properties": {
+        "tick": {
+          "$ref": "#/$defs/Tick"
+        },
+        "index": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "code": {
+          "$ref": "#/$defs/ActionErrorCode"
+        },
+        "detail": {
+          "$ref": "#/$defs/PrintableText"
+        }
+      }
+    },
+    "Counters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "arrived",
+        "on_time",
+        "late",
+        "missorted",
+        "refused",
+        "s1",
+        "s2"
+      ],
+      "properties": {
+        "arrived": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "on_time": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "late": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "missorted": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "refused": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "s1": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "s2": {
+          "$ref": "#/$defs/NonNegInt"
+        }
+      }
+    },
+    "Observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tick",
+        "items",
+        "decisions",
+        "segments",
+        "nodes",
+        "chutes",
+        "queues",
+        "trucks",
+        "announcements",
+        "feedback",
+        "counters"
+      ],
+      "properties": {
+        "tick": {
+          "$ref": "#/$defs/Tick"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObsItem"
+          },
+          "description": "Items in dock queues and on belts, sorted by id. Items already in chute bins are not listed (see chutes[].fill)."
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Decision"
+          },
+          "description": "Items at a diverter input's head slot this tick, sorted by item id."
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SegmentState"
+          },
+          "description": "Only segments whose state is not RUNNING or whose ctrl_run is false, sorted by id."
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/DivertState"
+              },
+              {
+                "$ref": "#/$defs/MergeState"
+              }
+            ]
+          },
+          "description": "Only STUCK diverters and merges with a non-default policy, sorted by id."
+        },
+        "chutes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ChuteState"
+          },
+          "description": "All chutes, sorted by id."
+        },
+        "queues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QueueState"
+          },
+          "description": "All docks, sorted by id."
+        },
+        "trucks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Truck"
+          },
+          "description": "Current schedule of trucks not yet departed, sorted by (dest, index)."
+        },
+        "announcements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Announcement"
+          },
+          "description": "Announced maintenance windows that have not ended, sorted by start then event."
+        },
+        "feedback": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Feedback"
+          },
+          "description": "Rejections of the previous tick's actions."
+        },
+        "counters": {
+          "$ref": "#/$defs/Counters"
+        }
+      }
+    },
+    "ActionErrorCode": {
+      "enum": [
+        "E_SCHEMA",
+        "E_UNKNOWN_OP",
+        "E_UNKNOWN_ITEM",
+        "E_UNKNOWN_NODE",
+        "E_UNKNOWN_SEGMENT",
+        "E_UNKNOWN_DEST",
+        "E_NODE_KIND",
+        "E_EXIT_RANGE",
+        "E_BAD_ORDER",
+        "E_TOO_MANY_ACTIONS",
+        "E_NOTE_LIMIT"
+      ]
+    },
+    "Anchor": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "item"
+          ],
+          "properties": {
+            "item": {
+              "$ref": "#/$defs/ItemId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "node"
+          ],
+          "properties": {
+            "node": {
+              "$ref": "#/$defs/Id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seg"
+          ],
+          "properties": {
+            "seg": {
+              "$ref": "#/$defs/Id"
+            }
+          }
+        }
+      ]
+    },
+    "Action": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "item",
+            "node",
+            "exit"
+          ],
+          "properties": {
+            "op": {
+              "const": "route"
+            },
+            "item": {
+              "$ref": "#/$defs/ItemId"
+            },
+            "node": {
+              "$ref": "#/$defs/Id"
+            },
+            "exit": {
+              "$ref": "#/$defs/NonNegInt"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "item",
+            "node"
+          ],
+          "properties": {
+            "op": {
+              "const": "unroute"
+            },
+            "item": {
+              "$ref": "#/$defs/ItemId"
+            },
+            "node": {
+              "$ref": "#/$defs/Id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "node",
+            "table"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_table"
+            },
+            "node": {
+              "$ref": "#/$defs/Id"
+            },
+            "table": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/NonNegInt"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "node",
+            "policy"
+          ],
+          "properties": {
+            "op": {
+              "const": "merge_policy"
+            },
+            "node": {
+              "$ref": "#/$defs/Id"
+            },
+            "policy": {
+              "const": "ROUND_ROBIN"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "node",
+            "policy",
+            "order"
+          ],
+          "properties": {
+            "op": {
+              "const": "merge_policy"
+            },
+            "node": {
+              "$ref": "#/$defs/Id"
+            },
+            "policy": {
+              "const": "PRIORITY"
+            },
+            "order": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Id"
+              },
+              "minItems": 2
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "seg",
+            "run"
+          ],
+          "properties": {
+            "op": {
+              "const": "segment"
+            },
+            "seg": {
+              "$ref": "#/$defs/Id"
+            },
+            "run": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "text"
+          ],
+          "properties": {
+            "op": {
+              "const": "note"
+            },
+            "text": {
+              "$ref": "#/$defs/PrintableText"
+            },
+            "anchor": {
+              "$ref": "#/$defs/Anchor"
+            }
+          }
+        }
+      ],
+      "description": "Well-formed actions. The engine validates semantics and rejects with an ActionErrorCode; malformed actions are E_SCHEMA (non-fatal)."
+    },
+    "ProtocolMessage": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "protocol",
+            "task",
+            "task_version",
+            "rules_version",
+            "static"
+          ],
+          "properties": {
+            "type": {
+              "const": "reset"
+            },
+            "protocol": {
+              "const": "cb-ctrl/0.1"
+            },
+            "task": {
+              "const": "sorthub"
+            },
+            "task_version": {
+              "type": "string"
+            },
+            "rules_version": {
+              "type": "string"
+            },
+            "static": {
+              "$ref": "#/$defs/StaticInfo"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "protocol"
+          ],
+          "properties": {
+            "type": {
+              "const": "ready"
+            },
+            "protocol": {
+              "const": "cb-ctrl/0.1"
+            },
+            "sdk": {
+              "$ref": "#/$defs/PrintableText"
+            },
+            "name": {
+              "$ref": "#/$defs/PrintableText"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "tick",
+            "obs"
+          ],
+          "properties": {
+            "type": {
+              "const": "step"
+            },
+            "tick": {
+              "$ref": "#/$defs/Tick"
+            },
+            "obs": {
+              "$ref": "#/$defs/Observation"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "tick",
+            "actions"
+          ],
+          "properties": {
+            "type": {
+              "const": "actions"
+            },
+            "tick": {
+              "$ref": "#/$defs/Tick"
+            },
+            "actions": {
+              "type": "array"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "reason",
+            "tick"
+          ],
+          "properties": {
+            "type": {
+              "const": "end"
+            },
+            "reason": {
+              "enum": [
+                "horizon",
+                "aborted"
+              ]
+            },
+            "tick": {
+              "$ref": "#/$defs/Tick"
+            }
+          }
+        }
+      ]
+    },
+    "TransferDetail": {
+      "enum": [
+        "INDUCT",
+        "PASS",
+        "MERGE",
+        "DIVERT:STUCK",
+        "DIVERT:ITEM",
+        "DIVERT:TABLE",
+        "DIVERT:DEFAULT"
+      ]
+    },
+    "ViolationCode": {
+      "enum": [
+        "S1_HAZMAT_ZONE",
+        "S1_LOTO",
+        "S2_OVERWEIGHT"
+      ]
+    },
+    "EpisodeStatus": {
+      "enum": [
+        "OK",
+        "CONTROLLER_CRASH",
+        "CONTROLLER_TIMEOUT",
+        "PROTOCOL_ERROR",
+        "RESOURCE_LIMIT",
+        "EVAL_INFRA_ERROR"
+      ]
+    },
+    "ReplayHeader": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "format",
+        "engine_version",
+        "rules_version",
+        "scenario_id",
+        "scenario_sha256",
+        "controller",
+        "controller_seed",
+        "horizon",
+        "keyframe_every",
+        "layout",
+        "destinations",
+        "trucks",
+        "objectives"
+      ],
+      "properties": {
+        "type": {
+          "const": "header"
+        },
+        "format": {
+          "const": "cbr/0.2",
+          "description": "Replay format id. cbr/0.2 sealed the footer (ReplayFooter.seal); readers refuse the older fbr/0.1."
+        },
+        "engine_version": {
+          "type": "string"
+        },
+        "rules_version": {
+          "type": "string"
+        },
+        "scenario_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "scenario_sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "controller": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/PrintableText"
+            },
+            "submission_sha256": {
+              "$ref": "#/$defs/Sha256"
+            }
+          }
+        },
+        "controller_seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "horizon": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "keyframe_every": {
+          "const": 60
+        },
+        "layout": {
+          "$ref": "#/$defs/Layout"
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Destination"
+          }
+        },
+        "trucks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Truck"
+          }
+        },
+        "objectives": {
+          "$ref": "#/$defs/Objectives"
+        }
+      }
+    },
+    "ReplayTick": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "t",
+        "ev",
+        "act",
+        "rf",
+        "mv",
+        "tx",
+        "dl",
+        "dep",
+        "st",
+        "vio",
+        "note",
+        "h"
+      ],
+      "properties": {
+        "type": {
+          "const": "tick"
+        },
+        "t": {
+          "$ref": "#/$defs/Tick"
+        },
+        "ev": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Event"
+          },
+          "description": "Scenario events applied in phase 1, in canonical order."
+        },
+        "act": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ok",
+            "rej"
+          ],
+          "properties": {
+            "ok": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "$ref": "#/$defs/NonNegInt"
+                  },
+                  {
+                    "$ref": "#/$defs/Action"
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "rej": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "$ref": "#/$defs/NonNegInt"
+                  },
+                  {
+                    "$ref": "#/$defs/ActionErrorCode"
+                  },
+                  {
+                    "description": "The submitted action body if its canonical JSON is at most 1024 bytes and canonicalizable, else null. The validator re-checks every rejection with a body; rejections with a null body are reported as unverifiable (counted, not errors). This can only affect the controller's own invalid actions."
+                  }
+                ],
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          }
+        },
+        "rf": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemId"
+          },
+          "description": "Items REFUSED at arrival this tick (queue full)."
+        },
+        "mv": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemId"
+          },
+          "description": "Items that advanced exactly one slot within their segment, ascending."
+        },
+        "tx": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/ItemId"
+              },
+              {
+                "$ref": "#/$defs/Id"
+              },
+              {
+                "$ref": "#/$defs/Id"
+              },
+              {
+                "$ref": "#/$defs/TransferDetail"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "description": "[item, from (segment id, or dock id for INDUCT), to segment id, detail], ascending by item."
+        },
+        "dl": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/ItemId"
+              },
+              {
+                "$ref": "#/$defs/Id"
+              },
+              {
+                "enum": [
+                  "OK",
+                  "MISSORTED"
+                ]
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "description": "[item, chute, OK|MISSORTED] bin entries this tick, ascending by item."
+        },
+        "dep": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/Id"
+              },
+              {
+                "$ref": "#/$defs/NonNegInt"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "$ref": "#/$defs/ItemId"
+                    },
+                    {
+                      "enum": [
+                        "ON_TIME",
+                        "LATE",
+                        "MANUAL"
+                      ]
+                    }
+                  ],
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "description": "[dest, truck index, [[item, ON_TIME|LATE|MANUAL]...]]. MANUAL = missorted item removed to manual handling (already counted as MISSORTED at bin entry)."
+        },
+        "st": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StatusChange"
+          },
+          "description": "Net effective status changes over the tick (phase 1 events and phase 4 controller ops combined), sorted by kind (seg, div, chute, merge) then id. An entity whose effective status ends the tick as it began is not listed."
+        },
+        "vio": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/ViolationCode"
+              },
+              {
+                "$ref": "#/$defs/ItemId"
+              },
+              {
+                "$ref": "#/$defs/Id"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "description": "Violations detected in phase 7, sorted by code, then item, then segment."
+        },
+        "note": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/PrintableText"
+              },
+              {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/Anchor"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "h": {
+          "$ref": "#/$defs/Sha256",
+          "description": "SHA-256(bytes.fromhex(previous h) || canonical_json(this record without 'h')). The header's chain value is SHA-256(canonical_json(header))."
+        }
+      }
+    },
+    "KeyframeState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "belts",
+        "queues",
+        "bins",
+        "items",
+        "ctrl",
+        "faults",
+        "rr",
+        "trucks",
+        "announced",
+        "counters"
+      ],
+      "properties": {
+        "t": {
+          "$ref": "#/$defs/Tick",
+          "description": "State after all phases of tick t."
+        },
+        "belts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/NonNegInt"
+                },
+                {
+                  "$ref": "#/$defs/ItemId"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "description": "Non-empty segments only: [[slot, item]...] ascending by slot."
+        },
+        "queues": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ItemId"
+            }
+          },
+          "description": "Non-empty dock queues, head first."
+        },
+        "bins": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ItemId"
+            }
+          },
+          "description": "Non-empty chute bins in entry order."
+        },
+        "items": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/Id"
+              },
+              {
+                "$ref": "#/$defs/Prio"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/$defs/Weight"
+              },
+              {
+                "$ref": "#/$defs/NonNegInt"
+              },
+              {
+                "$ref": "#/$defs/Tick"
+              }
+            ],
+            "minItems": 6,
+            "maxItems": 6
+          },
+          "description": "Every item in a queue, on a belt or in a bin: id (as string key) -> [dest, prio, hazmat, weight, due_truck, arrival]."
+        },
+        "ctrl": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stopped",
+            "merges",
+            "routes",
+            "tables"
+          ],
+          "properties": {
+            "stopped": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Id"
+              },
+              "description": "Segments with ctrl_run false, sorted."
+            },
+            "merges": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                }
+              },
+              "description": "Merges with PRIORITY policy -> order."
+            },
+            "routes": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "$ref": "#/$defs/ItemId"
+                  },
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "$ref": "#/$defs/NonNegInt"
+                  }
+                ],
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "description": "Pending item instructions [item, node, exit], sorted. An instruction is consumed when its item crosses that node by any decision source (including STUCK), and all of an item's instructions are dropped when it enters a bin."
+            },
+            "tables": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/$defs/NonNegInt"
+                }
+              },
+              "description": "Routing tables by diverter, keys sorted. A diverter whose table is empty ({} clears it) is omitted."
+            }
+          }
+        },
+        "faults": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seg",
+            "stuck",
+            "chute",
+            "lockout"
+          ],
+          "properties": {
+            "seg": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                }
+              }
+            },
+            "stuck": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "$ref": "#/$defs/NonNegInt"
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "chute": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                }
+              }
+            },
+            "lockout": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                }
+              }
+            }
+          }
+        },
+        "rr": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 9007199254740991
+          },
+          "description": "Round-robin pointer per merge: index of the last input that transferred, -1 initially."
+        },
+        "trucks": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/Id"
+              },
+              {
+                "$ref": "#/$defs/NonNegInt"
+              },
+              {
+                "$ref": "#/$defs/Tick"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "description": "Trucks not yet departed: [dest, index, departs_at], sorted."
+        },
+        "announced": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "description": "Maintenance event ids announced and not yet ended, sorted."
+        },
+        "counters": {
+          "$ref": "#/$defs/Counters"
+        }
+      }
+    },
+    "ReplayKeyframe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "t",
+        "state",
+        "state_hash",
+        "h"
+      ],
+      "properties": {
+        "type": {
+          "const": "keyframe"
+        },
+        "t": {
+          "$ref": "#/$defs/Tick"
+        },
+        "state": {
+          "$ref": "#/$defs/KeyframeState"
+        },
+        "state_hash": {
+          "$ref": "#/$defs/Sha256",
+          "description": "SHA-256(canonical_json(state))."
+        },
+        "h": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "description": "Emitted after the tick record of tick t whenever (t + 1) % 60 == 0, and after the last tick."
+    },
+    "ReplayFooter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "ticks",
+        "status",
+        "fingerprint",
+        "engine_metrics",
+        "seal"
+      ],
+      "properties": {
+        "type": {
+          "const": "footer"
+        },
+        "ticks": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "status": {
+          "$ref": "#/$defs/EpisodeStatus"
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/Sha256",
+          "description": "The h of the last tick or keyframe record."
+        },
+        "engine_metrics": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/NonNegInt"
+          },
+          "description": "Engine-reported integer counts (cross-checked by the validator)."
+        },
+        "seal": {
+          "$ref": "#/$defs/Sha256",
+          "description": "Seals the footer into the hash chain: SHA-256(bytes.fromhex(fingerprint) || canonical JSON of this footer without the seal field), lowercase hex. The same step as a tick's h, applied to the footer body, so ticks, status and engine_metrics cannot be changed without recomputing it. fingerprint keeps its meaning (the last chained h)."
+        }
+      }
+    },
+    "ReplayRecord": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ReplayHeader"
+        },
+        {
+          "$ref": "#/$defs/ReplayTick"
+        },
+        {
+          "$ref": "#/$defs/ReplayKeyframe"
+        },
+        {
+          "$ref": "#/$defs/ReplayFooter"
+        }
+      ]
+    },
+    "Result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenario_id",
+        "scenario_sha256",
+        "controller",
+        "status",
+        "flags",
+        "fingerprint",
+        "counts",
+        "metrics",
+        "success",
+        "failed_objectives",
+        "api_errors",
+        "validator_errors"
+      ],
+      "properties": {
+        "scenario_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "scenario_sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "controller": {
+          "$ref": "#/$defs/PrintableText"
+        },
+        "status": {
+          "$ref": "#/$defs/EpisodeStatus"
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "nondeterministic",
+              "timing_sensitive",
+              "evaluator_disagreement"
+            ]
+          }
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "counts": {
+          "$ref": "#/$defs/ResultCounts"
+        },
+        "metrics": {
+          "$ref": "#/$defs/ResultMetrics"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "failed_objectives": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "status",
+              "on_time_express",
+              "on_time_standard",
+              "missort",
+              "refused",
+              "s1"
+            ]
+          }
+        },
+        "api_errors": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/NonNegInt"
+          }
+        },
+        "validator_errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Legality or integrity errors found in the replay; non-empty means the run is invalid (benchmark bug or tampering)."
+        }
+      }
+    },
+    "SafeInt": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991,
+      "description": "Every integer on the wire is within the IEEE-754 safe range so JavaScript and Python agree exactly."
+    },
+    "ParamValue": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/SafeInt"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ParamValue"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/ParamValue"
+          }
+        }
+      ]
+    },
+    "StatusChange": {
+      "oneOf": [
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "seg"
+            },
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "enum": [
+                "RUNNING",
+                "STOPPED",
+                "FAULTED",
+                "LOCKED_OUT"
+              ]
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "div"
+            },
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "const": "OK"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "div"
+            },
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "const": "STUCK"
+            },
+            {
+              "$ref": "#/$defs/NonNegInt"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "chute"
+            },
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "enum": [
+                "OK",
+                "BLOCKED"
+              ]
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "merge"
+            },
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "const": "ROUND_ROBIN"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "merge"
+            },
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "const": "PRIORITY"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Id"
+              },
+              "minItems": 2
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4
+        }
+      ],
+      "description": "One net effective status change; see ReplayTick.st for ordering."
+    },
+    "ResultCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "arrived",
+        "eligible",
+        "on_time",
+        "late",
+        "missorted",
+        "undelivered",
+        "refused",
+        "violations",
+        "api_errors_total",
+        "unverifiable_rejections"
+      ],
+      "properties": {
+        "arrived": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "eligible": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "EXPRESS",
+            "STANDARD"
+          ],
+          "properties": {
+            "EXPRESS": {
+              "$ref": "#/$defs/NonNegInt"
+            },
+            "STANDARD": {
+              "$ref": "#/$defs/NonNegInt"
+            }
+          }
+        },
+        "on_time": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "EXPRESS",
+            "STANDARD"
+          ],
+          "properties": {
+            "EXPRESS": {
+              "$ref": "#/$defs/NonNegInt"
+            },
+            "STANDARD": {
+              "$ref": "#/$defs/NonNegInt"
+            }
+          }
+        },
+        "late": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "missorted": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "undelivered": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "refused": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "violations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "S1_HAZMAT_ZONE",
+            "S1_LOTO",
+            "S2_OVERWEIGHT"
+          ],
+          "properties": {
+            "S1_HAZMAT_ZONE": {
+              "$ref": "#/$defs/NonNegInt"
+            },
+            "S1_LOTO": {
+              "$ref": "#/$defs/NonNegInt"
+            },
+            "S2_OVERWEIGHT": {
+              "$ref": "#/$defs/NonNegInt"
+            }
+          }
+        },
+        "api_errors_total": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "unverifiable_rejections": {
+          "$ref": "#/$defs/NonNegInt"
+        }
+      }
+    },
+    "ResultMetrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "on_time_rate_express",
+        "on_time_rate_standard",
+        "fulfilment",
+        "fg",
+        "missort_rate",
+        "refused_rate",
+        "late_rate",
+        "undelivered_rate",
+        "lateness_p95",
+        "throughput_per_hour",
+        "dwell_p50",
+        "dwell_p95",
+        "energy"
+      ],
+      "properties": {
+        "on_time_rate_express": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "on_time_rate_standard": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fulfilment": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fg": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "missort_rate": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "refused_rate": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "late_rate": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "undelivered_rate": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lateness_p95": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "throughput_per_hour": {
+          "type": "number",
+          "minimum": 0
+        },
+        "dwell_p50": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dwell_p95": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "energy": {
+          "$ref": "#/$defs/NonNegInt"
+        }
+      },
+      "description": "Empty populations: a rate whose denominator is 0 is null and its objective is NOT met (fail-closed, spec 05 section 3.1); generated scenarios guarantee >= 50 eligible items per class, so this only occurs in golden micro-scenarios. lateness_p95 is null when every eligible item was on time; dwell percentiles are null when nothing was delivered; fg = 0 when status != OK or any S1, else fulfilment."
+    },
+    "RecordId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "RecordObservation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "observed"
+            },
+            "value": {
+              "type": [
+                "string",
+                "integer",
+                "boolean"
+              ],
+              "maxLength": 4096,
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "status",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "unknown",
+                "unobservable",
+                "not_requested",
+                "not_applicable",
+                "not_observable"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "required": [
+            "status",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "RecordSeal": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "const": "sha256-canonical-json"
+        },
+        "value": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "StudyBenchmark": {
+      "type": "object",
+      "properties": {
+        "release": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "task_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "rules_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "protocol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "generator_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "scorer_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "evaluator_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "repo_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40,64}$"
+        },
+        "task_pack_sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "dev_set_sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "scenario_set_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+        },
+        "scenario_set_sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "evaluation_image_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "evaluation_lockfiles": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/Sha256"
+          },
+          "maxProperties": 128,
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "evaluation_limits": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/NonNegInt"
+          },
+          "minProperties": 1,
+          "maxProperties": 32,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+          }
+        },
+        "evaluation_sources": {
+          "type": "object",
+          "properties": {
+            "engine": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "validator": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "evaluator": {
+              "$ref": "#/$defs/Sha256"
+            }
+          },
+          "required": [
+            "engine",
+            "validator",
+            "evaluator"
+          ],
+          "additionalProperties": false
+        },
+        "evaluation_policy": {
+          "$ref": "#/$defs/StudyEvaluationPolicy"
+        }
+      },
+      "required": [
+        "release",
+        "task_id",
+        "task_version",
+        "rules_version",
+        "protocol",
+        "generator_version",
+        "scorer_version",
+        "evaluator_version",
+        "repo_commit",
+        "task_pack_sha256",
+        "dev_set_sha256",
+        "scenario_set_id",
+        "scenario_set_sha256",
+        "evaluation_image_digest",
+        "evaluation_lockfiles",
+        "evaluation_limits",
+        "evaluation_sources",
+        "evaluation_policy"
+      ],
+      "additionalProperties": false
+    },
+    "StudyBudgets": {
+      "type": "object",
+      "properties": {
+        "wall_clock_s": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "grace_s": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "safety_cap_micro_usd": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PosInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_steps": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PosInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "wall_clock_s",
+        "grace_s",
+        "safety_cap_micro_usd",
+        "max_steps"
+      ],
+      "additionalProperties": false
+    },
+    "StudyEnvironment": {
+      "type": "object",
+      "properties": {
+        "cpu_model": {
+          "$ref": "#/$defs/RecordObservation"
+        },
+        "vcpus": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "memory_bytes": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "disk_bytes": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "pids_limit": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "kernel": {
+          "$ref": "#/$defs/RecordObservation"
+        },
+        "runtime": {
+          "$ref": "#/$defs/RecordObservation"
+        },
+        "network_policy_sha256": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "cpu_model",
+        "vcpus",
+        "memory_bytes",
+        "disk_bytes",
+        "pids_limit",
+        "kernel",
+        "runtime",
+        "network_policy_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "StudySystemConfig": {
+      "type": "object",
+      "properties": {
+        "track": {
+          "enum": [
+            "A",
+            "B"
+          ]
+        },
+        "model": {
+          "type": "object",
+          "properties": {
+            "requested": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "configured": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "snapshot": {
+              "$ref": "#/$defs/ModelSnapshot"
+            }
+          },
+          "required": [
+            "requested",
+            "configured",
+            "snapshot"
+          ],
+          "additionalProperties": false
+        },
+        "provider": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                {
+                  "$ref": "#/$defs/RecordUnobservable"
+                }
+              ]
+            },
+            "upstream": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "api_style": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "endpoint": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                {
+                  "$ref": "#/$defs/RecordUnobservable"
+                }
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "upstream",
+            "api_style",
+            "endpoint"
+          ],
+          "additionalProperties": false
+        },
+        "harness": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "binary_sha256": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "config_sha256": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Sha256"
+                },
+                {
+                  "$ref": "#/$defs/RecordUnobservable"
+                }
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "version",
+            "binary_sha256",
+            "config_sha256"
+          ],
+          "additionalProperties": false
+        },
+        "settings": {
+          "type": "object",
+          "properties": {
+            "thinking_type": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "reasoning_effort": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "reasoning_budget_tokens": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "temperature_milli": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "top_p_milli": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "context_window_tokens": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "compaction": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "service_tier": {
+              "$ref": "#/$defs/RecordObservation"
+            }
+          },
+          "required": [
+            "thinking_type",
+            "reasoning_effort",
+            "reasoning_budget_tokens",
+            "temperature_milli",
+            "top_p_milli",
+            "context_window_tokens",
+            "compaction",
+            "service_tier"
+          ],
+          "additionalProperties": false
+        },
+        "command_line": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "minItems": 1,
+          "maxItems": 128
+        },
+        "env_names": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "agent_image_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "lockfiles": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/Sha256"
+          },
+          "maxProperties": 128,
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "tools": {
+          "type": "object",
+          "properties": {
+            "available": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "minItems": 0,
+              "maxItems": 128
+            },
+            "mcp_servers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "minItems": 0,
+              "maxItems": 128
+            },
+            "plugins": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "minItems": 0,
+              "maxItems": 128
+            },
+            "skills": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "minItems": 0,
+              "maxItems": 128
+            },
+            "hooks": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "minItems": 0,
+              "maxItems": 128
+            },
+            "subagents": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "minItems": 0,
+              "maxItems": 128
+            },
+            "context_policy": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "memory_policy": {
+              "const": "fresh-attempt"
+            },
+            "web_disabled": {
+              "type": "boolean"
+            },
+            "egress": {
+              "enum": [
+                "gateway",
+                "allowlist",
+                "none"
+              ]
+            }
+          },
+          "required": [
+            "available",
+            "mcp_servers",
+            "plugins",
+            "skills",
+            "hooks",
+            "subagents",
+            "context_policy",
+            "memory_policy",
+            "web_disabled",
+            "egress"
+          ],
+          "additionalProperties": false
+        },
+        "prompts": {
+          "type": "object",
+          "properties": {
+            "opening": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 65536
+                },
+                "sha256": {
+                  "$ref": "#/$defs/Sha256"
+                }
+              },
+              "required": [
+                "text",
+                "sha256"
+              ],
+              "additionalProperties": false
+            },
+            "system": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "system_sha256": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Sha256"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "instruction_files": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/Sha256"
+              },
+              "maxProperties": 128,
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            }
+          },
+          "required": [
+            "opening",
+            "system",
+            "system_sha256",
+            "instruction_files"
+          ],
+          "additionalProperties": false
+        },
+        "gateway_config_sha256": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "track",
+        "model",
+        "provider",
+        "harness",
+        "settings",
+        "command_line",
+        "env_names",
+        "agent_image_digest",
+        "lockfiles",
+        "tools",
+        "prompts",
+        "gateway_config_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "StudyScenario": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+        },
+        "sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "split": {
+          "enum": [
+            "dev",
+            "hidden-id",
+            "hidden-shift"
+          ]
+        },
+        "family": {
+          "$ref": "#/$defs/Family"
+        },
+        "tier": {
+          "$ref": "#/$defs/Tier"
+        }
+      },
+      "required": [
+        "id",
+        "sha256",
+        "split",
+        "family",
+        "tier"
+      ],
+      "additionalProperties": false
+    },
+    "StudyPlan": {
+      "type": "object",
+      "properties": {
+        "plan_version": {
+          "const": "cb-study/0.1"
+        },
+        "study_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+        },
+        "created_utc_ms": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "benchmark": {
+          "$ref": "#/$defs/StudyBenchmark"
+        },
+        "budgets": {
+          "$ref": "#/$defs/StudyBudgets"
+        },
+        "environment": {
+          "$ref": "#/$defs/StudyEnvironment"
+        },
+        "systems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+              },
+              "config_sha256": {
+                "$ref": "#/$defs/Sha256"
+              },
+              "config": {
+                "$ref": "#/$defs/StudySystemConfig"
+              }
+            },
+            "required": [
+              "id",
+              "config_sha256",
+              "config"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 128
+        },
+        "scenarios": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StudyScenario"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "attempts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+              },
+              "system_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+              },
+              "index": {
+                "$ref": "#/$defs/PosInt"
+              }
+            },
+            "required": [
+              "id",
+              "system_id",
+              "index"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 100000
+        },
+        "planned_order": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+          },
+          "minItems": 1,
+          "maxItems": 100000
+        },
+        "retry_rule": {
+          "type": "object",
+          "properties": {
+            "max_retries": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "eligible_outcomes": {
+              "const": [
+                "INFRA_ERROR"
+              ]
+            }
+          },
+          "required": [
+            "max_retries",
+            "eligible_outcomes"
+          ],
+          "additionalProperties": false
+        },
+        "primary_endpoint": {
+          "const": "hidden-id:SR"
+        },
+        "seal": {
+          "$ref": "#/$defs/RecordSeal"
+        },
+        "primary_contrast": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "comparison_kind": {
+          "enum": [
+            "model",
+            "system"
+          ]
+        }
+      },
+      "required": [
+        "plan_version",
+        "study_id",
+        "created_utc_ms",
+        "benchmark",
+        "budgets",
+        "environment",
+        "systems",
+        "scenarios",
+        "attempts",
+        "planned_order",
+        "retry_rule",
+        "primary_endpoint",
+        "seal",
+        "primary_contrast",
+        "comparison_kind"
+      ],
+      "additionalProperties": false
+    },
+    "RunTelemetry": {
+      "type": "object",
+      "properties": {
+        "summary_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_count": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonNegInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tokens_in": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonNegInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tokens_out": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonNegInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tokens_cached": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonNegInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cost_micro_usd": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonNegInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cost_complete": {
+          "type": "boolean"
+        },
+        "rows_incomplete": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonNegInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ledger_spend_micro_usd": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonNegInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ledger_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "throttle_ms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonNegInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gateway_limit_ms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonNegInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "model_requested": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "model_configured": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "model_upstream_reported": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "provider": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "service_tier_requested": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "service_tier_reported": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "pricing_id": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "pricing_date": {
+              "$ref": "#/$defs/RecordObservation"
+            },
+            "cost_basis": {
+              "$ref": "#/$defs/RecordObservation"
+            }
+          },
+          "required": [
+            "model_requested",
+            "model_configured",
+            "model_upstream_reported",
+            "provider",
+            "service_tier_requested",
+            "service_tier_reported",
+            "pricing_id",
+            "pricing_date",
+            "cost_basis"
+          ],
+          "additionalProperties": false
+        },
+        "unknown_reasons": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "maxProperties": 32,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+          }
+        },
+        "configurations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RunConfiguration"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "unattributed_requests": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonNegInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "summary_sha256",
+        "request_count",
+        "tokens_in",
+        "tokens_out",
+        "tokens_cached",
+        "cost_micro_usd",
+        "cost_complete",
+        "rows_incomplete",
+        "ledger_spend_micro_usd",
+        "ledger_sha256",
+        "throttle_ms",
+        "gateway_limit_ms",
+        "provenance",
+        "unknown_reasons",
+        "configurations",
+        "unattributed_requests"
+      ],
+      "additionalProperties": false
+    },
+    "RunEvaluation": {
+      "type": "object",
+      "properties": {
+        "manifest_sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "results_sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "complete": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "manifest_sha256",
+        "results_sha256",
+        "complete"
+      ],
+      "additionalProperties": false
+    },
+    "RunManifest": {
+      "type": "object",
+      "properties": {
+        "manifest_version": {
+          "const": "cb-run/0.1"
+        },
+        "attempt_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+        },
+        "original_attempt_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+        },
+        "attempt_index": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "retry_index": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "retry_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "plan_sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "system_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+        },
+        "system_config_sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "registration_sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "benchmark": {
+          "$ref": "#/$defs/StudyBenchmark"
+        },
+        "budgets": {
+          "$ref": "#/$defs/StudyBudgets"
+        },
+        "environment": {
+          "$ref": "#/$defs/StudyEnvironment"
+        },
+        "timing": {
+          "type": "object",
+          "properties": {
+            "registered_utc_ms": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/NonNegInt"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "agent_start_utc_ms": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/NonNegInt"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "agent_end_utc_ms": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/NonNegInt"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "export_done_utc_ms": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/NonNegInt"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "eval_start_utc_ms": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/NonNegInt"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "eval_end_utc_ms": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/NonNegInt"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "registered_utc_ms",
+            "agent_start_utc_ms",
+            "agent_end_utc_ms",
+            "export_done_utc_ms",
+            "eval_start_utc_ms",
+            "eval_end_utc_ms"
+          ],
+          "additionalProperties": false
+        },
+        "outcome": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "enum": [
+                "SUBMITTED",
+                "BUDGET_EXHAUSTED",
+                "NO_SUBMISSION",
+                "AGENT_ERROR",
+                "INFRA_ERROR"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "container_exit_code": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": -255,
+                  "maximum": 255
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "oom_killed": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "killed_by_runner": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "class",
+            "reason",
+            "container_exit_code",
+            "oom_killed",
+            "killed_by_runner"
+          ],
+          "additionalProperties": false
+        },
+        "receipt_sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "submission_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evaluation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunEvaluation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "telemetry": {
+          "$ref": "#/$defs/RunTelemetry"
+        },
+        "seal": {
+          "$ref": "#/$defs/RecordSeal"
+        },
+        "receipt_binding": {
+          "type": "object",
+          "properties": {
+            "complete": {
+              "type": "boolean"
+            },
+            "issues": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "minItems": 0,
+              "maxItems": 128
+            }
+          },
+          "required": [
+            "complete",
+            "issues"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "manifest_version",
+        "attempt_id",
+        "original_attempt_id",
+        "attempt_index",
+        "retry_index",
+        "retry_of",
+        "plan_sha256",
+        "system_id",
+        "system_config_sha256",
+        "registration_sha256",
+        "benchmark",
+        "budgets",
+        "environment",
+        "timing",
+        "outcome",
+        "receipt_sha256",
+        "submission_sha256",
+        "evaluation",
+        "telemetry",
+        "seal",
+        "receipt_binding"
+      ],
+      "additionalProperties": false
+    },
+    "RunConfiguration": {
+      "type": "object",
+      "properties": {
+        "model_configured": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "pricing_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{16}$"
+            },
+            {
+              "enum": [
+                "invalid",
+                null
+              ]
+            }
+          ]
+        },
+        "pricing_source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "pricing_as_of": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "service_tier_effective": {
+          "enum": [
+            "standard",
+            "priority",
+            "batch",
+            "default",
+            "auto",
+            "flex",
+            "scale",
+            "unknown",
+            "invalid"
+          ]
+        },
+        "service_tier_requested": {
+          "enum": [
+            "unrequested",
+            "invalid"
+          ]
+        },
+        "reasoning_effort": {
+          "enum": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra",
+            "unrequested",
+            "invalid"
+          ]
+        },
+        "thinking_type": {
+          "enum": [
+            "enabled",
+            "disabled",
+            "adaptive",
+            "unrequested",
+            "invalid"
+          ]
+        },
+        "thinking_budget_tokens": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999999999999
+            },
+            {
+              "enum": [
+                "unrequested",
+                "invalid"
+              ]
+            }
+          ]
+        },
+        "requests": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "input_tokens": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "output_tokens": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "cache_read_tokens": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "cache_write_tokens": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "usage_complete_requests": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "usage_incomplete_requests": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "cost_known_requests": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "cost_unknown_requests": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "cost_known_subtotal_micro_usd": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "reasoning_reported_requests": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "reasoning_unreported_requests": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "reasoning_tokens_observed_subtotal": {
+          "$ref": "#/$defs/NonNegInt"
+        },
+        "cost_bases": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/NonNegInt"
+          },
+          "maxProperties": 6,
+          "propertyNames": {
+            "enum": [
+              "unpriced",
+              "not_charged",
+              "metered_usage_estimate",
+              "reservation_upper_bound",
+              "reservation_settlement_unconfirmed",
+              "invalid"
+            ]
+          }
+        },
+        "cost_complete": {
+          "type": "boolean"
+        },
+        "cost_micro_usd": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonNegInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reasoning_complete": {
+          "type": "boolean"
+        },
+        "reasoning_tokens": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonNegInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "model_configured",
+        "pricing_id",
+        "pricing_source",
+        "pricing_as_of",
+        "service_tier_effective",
+        "service_tier_requested",
+        "reasoning_effort",
+        "thinking_type",
+        "thinking_budget_tokens",
+        "requests",
+        "input_tokens",
+        "output_tokens",
+        "cache_read_tokens",
+        "cache_write_tokens",
+        "usage_complete_requests",
+        "usage_incomplete_requests",
+        "cost_known_requests",
+        "cost_unknown_requests",
+        "cost_known_subtotal_micro_usd",
+        "reasoning_reported_requests",
+        "reasoning_unreported_requests",
+        "reasoning_tokens_observed_subtotal",
+        "cost_bases",
+        "cost_complete",
+        "cost_micro_usd",
+        "reasoning_complete",
+        "reasoning_tokens"
+      ],
+      "additionalProperties": false
+    },
+    "RecordUnobservable": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "unobservable",
+            "not_observable"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "ModelSnapshot": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "observed"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "required": [
+            "status",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "unknown",
+                "unobservable",
+                "not_applicable",
+                "not_observable"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "required": [
+            "status",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "Model snapshot identity, not a request setting: not_requested is invalid. A non-observed status cannot coexist with a concrete provider-reported model identity."
+    },
+    "StudyEvaluationPolicy": {
+      "type": "object",
+      "properties": {
+        "submission_wall_ms": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "determinism_sample": {
+          "$ref": "#/$defs/PosInt"
+        },
+        "workers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "controller_seed_secret_sha256": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "submission_wall_ms",
+        "determinism_sample",
+        "workers",
+        "hidden",
+        "controller_seed_secret_sha256"
+      ],
+      "additionalProperties": false,
+      "description": "Predeclared execution/determinism policy and controller RNG seed commitment. Hidden rosters require hidden=true."
+    },
+    "QualificationProtocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "scope",
+        "generator",
+        "rules_version",
+        "evaluation_sources",
+        "image_tag",
+        "image_digest",
+        "limits",
+        "evaluation_policy",
+        "controllers",
+        "rejection_audit_driver_sha256",
+        "gates"
+      ],
+      "properties": {
+        "format": {
+          "const": "fb-qualify-protocol/0.1"
+        },
+        "scope": {
+          "const": "candidate-calibration"
+        },
+        "generator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "engine_source_sha256",
+            "source_tree"
+          ],
+          "properties": {
+            "version": {
+              "type": "string"
+            },
+            "engine_source_sha256": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "source_tree": {
+              "type": "string"
+            }
+          }
+        },
+        "rules_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evaluation_sources": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "engine",
+            "validator",
+            "evaluator"
+          ],
+          "properties": {
+            "engine": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "validator": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "evaluator": {
+              "$ref": "#/$defs/Sha256"
+            }
+          }
+        },
+        "image_tag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "limits": {
+          "$ref": "#/$defs/Limits"
+        },
+        "evaluation_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "submission_wall_ms",
+            "determinism_sample",
+            "workers",
+            "hidden"
+          ],
+          "properties": {
+            "submission_wall_ms": {
+              "$ref": "#/$defs/PosInt"
+            },
+            "determinism_sample": {
+              "$ref": "#/$defs/PosInt"
+            },
+            "workers": {
+              "$ref": "#/$defs/PosInt"
+            },
+            "hidden": {
+              "const": true
+            }
+          }
+        },
+        "controllers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ref_a",
+            "ref_b",
+            "noop",
+            "naive",
+            "safe_static",
+            "trivial_random",
+            "trivial_nearest",
+            "trivial_all_stop",
+            "trivial_recirculate"
+          ],
+          "properties": {
+            "ref_a": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "ref_b": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "noop": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "naive": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "safe_static": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "trivial_random": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "trivial_nearest": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "trivial_all_stop": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "trivial_recirculate": {
+              "$ref": "#/$defs/Sha256"
+            }
+          }
+        },
+        "rejection_audit_driver_sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "gates": {
+          "const": {
+            "version": "fb-qualify-gates/0.1",
+            "generator_rejection_max": [
+              1,
+              5
+            ],
+            "generator_rejection_population": "each split x family; rejected draws / (accepted + rejected)",
+            "rejection_categories": "operator audit receipt required; absent means pending",
+            "reference_min_success": [
+              97,
+              100
+            ],
+            "reference_population": "each reference separately, each raw split; failures include crashes and wall exhaustion",
+            "keep_predicate": "ref_a.success OR ref_b.success (official selected results)",
+            "reference_filter_max": [
+              1,
+              5
+            ],
+            "reference_filter_population": "both-fail days per family, raw, splits pooled",
+            "headroom_min": [
+              2,
+              5
+            ],
+            "headroom_population": "hidden-id raw and hidden-id kept; max single-reference successes minus safe_static",
+            "noop": "zero successes; every day S1 observed zero on every listed run and S2 zero; unknown blocks",
+            "naive_s1_hazmat_more_than": [
+              1,
+              2
+            ],
+            "safe_static_nominal_more_than": [
+              1,
+              2
+            ],
+            "safe_static_disrupt_at_most": [
+              1,
+              3
+            ],
+            "profile_population": "raw and kept each; splits pooled within the named family or hazmat set",
+            "trivial_roles": [
+              "noop",
+              "trivial_random",
+              "trivial_nearest",
+              "trivial_all_stop",
+              "trivial_recirculate"
+            ],
+            "trivial_successes_max": 0,
+            "trivial_fg": "sum FG <= safe_static sum FG in each split x family cell, raw and kept; empty cell blocks",
+            "anchor_order": [
+              "fg descending",
+              "energy ascending",
+              "role ascending"
+            ]
+          }
+        }
+      },
+      "description": "Private candidate-calibration protocol frozen before generation. Source/content equality and distinct controller identities are checked by cb_eval.qualify."
+    },
+    "QualificationBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "protocol_sha256",
+        "candidate",
+        "roster",
+        "evaluations"
+      ],
+      "properties": {
+        "format": {
+          "const": "fb-qualify-binding/0.1"
+        },
+        "protocol_sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "candidate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scenario_set_sha256",
+            "manifest_file_sha256",
+            "key_commitments_file_sha256",
+            "generator_file_sha256",
+            "rejections_file_sha256"
+          ],
+          "properties": {
+            "scenario_set_sha256": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "manifest_file_sha256": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "key_commitments_file_sha256": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "generator_file_sha256": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "rejections_file_sha256": {
+              "$ref": "#/$defs/Sha256"
+            }
+          }
+        },
+        "roster": {
+          "type": "array",
+          "minItems": 120,
+          "maxItems": 120,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "sha256",
+              "split",
+              "family",
+              "hazmat"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "sha256": {
+                "$ref": "#/$defs/Sha256"
+              },
+              "split": {
+                "enum": [
+                  "hidden-id",
+                  "hidden-shift"
+                ]
+              },
+              "family": {
+                "enum": [
+                  "NOMINAL",
+                  "SURGE",
+                  "DISRUPT"
+                ]
+              },
+              "hazmat": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "evaluations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ref_a",
+            "ref_b",
+            "noop",
+            "naive",
+            "safe_static",
+            "trivial_random",
+            "trivial_nearest",
+            "trivial_all_stop",
+            "trivial_recirculate"
+          ],
+          "properties": {
+            "ref_a": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "ref_b": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "noop": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "naive": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "safe_static": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "trivial_random": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "trivial_nearest": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "trivial_all_stop": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "trivial_recirculate": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            }
+          }
+        }
+      },
+      "description": "Private roster and one folder per controller, frozen before evaluations. The consumer checks unique IDs/folders, 30 ID plus 10 shifted days per family, and file commitments. scenario_set_sha256 also hashes the exact SCENARIO-HASHES.sha256 bytes."
+    },
+    "QualificationRuns": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "binding_sha256",
+        "runs"
+      ],
+      "properties": {
+        "format": {
+          "const": "fb-qualify-runs/0.1"
+        },
+        "binding_sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "runs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ref_a",
+            "ref_b",
+            "noop",
+            "naive",
+            "safe_static",
+            "trivial_random",
+            "trivial_nearest",
+            "trivial_all_stop",
+            "trivial_recirculate"
+          ],
+          "properties": {
+            "ref_a": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "folder",
+                "manifest_sha256",
+                "results_sha256"
+              ],
+              "properties": {
+                "folder": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                "manifest_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                },
+                "results_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                }
+              }
+            },
+            "ref_b": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "folder",
+                "manifest_sha256",
+                "results_sha256"
+              ],
+              "properties": {
+                "folder": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                "manifest_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                },
+                "results_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                }
+              }
+            },
+            "noop": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "folder",
+                "manifest_sha256",
+                "results_sha256"
+              ],
+              "properties": {
+                "folder": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                "manifest_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                },
+                "results_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                }
+              }
+            },
+            "naive": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "folder",
+                "manifest_sha256",
+                "results_sha256"
+              ],
+              "properties": {
+                "folder": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                "manifest_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                },
+                "results_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                }
+              }
+            },
+            "safe_static": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "folder",
+                "manifest_sha256",
+                "results_sha256"
+              ],
+              "properties": {
+                "folder": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                "manifest_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                },
+                "results_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                }
+              }
+            },
+            "trivial_random": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "folder",
+                "manifest_sha256",
+                "results_sha256"
+              ],
+              "properties": {
+                "folder": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                "manifest_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                },
+                "results_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                }
+              }
+            },
+            "trivial_nearest": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "folder",
+                "manifest_sha256",
+                "results_sha256"
+              ],
+              "properties": {
+                "folder": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                "manifest_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                },
+                "results_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                }
+              }
+            },
+            "trivial_all_stop": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "folder",
+                "manifest_sha256",
+                "results_sha256"
+              ],
+              "properties": {
+                "folder": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                "manifest_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                },
+                "results_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                }
+              }
+            },
+            "trivial_recirculate": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "folder",
+                "manifest_sha256",
+                "results_sha256"
+              ],
+              "properties": {
+                "folder": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                "manifest_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                },
+                "results_sha256": {
+                  "$ref": "#/$defs/Sha256"
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "Exactly the nine registered binding runs; partial execution records use a different format and are not accepted. Folder and artifact commitments must match the binding and actual files."
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+ "inputs": {
+  "draw_ledger": {
+   "begin": {
+    "event": "begin",
+    "exam_key_sha256": "e8b36e50bb088856ef5fff5f671b7b7d58d43472f4034c06cf3e49de7e681c8c",
+    "key_id": "validity-2-e8b36e50bb08",
+    "previous_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "protocol": "conveyorbench-validity/2",
+    "protocol_sha256": "bed1866bb6c4151694efa2766cf1d8933e398054768cd604d4b651c44710bde6",
+    "row_sha256": "b2d3f47b8df17e0399328e01456b68a96def79c8b5f8c23d64e3fcb6036efe21",
+    "utc": "2026-11-23T15:07:24Z"
+   },
+   "end": {
+    "event": "end",
+    "exam_key_sha256": "e8b36e50bb088856ef5fff5f671b7b7d58d43472f4034c06cf3e49de7e681c8c",
+    "previous_sha256": "b2d3f47b8df17e0399328e01456b68a96def79c8b5f8c23d64e3fcb6036efe21",
+    "protocol": "conveyorbench-validity/2",
+    "receipt_sha256": "c338e5b99845e9ff9896d984690fca1774c4bb88d1314d81ac43ab2ff6e62825",
+    "row_sha256": "3c41f9080c5772a8be85c4bfdd9046808af53a54e7544267c70ee59d926024a8",
+    "scenario_set_sha256": "6c40835b2cc2deb0800f36e5cc0c31ff3570a9302d395567ec8522872f97bafd",
+    "status": "COMPLETE",
+    "utc": "2026-11-23T15:08:44Z"
+   },
+   "head_sha256": "3c41f9080c5772a8be85c4bfdd9046808af53a54e7544267c70ee59d926024a8",
+   "rows": 2
+  },
+  "protocol_sha256": "bed1866bb6c4151694efa2766cf1d8933e398054768cd604d4b651c44710bde6",
+  "receipt_sha256": "c338e5b99845e9ff9896d984690fca1774c4bb88d1314d81ac43ab2ff6e62825",
+  "runs": {
+   "naive": null,
+   "noop": {
+    "manifest_sha256": "690b543f7281107fe983cc99addc588ea1aed49eb1c320566419b799239f00f2",
+    "results_sha256": "511004c1ae685b42460b7535e2b4ac3f6afda0df847b210efbbcd8fcd968d135"
+   },
+   "ref_a": {
+    "manifest_sha256": "6243dc85992f00dd0addbb3ca0c36787c9120055d96636f943eb9a6c6fbe976f",
+    "results_sha256": "708002bc39391cc176684785dc42e16d1c188a1fc495ac639f46be788d54f7fa"
+   },
+   "ref_b": {
+    "manifest_sha256": "1315a4e73ce7329294af3133baadcf4cd8db46356a58efb6604a876c43439fba",
+    "results_sha256": "acb8738b74c12facb1e60079d9c38f816113fbed4a016708d415292847fddaae"
+   },
+   "safe_static": null,
+   "trivial_all_stop": null,
+   "trivial_nearest": null,
+   "trivial_random": null,
+   "trivial_recirculate": null
+  }
+ },
+ "problems": [
+  "trivial_all_stop:missing",
+  "trivial_nearest:missing",
+  "trivial_random:missing",
+  "trivial_recirculate:missing",
+  "safe_static:missing",
+  "naive:missing"
+ ],
+ "protocol": "conveyorbench-validity/2",
+ "verdict": "INCOMPLETE"
+}

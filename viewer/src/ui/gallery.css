@@ -1,0 +1,109 @@
+/* The gallery: a short header, then one panel per day (its plant beside the runs that played it). */
+.gallery {
+  height: 100%;
+  overflow: auto;
+  background:
+    radial-gradient(1100px 420px at 12% -8%, rgba(143, 179, 217, 0.13), transparent 70%),
+    radial-gradient(900px 380px at 100% 0%, rgba(79, 178, 134, 0.07), transparent 70%),
+    var(--bg);
+}
+.g-page { max-width: 1200px; margin: 0 auto; padding: 16px clamp(14px, 4vw, 40px) 40px; }
+
+.g-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+.g-top .brand { font-size: 16px; }
+.g-top .brand-mark { width: 28px; height: 28px; }
+.g-open { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 12px; }
+/* The link to CHAOS mode (a separate just-for-fun page): quiet, so it never competes with the runs. */
+.g-chaos { padding: 3px 10px; border-radius: 999px; border: 1px dashed #5c4a17; color: #f3e3b0; text-decoration: none; white-space: nowrap; }
+.g-chaos:hover { background: rgba(245, 206, 97, 0.1); }
+
+.g-hero { margin: 26px 0 20px; max-width: 760px; }
+.g-hero h1 { font-size: clamp(24px, 2.8vw, 30px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 8px; font-weight: 700; }
+.g-lead { font-size: 15px; line-height: 1.5; color: #c3c8cf; margin: 0 0 12px; }
+.g-checked { display: inline-flex; gap: 7px; align-items: center; font-size: 12.5px; line-height: 1.35; color: #aab0b8; padding: 5px 12px 5px 9px; border: 1px solid var(--line-soft); background: var(--panel-2); border-radius: 14px; }
+.g-checked .g-ico { color: var(--muted); flex: none; }
+.g-ico { width: 14px; height: 14px; flex: none; display: block; }
+
+/* A day */
+.g-day {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  margin-top: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+/* The picture keeps its 16:9 shape as a minimum; in a taller panel the whole plant stays in view, centred on the scene's own backdrop. */
+.g-pic { margin: 0; position: relative; aspect-ratio: 16 / 9; width: 100%; height: 100%; background: linear-gradient(180deg, #1c232c 0%, #181d24 50%, #12161b 100%); border-right: 1px solid var(--line-soft); overflow: hidden; }
+.g-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.g-pic::after { content: ''; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, rgba(10, 12, 15, 0.7)); pointer-events: none; }
+.g-pic figcaption {
+  position: absolute; left: 12px; bottom: 10px; max-width: calc(100% - 24px); z-index: 1;
+  font-size: 11.5px; color: #e3e6ea; background: rgba(12, 14, 17, 0.85); border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3px 10px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.g-pic-empty { position: absolute; inset: 0; background: repeating-linear-gradient(135deg, #171b20 0 14px, #1a1e24 14px 28px); }
+.g-day-body { padding: 18px 18px 14px; min-width: 0; }
+.g-day-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+.g-day-head h2 { font-size: 20px; margin: 0 6px 0 0; font-weight: 700; }
+.g-tag { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(138, 180, 248, 0.45); color: var(--accent); background: var(--accent-soft); cursor: help; }
+.g-tag-unseen { border-color: rgba(204, 121, 167, 0.55); color: #e3a6c8; background: rgba(204, 121, 167, 0.1); }
+.g-what { color: var(--muted); margin: 6px 0 12px; font-size: 13px; }
+.g-about { color: #c8b3c1; }
+
+/* A run */
+.g-runs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+/* A run is a small grid: mark | name line | score | watch, the missed goals and a note under the name. */
+.g-run {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr) auto auto; column-gap: 12px; row-gap: 1px; align-items: center;
+  padding: 8px 12px; border-radius: 10px; border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.025); color: inherit; text-decoration: none;
+  transition: background 0.12s, border-color 0.12s;
+}
+.g-run:hover, .g-run:focus-visible { background: var(--panel-2); border-color: rgba(138, 180, 248, 0.5); }
+.g-run:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.g-run.shown { border-color: rgba(138, 180, 248, 0.28); }
+.g-mark {
+  grid-column: 1; grid-row: 1; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid var(--line); color: var(--muted);
+}
+.g-pass .g-mark { background: rgba(111, 211, 155, 0.11); color: var(--good-text); border-color: rgba(111, 211, 155, 0.32); }
+.g-fail .g-mark { background: rgba(255, 107, 107, 0.11); color: var(--bad-text); border-color: rgba(255, 107, 107, 0.32); }
+.g-who { display: contents; }
+.g-line { grid-column: 2; grid-row: 1; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px; }
+.g-name { font-size: 14px; font-weight: 650; }
+.g-line .chip { margin: 0; font-size: 10.5px; padding: 0 7px; }
+.g-hand { font-size: 11.5px; color: var(--muted); }
+.g-missed { grid-column: 2 / 4; grid-row: 2; font-size: 12px; color: #c99a9a; }
+.g-note { grid-column: 2 / 4; grid-row: 3; font-size: 12px; color: #b9bec6; }
+.g-score { grid-column: 3; grid-row: 1; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.g-pass .g-score { color: var(--good-text); }
+.g-fail .g-score { color: var(--bad-text); }
+.g-watch { grid-column: 4; grid-row: 1; display: inline-flex; align-items: center; gap: 2px; font-size: 12px; font-weight: 600; color: var(--accent); opacity: 0.5; transition: opacity 0.12s; }
+.g-watch .g-ico { width: 13px; height: 13px; }
+.g-run:hover .g-watch, .g-run:focus-visible .g-watch { opacity: 1; }
+
+/* Runs of no known day and test replays */
+.g-list { margin-top: 16px; padding: 14px 18px; background: var(--panel); border: 1px solid var(--line-soft); border-radius: 14px; }
+.g-list h2 { font-size: 16px; margin: 0 0 10px; }
+.g-tests { background: transparent; }
+.g-tests > summary { cursor: pointer; font-weight: 600; color: #c3c8cf; }
+.g-tests > p { margin: 8px 0 10px; }
+.g-foot { margin-top: 28px; font-size: 11.5px; }
+
+@media (max-width: 860px) {
+  .g-day { grid-template-columns: minmax(0, 1fr); }
+  .g-pic { border-right: 0; border-bottom: 1px solid var(--line); height: auto; }
+  .g-run { grid-template-columns: 26px minmax(0, 1fr); }
+  .g-score { grid-column: 2; grid-row: 2; }
+  .g-missed { grid-column: 2; grid-row: 3; }
+  .g-note { grid-column: 2; grid-row: 4; }
+  .g-hero { margin: 22px 0 18px; }
+  .g-lead { font-size: 15px; }
+  .g-watch { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-run, .g-watch { transition: none; }
+}

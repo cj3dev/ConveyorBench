@@ -1,0 +1,41 @@
+{
+  "evaluation_files": {
+    "ref_a": {
+      "manifest": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-validation-private-r1/evaluation/eval-ref_a-r1/manifest.json",
+      "results": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-validation-private-r1/evaluation/eval-ref_a-r1/results.json"
+    },
+    "ref_b": {
+      "manifest": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-validation-private-r1/evaluation/eval-ref_b-r1/manifest.json",
+      "results": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-validation-private-r1/evaluation/eval-ref_b-r1/results.json"
+    }
+  },
+  "format": "fb-q2-validation-verifier-inputs/1",
+  "frozen_references": {
+    "ref_a": {
+      "archive_path": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-frozen-references/ref_a-0b8f15171941a576b6cb34b10b60aca18a9c34876f933ee90066337ea8c12d5c.tar",
+      "archive_sha256": "0b8f15171941a576b6cb34b10b60aca18a9c34876f933ee90066337ea8c12d5c",
+      "canonical_sha256": "0b8f15171941a576b6cb34b10b60aca18a9c34876f933ee90066337ea8c12d5c",
+      "controller_source_sha256": "b7a9d14bf8508800b402823941a2902055a83d936caace2105ba065b2843de37"
+    },
+    "ref_b": {
+      "archive_path": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-frozen-references/ref_b-bfe38399bfb16e84291cb171f391447e19ebe4394864aa8b0ac87649a6a847d6.tar",
+      "archive_sha256": "bfe38399bfb16e84291cb171f391447e19ebe4394864aa8b0ac87649a6a847d6",
+      "canonical_sha256": "bfe38399bfb16e84291cb171f391447e19ebe4394864aa8b0ac87649a6a847d6",
+      "controller_source_sha256": "4d03a30201f984e5a79db0e410311a28df3a67ae95c944d017f19f1e5abaad23"
+    }
+  },
+  "generation_gate_record_path": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-validation-public-r1/GENERATION-GATE.json",
+  "generation_receipt_path": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-validation-public-r1/generation-receipt.json",
+  "plan_sha256": "d40fdc78cccc0bbdecaebaef5cd86ecdcb6a099fd5f89bf43a76b3321880ea50",
+  "public_output_copy_path": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-validation-public-r1/PUBLIC-OUTPUT.json",
+  "run_record_sha256": "a91467e3ade2b82e22b388faf2285c0359c5d78fd7a1e916a30493c6f5af787f",
+  "runtime_commit": "ba5606a3916f1e3438cd07aee6f3cbbc63b25a69",
+  "served_replays_sha256": "7984e9418cc000e0d2cfef3a6c2d99bfb5dfc21fa5dc8a7e2d3a8d70332dd311",
+  "tools_sha256": {
+    "attest_validation.py": "cba27ba812712679a219c8aed51494d077c23dd0e700803a3b69fe8d011da816",
+    "diag_generate.py": "ef220025579e8db4db45e301132918eb5227e7b38cd4c7154e4ce4e36e4f83b0",
+    "final_record.py": "fa01d96b82151ea418bfbee8665506782d11b51f445881a30f6f02c1766a9b44",
+    "run_evaluations.py": "440b64c9b2c6c0b2c01960a7ce96f1c917404093bbbc7dc996b3ad1c4cce10d3",
+    "verdict.py": "65bf40e94f06f1f152b9b021b39ad9c4f8f2c9f3a3ae1785f03d2bf28e6d9cab"
+  }
+}

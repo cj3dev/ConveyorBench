@@ -1,0 +1,58 @@
+{
+  "count": 13,
+  "files": [
+    {
+      "path": "/home/hubadmin/Agenticwork/scratch/fb-viewer-serve-20261022/site/demo/engine-dev-disrupt-004-claude-code.fbr.jsonl.gz",
+      "sha256": "8bd02fdce957cdf213c1afc22c98bb4a4174e96404cf886acb1691817a1c62e1"
+    },
+    {
+      "path": "/home/hubadmin/Agenticwork/scratch/fb-viewer-serve-20261022/site/demo/engine-dev-disrupt-004-codex.fbr.jsonl.gz",
+      "sha256": "01b512f8278756072189c3767c5d8dee39c371580e26b70665d077e4958ceb83"
+    },
+    {
+      "path": "/home/hubadmin/Agenticwork/scratch/fb-viewer-serve-20261022/site/demo/engine-dev-disrupt-004-naive.fbr.jsonl.gz",
+      "sha256": "b362e6c579736d6b46d24c8388b8071ee30102260176c014175cd592c7850d8a"
+    },
+    {
+      "path": "/home/hubadmin/Agenticwork/scratch/fb-viewer-serve-20261022/site/demo/engine-dev-disrupt-004-noop.fbr.jsonl.gz",
+      "sha256": "54d2f9da04ce0210d8e8a3ccfba89fdd7b6df78bbb3793d79fb8e33ea34b833d"
+    },
+    {
+      "path": "/home/hubadmin/Agenticwork/scratch/fb-viewer-serve-20261022/site/demo/engine-dev-disrupt-004-safe_static.fbr.jsonl.gz",
+      "sha256": "47bcb87aef4c23467a15380558266ed0f969e6e3f8af12347d81e4608f411016"
+    },
+    {
+      "path": "/home/hubadmin/Agenticwork/scratch/fb-viewer-serve-20261022/site/demo/engine-dev-disrupt-004-sonnet.fbr.jsonl.gz",
+      "sha256": "608845cc54863a4c68a423cf2cd9f3ffaadbb53a3b57cfd7c7169f35bc0c1446"
+    },
+    {
+      "path": "/home/hubadmin/Agenticwork/scratch/fb-viewer-serve-20261022/site/demo/engine-dev-nominal-001-claude-code.fbr.jsonl.gz",
+      "sha256": "ce44a80f4aaa35e0f441dc528ffcc6c8d533b589291cd87c04f44ef8d0a45e92"
+    },
+    {
+      "path": "/home/hubadmin/Agenticwork/scratch/fb-viewer-serve-20261022/site/demo/engine-dev-nominal-001-safe_static.fbr.jsonl.gz",
+      "sha256": "9021e2dc97559c3fd0bdf02ff236ddb183f3199abb920efae10b2aeb81ee0d5d"
+    },
+    {
+      "path": "/home/hubadmin/Agenticwork/scratch/fb-viewer-serve-20261022/site/demo/engine-dev-surge-004-claude-code.fbr.jsonl.gz",
+      "sha256": "fce8ef5e15c9a8a4efee0fdf87a7cb69366bace46f05c48ad9224874bc9edfac"
+    },
+    {
+      "path": "/home/hubadmin/Agenticwork/scratch/fb-viewer-serve-20261022/site/demo/engine-shift-disrupt-025-codex.fbr.jsonl.gz",
+      "sha256": "05f7273f1ea0554ffa26c376de6fb46c4b10b37ea90dbadf1e5ee8dfea460cfe"
+    },
+    {
+      "path": "/home/hubadmin/Agenticwork/scratch/fb-viewer-serve-20261022/site/demo/engine-shift-disrupt-025-sonnet.fbr.jsonl.gz",
+      "sha256": "05b7439c8ba3ce5703e1ecd7dd5180d60358f7c090f4d56e7b8dbb54ecd209ca"
+    },
+    {
+      "path": "/home/hubadmin/Agenticwork/scratch/fb-viewer-serve-20261022/site/demo/synth-shift-extreme-001.fbr.jsonl.gz",
+      "sha256": "afd69ddb461f73c3b6cc7f7d56898289b21cde1e3f2d3b249efb0aa92979c273"
+    },
+    {
+      "path": "/home/hubadmin/Agenticwork/scratch/fb-viewer-serve-20261022/site/demo/synth-small-001.fbr.jsonl.gz",
+      "sha256": "3d6322eb94838448e1af76ca388301d25420d9048d0cb353758524362e76c762"
+    }
+  ],
+  "index_sha256": "96235bf5889efe0478bf7eb72cc9c7c5a9cded452a623d32b0c745fee6ad3805"
+}

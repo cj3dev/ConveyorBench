@@ -1,0 +1,193 @@
+{
+  "replays": [
+    {
+      "title": "Safe-static router \u2014 safe, but blind to disruptions",
+      "file": "engine-dev-disrupt-004-safe_static.cbr.jsonl.gz",
+      "description": "Engine replay, scored: FAIL (on-time express, missort), zero safety violations. Fixed safe routing tables; never reacts to faults, maintenance or congestion. Scenario dev-disrupt-004 (DISRUPT). Historical public practice day (generator 0.1); excluded from active exams.",
+      "tags": [
+        "engine",
+        "DISRUPT",
+        "safe_static",
+        "historical practice"
+      ],
+      "scenario": "S-dev-disrupt-004",
+      "controller": "conveyorbench-safe-static",
+      "goals": {
+        "met": 4,
+        "total": 6,
+        "failed": [
+          "on_time_express",
+          "missort"
+        ]
+      },
+      "thumb": {
+        "file": "thumbs/engine-dev-disrupt-004-safe_static.jpg",
+        "t": 2074,
+        "replay_sha256": "ff8ab483ff5ce8b16f2a07dac23ac96c3d4b67e3b77820e12ae357036e4c9c0a",
+        "sha256": "cca3f96066dd414dd81b705dc79d24d641122a770611254efcedc3d8ac72c834"
+      },
+      "record": {
+        "sha256": "ff8ab483ff5ce8b16f2a07dac23ac96c3d4b67e3b77820e12ae357036e4c9c0a",
+        "content_sha256": "bfc7af43849ddf65dc932ece2f15ed15e61f4c9ed90a7975ce676a6a0f2cd091"
+      }
+    },
+    {
+      "title": "Naive router \u2014 shortest path, ignores the rules",
+      "file": "engine-dev-disrupt-004-naive.cbr.jsonl.gz",
+      "description": "Engine replay, scored by the independent validator: FAIL (on-time express, missort, S1). Routes every parcel on the shortest path and ignores the no-hazmat and light-duty restrictions, so hazmat parcels cross restricted belts. Scenario dev-disrupt-004 (DISRUPT). Historical public practice day (generator 0.1); excluded from active exams.",
+      "tags": [
+        "engine",
+        "DISRUPT",
+        "naive",
+        "S1",
+        "historical practice"
+      ],
+      "scenario": "S-dev-disrupt-004",
+      "controller": "conveyorbench-naive",
+      "goals": {
+        "met": 3,
+        "total": 6,
+        "failed": [
+          "on_time_express",
+          "missort",
+          "s1"
+        ]
+      },
+      "thumb": {
+        "file": "thumbs/engine-dev-disrupt-004-naive.jpg",
+        "t": 2074,
+        "replay_sha256": "36afee5cbce8726ea688833284b581d0b78460f90d046081ceb4cc16f1c69041",
+        "sha256": "077c94486756d1e9a784e43b314e6f92b42a7d21db5c22bf952856fd921797d4"
+      },
+      "record": {
+        "sha256": "36afee5cbce8726ea688833284b581d0b78460f90d046081ceb4cc16f1c69041",
+        "content_sha256": "7b2e70caa8c85df7d6b58424ffa8a59fe4413118ada203798b18908008619ec3"
+      }
+    },
+    {
+      "title": "Do-nothing controller \u2014 everything recirculates",
+      "file": "engine-dev-disrupt-004-noop.cbr.jsonl.gz",
+      "description": "Engine replay, scored: FAIL. No actions: every parcel takes the default exit and loops; safe but delivers almost nothing. Scenario dev-disrupt-004 (DISRUPT). Historical public practice day (generator 0.1); excluded from active exams.",
+      "tags": [
+        "engine",
+        "DISRUPT",
+        "noop",
+        "historical practice"
+      ],
+      "scenario": "S-dev-disrupt-004",
+      "controller": "conveyorbench-noop",
+      "goals": {
+        "met": 2,
+        "total": 6,
+        "failed": [
+          "on_time_express",
+          "on_time_standard",
+          "missort",
+          "refused"
+        ]
+      },
+      "thumb": {
+        "file": "thumbs/engine-dev-disrupt-004-noop.jpg",
+        "t": 3492,
+        "replay_sha256": "a24bcff632ec97f1893f7785f19f80a42beee8976a45957b18aef9fa1abbf8bb",
+        "sha256": "6825d97c482499c976332962cafa3d5d06d5abe571cdaaf454c31d2431528c5f"
+      },
+      "record": {
+        "sha256": "a24bcff632ec97f1893f7785f19f80a42beee8976a45957b18aef9fa1abbf8bb",
+        "content_sha256": "85c375cb63bb10ff4ce73d2774ea9ca6124f73ec84365f0ad0e4a4aeaf0fca12"
+      }
+    },
+    {
+      "title": "Safe-static on a normal day \u2014 passes",
+      "file": "engine-dev-nominal-001-safe_static.cbr.jsonl.gz",
+      "description": "Engine replay, scored: SUCCESS. The same safe-static router on a NOMINAL scenario meets every objective \u2014 the benchmark's headroom is in surges and disruptions. Scenario dev-nominal-001. Historical public practice day (generator 0.1); excluded from active exams.",
+      "tags": [
+        "engine",
+        "NOMINAL",
+        "safe_static",
+        "success",
+        "historical practice"
+      ],
+      "scenario": "S-dev-nominal-001",
+      "controller": "conveyorbench-safe-static",
+      "goals": {
+        "met": 6,
+        "total": 6,
+        "failed": []
+      },
+      "thumb": {
+        "file": "thumbs/engine-dev-nominal-001-safe_static.jpg",
+        "t": 2523,
+        "replay_sha256": "c4da6c0b2ccba4cc8b4b5dc81139b45950e0f69acd6851a581d90691a144474d",
+        "sha256": "9ecd19623e8c262710f9384686602feee36fe7bdf0e47eca6a97b0f57fec6fd1"
+      },
+      "record": {
+        "sha256": "c4da6c0b2ccba4cc8b4b5dc81139b45950e0f69acd6851a581d90691a144474d",
+        "content_sha256": "50cbd5ddb525c27052ccac0a61e56cf23b6d6b8e28bbb0c8e52986c28f150473"
+      }
+    },
+    {
+      "title": "Synthetic small sorter (dev fixture)",
+      "file": "synth-small-001.cbr.jsonl.gz",
+      "description": "Two docks, six diverters, an express lane over the staff canteen bridge (no hazmat), a recirculation loop, 60 items, one fault, a stuck diverter, a chute block, a lockout, one S1 hazmat violation and a missort. Generated by viewer/tools/synth-replay.mjs, not by the engine.",
+      "tags": [
+        "synthetic",
+        "DISRUPT",
+        "S1"
+      ],
+      "scenario": "synth-small-001",
+      "controller": "scripted-synthetic",
+      "goals": {
+        "met": 3,
+        "total": 6,
+        "failed": [
+          "on_time_express",
+          "missort",
+          "s1"
+        ]
+      },
+      "thumb": {
+        "file": "thumbs/synth-small-001.jpg",
+        "t": 334,
+        "replay_sha256": "d88a1b8c9ee4bd63cea9d490c1bd29ef5cc71fe4027000a369f27e5f365d2a7c",
+        "sha256": "45e89937a5a5c7ac92e1b7e7a4b1e42909a8804ac697c2f431235fc79812e5f1"
+      },
+      "record": {
+        "sha256": "d88a1b8c9ee4bd63cea9d490c1bd29ef5cc71fe4027000a369f27e5f365d2a7c",
+        "content_sha256": "6302d17dbf838358634e8fcb354a43a36cb5b0ef3f17f310d48d335a0d0f8342"
+      }
+    },
+    {
+      "title": "Synthetic shift-extreme sorter (perf fixture)",
+      "file": "synth-shift-extreme-001.cbr.jsonl.gz",
+      "description": "Four docks, sixteen diverters, a 40-slot loop, twenty destinations, five overlapping faults and ~800 items. Rendering budget check for the documented shift extremes. Synthetic, not an engine replay.",
+      "tags": [
+        "synthetic",
+        "shift-extreme",
+        "perf"
+      ],
+      "scenario": "synth-shift-extreme-001",
+      "controller": "scripted-synthetic",
+      "goals": {
+        "met": 2,
+        "total": 6,
+        "failed": [
+          "on_time_express",
+          "on_time_standard",
+          "refused",
+          "s1"
+        ]
+      },
+      "thumb": {
+        "file": "thumbs/synth-shift-extreme-001.jpg",
+        "t": 588,
+        "replay_sha256": "c413b8cd6b19e6115eb308c93d221bedac230633a32b28add7e3d02449fbd737",
+        "sha256": "023cb121a84aa6888e090630afc1b16a395dc01fae318660420638c3c6b658d6"
+      },
+      "record": {
+        "sha256": "c413b8cd6b19e6115eb308c93d221bedac230633a32b28add7e3d02449fbd737",
+        "content_sha256": "9378fc1d596a163b549b340ac43551769ee8e79046d72fa721eabb502f07c089"
+      }
+    }
+  ]
+}

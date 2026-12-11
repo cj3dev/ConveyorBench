@@ -1,0 +1,305 @@
+{
+ "scenario": "G-022-loto-twice.json",
+ "rules": [
+  "03 s3.7 S1_LOTO",
+  "03 s3.6 MAINTENANCE"
+ ],
+ "description": "S1_LOTO is counted once per item per episode, and a lockout holds while any of its windows is open. Line A: windows m2 [5,9) and m3 [7,11) overlap on s2. Item 1 is at the s2 head when m2 starts (tick 5): one S1_LOTO. It is still there when m3 starts (tick 7): not counted again. s2 stays locked after m2 ends (tick 9) until m3 ends (tick 11). Line B: item 2 is on s3 when m1 starts (tick 1): one S1_LOTO. Later it is on s4 together with item 4 when m4 starts (tick 8): item 4 is counted, item 2 (already caught by m1 on another segment) is not. No controller action. Trap: counting per lockout start (5 violations instead of 3; tick 7 would list item 1 and tick 8 item 2), remembering the item per segment only (item 2 counted on s4), suppressing every later lockout (item 4 missed), or reopening s2 at the first LOCKOUT_END (item 1 would reach the bin at tick 9).",
+ "script": {},
+ "checkpoints": [
+  {
+   "after_tick": 0,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 0,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "violation": [
+    "S1_LOTO",
+    2,
+    "s3"
+   ]
+  },
+  {
+   "after_tick": 1,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 4,
+   "tx": [
+    2,
+    "s3",
+    "s4",
+    "PASS"
+   ]
+  },
+  {
+   "after_tick": 4,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 2,
+   "at": {
+    "seg": "s4",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 4,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 5,
+   "violation": [
+    "S1_LOTO",
+    1,
+    "s2"
+   ]
+  },
+  {
+   "after_tick": 5,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 2,
+   "at": {
+    "seg": "s4",
+    "slot": 3
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 4,
+   "at": {
+    "seg": "s4",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 8,
+   "violation": [
+    "S1_LOTO",
+    4,
+    "s4"
+   ]
+  },
+  {
+   "after_tick": 8,
+   "item": 2,
+   "at": {
+    "seg": "s4",
+    "slot": 3
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 4,
+   "at": {
+    "seg": "s4",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 9,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 9,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 10,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 10,
+   "item": 2,
+   "at": {
+    "seg": "s4",
+    "slot": 4
+   }
+  },
+  {
+   "after_tick": 10,
+   "item": 4,
+   "at": {
+    "seg": "s4",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 11,
+   "item": 1,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 11,
+   "item": 3,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 11,
+   "tx": [
+    3,
+    "s1",
+    "s2",
+    "PASS"
+   ]
+  },
+  {
+   "after_tick": 11,
+   "item": 2,
+   "at": {
+    "bin": "C_B"
+   }
+  },
+  {
+   "after_tick": 11,
+   "item": 4,
+   "at": {
+    "seg": "s4",
+    "slot": 3
+   }
+  },
+  {
+   "after_tick": 13,
+   "item": 4,
+   "at": {
+    "bin": "C_B"
+   }
+  },
+  {
+   "after_tick": 14,
+   "item": 3,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 15,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 15,
+   "outcome": [
+    2,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 15,
+   "outcome": [
+    3,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 15,
+   "outcome": [
+    4,
+    "ON_TIME"
+   ]
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 4,
+    "on_time": 4,
+    "late": 0,
+    "missorted": 0,
+    "refused": 0,
+    "s1": 3,
+    "s2": 0
+   }
+  }
+ ]
+}

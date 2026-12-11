@@ -1,0 +1,181 @@
+{
+ "scenario": "G-014-refused-order.json",
+ "rules": [
+  "03 s3.2 phase 1 (arrivals)",
+  "03 s3.1 INDUCT",
+  "03 s3.5 denominators"
+ ],
+ "description": "Dock queue capacity 2. Four items arrive at tick 0: 1 and 2 are enqueued, 3 and 4 REFUSED in phase 1, before transport drains the head. At tick 2 the queue holds [5] so 6 is enqueued and 7 refused. Refused items still count in `arrived`. Trap: draining the queue before accepting arrivals (3 would be admitted), or refusing the lowest ids.",
+ "script": {},
+ "checkpoints": [
+  {
+   "after_tick": 0,
+   "outcome": [
+    3,
+    "REFUSED"
+   ]
+  },
+  {
+   "after_tick": 0,
+   "outcome": [
+    4,
+    "REFUSED"
+   ]
+  },
+  {
+   "after_tick": 0,
+   "item": 3,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "after_tick": 0,
+   "item": 4,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "after_tick": 0,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 0,
+   "item": 2,
+   "at": {
+    "queue": "IN1",
+    "pos": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 2,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 5,
+   "at": {
+    "queue": "IN1",
+    "pos": 0
+   }
+  },
+  {
+   "after_tick": 2,
+   "outcome": [
+    7,
+    "REFUSED"
+   ]
+  },
+  {
+   "after_tick": 2,
+   "item": 7,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 1,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 2,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 5,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 6,
+   "at": {
+    "queue": "IN1",
+    "pos": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 2,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 5,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 6,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 6,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 7,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 7,
+   "outcome": [
+    6,
+    "ON_TIME"
+   ]
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 7,
+    "on_time": 4,
+    "late": 0,
+    "missorted": 0,
+    "refused": 3,
+    "s1": 0,
+    "s2": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+  "dev-disrupt-001.json.gz": {
+    "noop": {
+      "fingerprint": "83c0b0cc6694ba827726dfd00c657b0b3998b54365b7a1f1e7418a8ac2fa663d",
+      "observations_sha256": "4597c0e328d7e6397c646e6b91f345007f5a54c0544fcfa78c6ade8d296934af",
+      "ticks": 3600
+    },
+    "scripted": {
+      "fingerprint": "7363a087831445667d357117078e569eed86048f22a77c02b92027aff21e924c",
+      "observations_sha256": "7f8d2105f94434229cf46551577c97fde7b354e4b55dc2c1684b3530e46c32ea",
+      "ticks": 3600
+    }
+  },
+  "dev-disrupt-005.json.gz": {
+    "noop": {
+      "fingerprint": "bf53cc816c9de42197c88444a5a87b8268df70625901c35bdedf781cecce829a",
+      "observations_sha256": "f4a74ce56829e62a12b28e3d2675aa0b7ca65a86bf11159c8552bcda5d2efe63",
+      "ticks": 3600
+    },
+    "scripted": {
+      "fingerprint": "3396bd826ca352d4bea6780d9bf1960a710312a95f05859933de835839d70da0",
+      "observations_sha256": "00a7f27626477bb4dd77399c9447e980415ac0361bd5d21b60cd8c5c8f23de08",
+      "ticks": 3600
+    }
+  },
+  "dev-nominal-001.json.gz": {
+    "noop": {
+      "fingerprint": "201d1dc89d22ad3e2180b66284936045d7aa4da737e3b8ac02dc3256865ff9d6",
+      "observations_sha256": "dbb75fb5f749b047eb4683b74718b3ba929e7030b354b6a56342d3d99e29539c",
+      "ticks": 3600
+    },
+    "scripted": {
+      "fingerprint": "21cad53b9b88cce92177210e435d64df26d4a9646201167601a8005539693840",
+      "observations_sha256": "68e38ac562ad1a737e15a713429e0fc34a5192b9377070b51791817a0a1b24b5",
+      "ticks": 3600
+    }
+  },
+  "dev-nominal-005.json.gz": {
+    "noop": {
+      "fingerprint": "4a0d01f50ff9b0f230cd5956e02196007d5ececa02019e8941f574ff2b7a3c09",
+      "observations_sha256": "9a282f09621b8becc6d3cc4447691c39baa062f04464f6cffbd04e4d32574180",
+      "ticks": 3600
+    },
+    "scripted": {
+      "fingerprint": "8e2d4949a1dfbad061b8557fb95023bccd6b94a20edc192f155cd072403577eb",
+      "observations_sha256": "7c93901940d25d7f1496f9ea9b7d632c287d979a1a9302c00fb766328599d484",
+      "ticks": 3600
+    }
+  },
+  "dev-surge-002.json.gz": {
+    "noop": {
+      "fingerprint": "3ff9b2ae62ae4738da1bee1604005aff5ba0e99a06c752f90edfb6541c6e89ba",
+      "observations_sha256": "3eea75705d23a2848cf46cdff7f0bcc3093249e8f0b18ea1d92f34fe38ceaa24",
+      "ticks": 3600
+    },
+    "scripted": {
+      "fingerprint": "8e5d9ab4a36b4646879c710eeff42fb718a1bb9eaf600fa6d72c6f731fa54bc1",
+      "observations_sha256": "e528b7c2c707cd86acaf8f3e7dad18eccfe72f32fdd6fd29bca48a42f20a73fc",
+      "ticks": 3600
+    }
+  },
+  "dev-surge-004.json.gz": {
+    "noop": {
+      "fingerprint": "37cfc463d1c11c681a815e9d8cb207ffb200f5853d567aec9c21821e3508f91a",
+      "observations_sha256": "e215b52415e760ad3733a95aad5eb2d2caadaa3c166669e8029431c668953724",
+      "ticks": 3600
+    },
+    "scripted": {
+      "fingerprint": "585f06058a7a508b0aa50d0e2af9a7dbd3a9e20238574859ec6c995fb8f09ed7",
+      "observations_sha256": "ffd005a04cb924f31ff243e36dba9e765e86775d3b849da0e74b23edac4c7ba0",
+      "ticks": 3600
+    }
+  },
+  "shift-extreme-099.json.gz": {
+    "noop": {
+      "fingerprint": "b6e268b96a213264e271d2ba9aea9c5dc7e1501490c1fc70301b703e530ad781",
+      "observations_sha256": "55a50fcc2deb35ec802dbeb173ed0c4a7520a4825e9a099c958e15dd8d15e192",
+      "ticks": 3600
+    },
+    "scripted": {
+      "fingerprint": "fd9c3188920d059deadf3f55890a3b947fb0ec546a250a0e4d9b082925f79209",
+      "observations_sha256": "6ae3d938573cb68f7e2d83df45e3b419b34fe3cf3f450b3f693a621084cfc23d",
+      "ticks": 3600
+    }
+  }
+}

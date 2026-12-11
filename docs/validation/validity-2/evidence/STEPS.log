@@ -1,0 +1,14 @@
+2026-11-23T15:07:23Z start head=3fe4dd2c6f291f1471e18d17b2c43efb71d81d29 protocol_sha256=bed1866bb6c4151694efa2766cf1d8933e398054768cd604d4b651c44710bde6 cgroup=/user.slice/user-1000.slice/user@1000.service/app.slice/agent-builds
+2026-11-23T15:08:44Z draw exit=0
+2026-11-23T15:08:44Z receipt sha256=c338e5b99845e9ff9896d984690fca1774c4bb88d1314d81ac43ab2ff6e62825
+2026-11-23T15:08:44Z eval ref_a begin
+2026-11-23T15:48:08Z eval ref_a exit=0
+2026-11-23T15:48:08Z eval ref_b begin
+2026-11-23T17:25:51Z eval ref_b exit=0
+2026-11-23T17:25:51Z eval noop begin
+2026-11-23T18:20:56Z eval noop exit=0
+2026-11-23T18:20:56Z eval trivial_all_stop begin
+2026-11-23T18:34:16Z eval trivial_all_stop exit=143
+2026-11-23T18:34:16Z eval trivial_nearest begin
+2026-11-23T18:34:21Z stopped by the operator after the witnesses: V1 could no longer pass (hidden-id:NOMINAL 26/30); CJ asked to finish soon
+2026-11-23T18:34:46Z verdict exit=2 (run after the stop, from the evidence present)

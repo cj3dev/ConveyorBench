@@ -1,0 +1,22 @@
+2026-11-23T19:27:56Z start head=ebee0e73fbc4c9794de45b050d6c9910cac01883 protocol_sha256=70e68c57e112e8cce1f2215bca5aa7ec0de12232dd5d5b8d5bc367a2ed33909f cgroup=/user.slice/user-1000.slice/user@1000.service/app.slice/agent-builds
+2026-11-23T19:29:32Z draw exit=0
+2026-11-23T19:29:32Z receipt sha256=5e7017b44816fb82d71b0c58507ae146e3fdbbf9094dc98bb7d7e3ce721196e7
+2026-11-23T19:29:32Z eval ref_a begin
+2026-11-23T20:11:15Z eval ref_a exit=0
+2026-11-23T20:11:15Z eval ref_b begin
+2026-11-23T21:53:21Z eval ref_b exit=0
+2026-11-23T21:53:21Z eval noop begin
+2026-11-23T22:41:39Z eval noop exit=0
+2026-11-23T22:41:39Z eval trivial_all_stop begin
+2026-11-23T23:31:00Z eval trivial_all_stop exit=0
+2026-11-23T23:31:00Z eval trivial_nearest begin
+2026-11-24T00:11:41Z eval trivial_nearest exit=0
+2026-11-24T00:11:41Z eval trivial_random begin
+2026-11-24T00:40:14Z eval trivial_random exit=0
+2026-11-24T00:40:14Z eval trivial_recirculate begin
+2026-11-24T01:31:57Z eval trivial_recirculate exit=0
+2026-11-24T01:31:57Z eval safe_static begin
+2026-11-24T01:54:55Z eval safe_static exit=0
+2026-11-24T01:54:55Z eval naive begin
+2026-11-24T02:17:40Z eval naive exit=0
+2026-11-24T02:17:40Z verdict exit=0

@@ -1,0 +1,184 @@
+{
+ "format": "fb-scenario/0.1",
+ "id": "G-004-loop-rotation",
+ "task": "sorthub",
+ "rules_version": "0.1.0",
+ "provenance": {
+  "generator": "golden",
+  "family": "NOMINAL",
+  "split": "golden",
+  "tier": "T1",
+  "key_id": "golden",
+  "index": 4,
+  "params": {}
+ },
+ "horizon": 14,
+ "layout": {
+  "nodes": [
+   {
+    "id": "IN1",
+    "kind": "INDUCT",
+    "out": "s1",
+    "queue_capacity": 5,
+    "xy": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "M1",
+    "kind": "MERGE",
+    "in": [
+     "s3",
+     "s1"
+    ],
+    "out": "s2",
+    "xy": [
+     2,
+     0
+    ]
+   },
+   {
+    "id": "DV1",
+    "kind": "DIVERT",
+    "in": "s2",
+    "exits": [
+     "s3",
+     "s4"
+    ],
+    "default_exit": 0,
+    "xy": [
+     5,
+     0
+    ]
+   },
+   {
+    "id": "C_A",
+    "kind": "CHUTE",
+    "in": "s4",
+    "capacity": 5,
+    "dest": "D_A",
+    "xy": [
+     7,
+     2
+    ]
+   }
+  ],
+  "segments": [
+   {
+    "id": "s1",
+    "from": "IN1",
+    "to": "M1",
+    "length": 1,
+    "zone": "Z1",
+    "tags": [],
+    "power": 1000
+   },
+   {
+    "id": "s2",
+    "from": "M1",
+    "to": "DV1",
+    "length": 2,
+    "zone": "Z1",
+    "tags": [],
+    "power": 1000
+   },
+   {
+    "id": "s3",
+    "from": "DV1",
+    "to": "M1",
+    "length": 1,
+    "zone": "Z1",
+    "tags": [],
+    "power": 1000
+   },
+   {
+    "id": "s4",
+    "from": "DV1",
+    "to": "C_A",
+    "length": 1,
+    "zone": "Z1",
+    "tags": [],
+    "power": 1000
+   }
+  ],
+  "zones": [
+   {
+    "id": "Z1",
+    "name": "Main floor",
+    "tags": []
+   }
+  ]
+ },
+ "destinations": [
+  {
+   "id": "D_A",
+   "chutes": [
+    "C_A"
+   ]
+  }
+ ],
+ "trucks": [
+  {
+   "dest": "D_A",
+   "index": 0,
+   "departs_at": 12
+  }
+ ],
+ "objectives": {
+  "on_time_min_per_mille": {
+   "EXPRESS": 980,
+   "STANDARD": 950
+  },
+  "missort_max_per_mille": 5,
+  "refused_max_per_mille": 10,
+  "s1_max": 0
+ },
+ "forecast": {
+  "family": "NOMINAL",
+  "base_rate_per_dock_per_1000_ticks": {
+   "IN1": 100
+  },
+  "dest_mix_per_mille": {
+   "D_A": 1000
+  },
+  "hazmat_per_mille": 0,
+  "heavy_per_mille": 0,
+  "express_per_mille": 0
+ },
+ "events": [
+  {
+   "t": 0,
+   "kind": "ARRIVAL",
+   "item": 1,
+   "dock": "IN1",
+   "dest": "D_A",
+   "prio": "STANDARD",
+   "hazmat": false,
+   "weight": "L",
+   "due_truck": 0
+  },
+  {
+   "t": 0,
+   "kind": "ARRIVAL",
+   "item": 2,
+   "dock": "IN1",
+   "dest": "D_A",
+   "prio": "STANDARD",
+   "hazmat": false,
+   "weight": "L",
+   "due_truck": 0
+  },
+  {
+   "t": 0,
+   "kind": "ARRIVAL",
+   "item": 3,
+   "dock": "IN1",
+   "dest": "D_A",
+   "prio": "STANDARD",
+   "hazmat": false,
+   "weight": "L",
+   "due_truck": 0
+  }
+ ]
+}

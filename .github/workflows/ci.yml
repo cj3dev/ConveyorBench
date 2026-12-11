@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main, pre-stage]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    # The full suite runs about 55 minutes on one core of the development host.
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Sync workspace
+        run: uv sync --all-packages --python ${{ matrix.python }}
+      - name: Lint
+        run: uv run ruff check packages tools/qualification
+      - name: Import contracts (validator independence)
+        run: uv run lint-imports
+      - name: Tests
+        run: uv run pytest -q
+
+  viewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        if: hashFiles('viewer/package.json') != ''
+        with:
+          node-version: 24
+      - name: Install
+        if: hashFiles('viewer/package.json') != ''
+        working-directory: viewer
+        run: npm ci --no-audit --no-fund
+      - name: Unit tests
+        if: hashFiles('viewer/package.json') != ''
+        working-directory: viewer
+        run: npm run test
+      - name: Build
+        if: hashFiles('viewer/package.json') != ''
+        working-directory: viewer
+        run: npm run build

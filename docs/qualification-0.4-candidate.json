@@ -1,0 +1,50 @@
+{
+  "binding_sha256": "a5459936c5a09eec7a3df1bd29328fc20c8ff6f8f0ede2415aee27dad4f210b9",
+  "controller_evaluations_started": false,
+  "controller_seed_commitment": "84ec866cc8ec1bed3c9afcad4f925c77d2d30fd75137106ea633e6db04dbba09",
+  "controllers": 9,
+  "created_utc": "2026-10-29T21:46:58.081954+00:00",
+  "format": "fb-candidate-public-commitment/0.1",
+  "generation_key_commitment": "5c8e1159e682921f4c7ace4576580b02f6b72d8f73774d62a891d8edbbd340f7",
+  "generator_rejections": {
+    "hidden-id:DISRUPT": {
+      "accepted": 30,
+      "rejected": 0
+    },
+    "hidden-id:NOMINAL": {
+      "accepted": 30,
+      "rejected": 0
+    },
+    "hidden-id:SURGE": {
+      "accepted": 30,
+      "rejected": 0
+    },
+    "hidden-shift:DISRUPT": {
+      "accepted": 10,
+      "rejected": 0
+    },
+    "hidden-shift:NOMINAL": {
+      "accepted": 10,
+      "rejected": 0
+    },
+    "hidden-shift:SURGE": {
+      "accepted": 10,
+      "rejected": 0
+    }
+  },
+  "overlapping_rejection_categories": true,
+  "protocol_sha256": "29a9a70166c24288d382416b20ffdbc5810c29c83a3f7fe8f53d5a927ca1381f",
+  "public_replays_checked": 13,
+  "rejection_audit_receipt_sha256": "b59ee18140d1df9a2efa6510914aba9de6eb84cd3e7fc2b50e86463305ef7f1d",
+  "rejection_categories": {
+    "hidden-id:DISRUPT": {},
+    "hidden-id:NOMINAL": {},
+    "hidden-id:SURGE": {},
+    "hidden-shift:DISRUPT": {},
+    "hidden-shift:NOMINAL": {},
+    "hidden-shift:SURGE": {}
+  },
+  "scenario_set_sha256": "2599e00f0be36f47ec7540fbafcd1ba9e3862c309337b8b6f18f2ddd94644fbd",
+  "scenarios": 120,
+  "status": "UNQUALIFIED"
+}

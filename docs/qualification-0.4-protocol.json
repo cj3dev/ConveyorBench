@@ -1,0 +1,95 @@
+{
+  "controllers": {
+    "naive": "91887603deb28f5cd0134e63c0c3cbd43d7d4c5c7c70e4be548cc48be8343153",
+    "noop": "2c22b64f4e78f5c1ca7bd21769116f139f681921692aa053e1ce1cd9e277ffd5",
+    "ref_a": "46a3ff9222cf5f3d897af8394ad14ba1ccc1865e9b9828c9d99c14e3f68ac044",
+    "ref_b": "e58785640b881c32c8e215fa6c06ee96a14402dfe1d871c4dcfceedceba942fe",
+    "safe_static": "5a1d086c9ceef632a2321abc6528ae92a63f73de8dfea1573239d1985e125ed1",
+    "trivial_all_stop": "b26797b106213493399044d7f760d9576f4b4e1ded4826ff4d23e556cf3d2309",
+    "trivial_nearest": "09cdb07efb6fc90770787fcca8974f6c6dbc2d5d3a434908d5811cd3ea6c94f6",
+    "trivial_random": "d827053afcc14de07fafbdf33a5ab4202fdace3a4f640577341f70d920c71ea7",
+    "trivial_recirculate": "2da0e53b91f6a5e6524b8e9fc73e8228a8644beed104d37154479c5116df2310"
+  },
+  "evaluation_policy": {
+    "determinism_sample": 24,
+    "hidden": true,
+    "submission_wall_ms": 72000000,
+    "workers": 2
+  },
+  "evaluation_sources": {
+    "engine": "a4b10cd8f0a2e197f0c6b83fbed9637c52a30a24e7afe5162c90904cc54b791f",
+    "evaluator": "b42fdab142defa610ae5652633d86c7edcdddd826d6b21ca9165a8850826d5ab",
+    "validator": "8bc88a3d4a86c625412b98b2940daf1d1131a6d83f4009083ec9def264761dbf"
+  },
+  "format": "fb-qualify-protocol/0.1",
+  "gates": {
+    "anchor_order": [
+      "fg descending",
+      "energy ascending",
+      "role ascending"
+    ],
+    "generator_rejection_max": [
+      1,
+      5
+    ],
+    "generator_rejection_population": "each split x family; rejected draws / (accepted + rejected)",
+    "headroom_min": [
+      2,
+      5
+    ],
+    "headroom_population": "hidden-id raw and hidden-id kept; max single-reference successes minus safe_static",
+    "keep_predicate": "ref_a.success OR ref_b.success (official selected results)",
+    "naive_s1_hazmat_more_than": [
+      1,
+      2
+    ],
+    "noop": "zero successes; every day S1 observed zero on every listed run and S2 zero; unknown blocks",
+    "profile_population": "raw and kept each; splits pooled within the named family or hazmat set",
+    "reference_filter_max": [
+      1,
+      5
+    ],
+    "reference_filter_population": "both-fail days per family, raw, splits pooled",
+    "reference_min_success": [
+      97,
+      100
+    ],
+    "reference_population": "each reference separately, each raw split; failures include crashes and wall exhaustion",
+    "rejection_categories": "operator audit receipt required; absent means pending",
+    "safe_static_disrupt_at_most": [
+      1,
+      3
+    ],
+    "safe_static_nominal_more_than": [
+      1,
+      2
+    ],
+    "trivial_fg": "sum FG <= safe_static sum FG in each split x family cell, raw and kept; empty cell blocks",
+    "trivial_roles": [
+      "noop",
+      "trivial_random",
+      "trivial_nearest",
+      "trivial_all_stop",
+      "trivial_recirculate"
+    ],
+    "trivial_successes_max": 0,
+    "version": "fb-qualify-gates/0.1"
+  },
+  "generator": {
+    "engine_source_sha256": "a4b10cd8f0a2e197f0c6b83fbed9637c52a30a24e7afe5162c90904cc54b791f",
+    "source_tree": "0d0c2d409f1f8228c0b0e6b64031070881d34b8d",
+    "version": "factorybench.scenarios/0.4"
+  },
+  "image_digest": "sha256:4dfc0586870707e08030d8a06db8801b36ad35cefb6a1067a5a3128fe00e30a3",
+  "image_tag": "factorybench/controller-py312:release-0.4-rc1",
+  "limits": {
+    "episode_ms": 600000,
+    "max_actions_per_tick": 10000,
+    "memory_mb": 1024,
+    "reset_ms": 30000,
+    "step_ms": 500
+  },
+  "rejection_audit_driver_sha256": "218f0ce6e495dc6ccad6197a7edfa6c96a2555d6454a3948f44c4b9f07ef90b1",
+  "rules_version": "0.1.0",
+  "scope": "candidate-calibration"
+}

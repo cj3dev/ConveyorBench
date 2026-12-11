@@ -1,0 +1,34 @@
+{
+ "protocol": "factorybench-validity/1",
+ "key_id_prefix": "validity-1",
+ "generator": "factorybench.scenarios/0.4",
+ "families": ["NOMINAL", "SURGE", "DISRUPT"],
+ "cohorts": [["hidden-id", 30], ["hidden-shift", 10]],
+ "gates": {
+  "max_rejection": [1, 5],
+  "min_scored": [95, 100],
+  "min_scored_cell": [90, 100],
+  "max_control": [10, 100]
+ },
+ "witnesses": {
+  "ref_a": "0b8f15171941a576b6cb34b10b60aca18a9c34876f933ee90066337ea8c12d5c",
+  "ref_b": "bfe38399bfb16e84291cb171f391447e19ebe4394864aa8b0ac87649a6a847d6"
+ },
+ "controls": {
+  "noop": "2c22b64f4e78f5c1ca7bd21769116f139f681921692aa053e1ce1cd9e277ffd5",
+  "naive": "91887603deb28f5cd0134e63c0c3cbd43d7d4c5c7c70e4be548cc48be8343153",
+  "safe_static": "5a1d086c9ceef632a2321abc6528ae92a63f73de8dfea1573239d1985e125ed1",
+  "trivial_all_stop": "b26797b106213493399044d7f760d9576f4b4e1ded4826ff4d23e556cf3d2309",
+  "trivial_nearest": "09cdb07efb6fc90770787fcca8974f6c6dbc2d5d3a434908d5811cd3ea6c94f6",
+  "trivial_random": "d827053afcc14de07fafbdf33a5ab4202fdace3a4f640577341f70d920c71ea7",
+  "trivial_recirculate": "2da0e53b91f6a5e6524b8e9fc73e8228a8644beed104d37154479c5116df2310"
+ },
+ "evaluation": {
+  "image_digest": "sha256:4dfc0586870707e08030d8a06db8801b36ad35cefb6a1067a5a3128fe00e30a3",
+  "limits": {"episode_ms": 600000, "max_actions_per_tick": 10000, "memory_mb": 1024, "reset_ms": 30000, "step_ms": 500},
+  "workers": 2,
+  "submission_wall_ms": 72000000,
+  "control_repeat": 24
+ },
+ "control_ran_statuses": ["OK"]
+}

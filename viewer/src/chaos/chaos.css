@@ -1,0 +1,103 @@
+/* CHAOS mode (just for fun, not part of the benchmark). Self-contained: a few colours copied from the viewer's
+   palette (docs/brand/BRAND.md) rather than importing its stylesheet. */
+:root {
+  color-scheme: dark;
+  --cx-bg: #0b0d11;
+  --cx-text: #e9eaec;
+  --cx-muted: #9aa1ab;
+  --cx-accent: #8ab4f8;
+  --cx-accent-ink: #0b1322;
+  --cx-line: rgba(255, 255, 255, 0.1);
+  --cx-glass: rgba(14, 17, 22, 0.82);
+  --cx-warn: #f5ce61;
+  --cx-bad: #ff8f8f;
+  --cx-good: #74d9a1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', 'Liberation Sans', Arial, sans-serif;
+  font-size: 13px;
+  color: var(--cx-text);
+  background: var(--cx-bg);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+html, body, #chaos-root { margin: 0; height: 100%; }
+body { overflow: hidden; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--cx-accent); outline-offset: 2px; }
+
+.cx-root { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; }
+
+/* The permanent "just for fun" strip. */
+.cx-strip {
+  display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap;
+  padding: 7px 14px; background: #1b1608; border-bottom: 1px solid #5c4a17; z-index: 2;
+}
+.cx-brand { display: flex; align-items: center; gap: 8px; color: var(--cx-text); text-decoration: none; font-weight: 700; white-space: nowrap; }
+.cx-brand .brand-mark { width: 24px; height: 24px; display: block; }
+.cx-notice { margin: 0; flex: 1 1 320px; color: #f3e3b0; line-height: 1.35; }
+.cx-notice b { color: var(--cx-warn); letter-spacing: 0.02em; }
+.cx-back { color: var(--cx-accent); white-space: nowrap; font-weight: 600; }
+
+.cx-stage { position: relative; min-height: 0; overflow: hidden; background: #18232d; }
+.cx-canvas { position: absolute !important; inset: 0; touch-action: none; }
+.cx-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--cx-muted); }
+
+.cx-ticker, .cx-stats, .cx-panel, .cx-reduced {
+  position: absolute; background: var(--cx-glass); border: 1px solid var(--cx-line); border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); backdrop-filter: blur(6px);
+}
+
+.cx-hud { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none; }
+.cx-hud > * { position: static; }
+.cx-ticker { width: min(420px, 100%); padding: 8px 12px 10px; }
+.cx-ticker h2 { margin: 0 0 4px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--cx-muted); font-weight: 600; }
+.cx-ticker ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.cx-ticker li { line-height: 1.35; font-size: 12.5px; }
+.cx-ticker li:nth-child(n + 4) { opacity: 0.6; }
+.cx-ticker time { font-family: ui-monospace, 'SF Mono', Menlo, 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 11.5px; color: var(--cx-warn); margin-right: 4px; }
+.cx-ticker .cx-resolved time { color: var(--cx-good); }
+.cx-ticker .cx-user time { color: var(--cx-accent); }
+.cx-quiet { color: var(--cx-muted); }
+
+.cx-stats { display: grid; grid-template-columns: repeat(2, minmax(0, auto)); gap: 6px 18px; padding: 9px 14px; flex: none; }
+.cx-stats div { display: flex; flex-direction: column; }
+.cx-stats b { font-size: 18px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.cx-stats span { font-size: 11px; color: var(--cx-muted); }
+
+.cx-panel { left: 12px; right: 12px; bottom: 12px; margin: 0 auto; max-width: 980px; padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.cx-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-btn {
+  min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #232832; cursor: pointer; font-weight: 600; white-space: nowrap;
+}
+.cx-btn:hover { background: #2c323d; }
+.cx-btn:active { transform: translateY(1px); }
+.cx-primary { background: var(--cx-accent); color: var(--cx-accent-ink); border-color: var(--cx-accent); }
+.cx-primary:hover { background: #a5c5fa; }
+.cx-sliders { display: flex; flex-wrap: wrap; gap: 6px 18px; flex: 1 1 260px; }
+.cx-sliders label { display: grid; gap: 2px; flex: 1 1 150px; min-width: 0; }
+.cx-sliders label > span { display: flex; justify-content: space-between; font-size: 12px; color: var(--cx-muted); }
+.cx-sliders output { color: var(--cx-text); font-variant-numeric: tabular-nums; font-weight: 600; }
+.cx-sliders input { width: 100%; accent-color: var(--cx-accent); margin: 0; height: 24px; }
+.cx-help { margin: 0; flex-basis: 100%; font-size: 11.5px; color: var(--cx-muted); }
+
+.cx-reduced { top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(380px, calc(100% - 32px)); padding: 16px 18px; text-align: center; z-index: 3; }
+.cx-reduced p { margin: 0 0 12px; line-height: 1.45; }
+
+/* Phones: compact ticker, counters in one row, a two-row control sheet. */
+@media (max-width: 640px) {
+  .cx-strip { padding: 6px 12px; gap: 4px 12px; }
+  .cx-notice { order: 3; flex-basis: 100%; font-size: 12px; }
+  .cx-brand span { font-size: 13px; }
+  .cx-hud { top: 8px; left: 8px; right: 8px; flex-direction: column-reverse; align-items: stretch; gap: 6px; }
+  .cx-ticker { width: 100%; padding: 6px 10px 8px; }
+  .cx-ticker li { font-size: 11.5px; }
+  .cx-ticker li:nth-child(n + 3) { display: none; }
+  .cx-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 8px; padding: 6px 10px; }
+  .cx-stats b { font-size: 15px; }
+  .cx-stats span { font-size: 10px; line-height: 1.2; }
+  .cx-panel { left: 8px; right: 8px; bottom: 8px; padding: 8px; gap: 8px; }
+  .cx-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .cx-btn { padding: 0 6px; font-size: 12px; min-height: 36px; white-space: normal; line-height: 1.15; }
+  .cx-sliders { flex-basis: 100%; }
+  .cx-help { display: none; }
+}

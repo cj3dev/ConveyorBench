@@ -1,0 +1,306 @@
+{
+ "scenario": "G-018-action-errors.json",
+ "rules": [
+  "04 s6",
+  "04 s7.1"
+ ],
+ "description": "Nineteen actions at tick 0: eleven are rejected with the documented codes (feedback keeps the submitted index), the two valid routes apply in list order so the later exit 2 wins (DIVERT:ITEM at tick 2), five notes are fine and the sixth gets E_NOTE_LIMIT. At tick 6, after item 1 has left on its truck, routing it is E_UNKNOWN_ITEM. Trap: aborting the whole list on the first error, renumbering feedback indices after skipping rejected actions, or letting the first route win over the later one.",
+ "script": {
+  "0": [
+   {
+    "op": "route",
+    "item": 99,
+    "node": "DV1",
+    "exit": 1
+   },
+   {
+    "op": "route",
+    "item": 1,
+    "node": "DV9",
+    "exit": 1
+   },
+   {
+    "op": "route",
+    "item": 1,
+    "node": "M1",
+    "exit": 1
+   },
+   {
+    "op": "route",
+    "item": 1,
+    "node": "DV1",
+    "exit": 3
+   },
+   {
+    "op": "merge_policy",
+    "node": "M1",
+    "policy": "PRIORITY",
+    "order": [
+     "s1",
+     "s1"
+    ]
+   },
+   {
+    "op": "merge_policy",
+    "node": "DV1",
+    "policy": "PRIORITY",
+    "order": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "op": "segment",
+    "seg": "s99",
+    "run": false
+   },
+   {
+    "op": "set_table",
+    "node": "DV1",
+    "table": {
+     "D_X": 1
+    }
+   },
+   {
+    "op": "set_table",
+    "node": "M1",
+    "table": {
+     "D_A": 0
+    }
+   },
+   {
+    "op": "unroute",
+    "item": 1,
+    "node": "DV9"
+   },
+   {
+    "op": "set_table",
+    "node": "DV1",
+    "table": {
+     "D_A": 7
+    }
+   },
+   {
+    "op": "route",
+    "item": 1,
+    "node": "DV1",
+    "exit": 1
+   },
+   {
+    "op": "route",
+    "item": 1,
+    "node": "DV1",
+    "exit": 2
+   },
+   {
+    "op": "note",
+    "text": "note 1",
+    "anchor": {
+     "item": 1
+    }
+   },
+   {
+    "op": "note",
+    "text": "note 2",
+    "anchor": {
+     "node": "DV1"
+    }
+   },
+   {
+    "op": "note",
+    "text": "note 3",
+    "anchor": {
+     "seg": "s1"
+    }
+   },
+   {
+    "op": "note",
+    "text": "note 4"
+   },
+   {
+    "op": "note",
+    "text": "note 5"
+   },
+   {
+    "op": "note",
+    "text": "note 6, one too many"
+   }
+  ],
+  "6": [
+   {
+    "op": "route",
+    "item": 1,
+    "node": "DV1",
+    "exit": 1
+   }
+  ]
+ },
+ "checkpoints": [
+  {
+   "after_tick": 0,
+   "feedback": [
+    0,
+    "E_UNKNOWN_ITEM"
+   ]
+  },
+  {
+   "after_tick": 0,
+   "feedback": [
+    1,
+    "E_UNKNOWN_NODE"
+   ]
+  },
+  {
+   "after_tick": 0,
+   "feedback": [
+    2,
+    "E_NODE_KIND"
+   ]
+  },
+  {
+   "after_tick": 0,
+   "feedback": [
+    3,
+    "E_EXIT_RANGE"
+   ]
+  },
+  {
+   "after_tick": 0,
+   "feedback": [
+    4,
+    "E_BAD_ORDER"
+   ]
+  },
+  {
+   "after_tick": 0,
+   "feedback": [
+    5,
+    "E_NODE_KIND"
+   ]
+  },
+  {
+   "after_tick": 0,
+   "feedback": [
+    6,
+    "E_UNKNOWN_SEGMENT"
+   ]
+  },
+  {
+   "after_tick": 0,
+   "feedback": [
+    7,
+    "E_UNKNOWN_DEST"
+   ]
+  },
+  {
+   "after_tick": 0,
+   "feedback": [
+    8,
+    "E_NODE_KIND"
+   ]
+  },
+  {
+   "after_tick": 0,
+   "feedback": [
+    9,
+    "E_UNKNOWN_NODE"
+   ]
+  },
+  {
+   "after_tick": 0,
+   "feedback": [
+    10,
+    "E_EXIT_RANGE"
+   ]
+  },
+  {
+   "after_tick": 0,
+   "feedback": [
+    18,
+    "E_NOTE_LIMIT"
+   ]
+  },
+  {
+   "after_tick": 0,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "tx": [
+    1,
+    "s1",
+    "s3",
+    "MERGE"
+   ]
+  },
+  {
+   "after_tick": 2,
+   "item": 1,
+   "at": {
+    "seg": "s6",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 2,
+   "tx": [
+    1,
+    "s3",
+    "s6",
+    "DIVERT:ITEM"
+   ]
+  },
+  {
+   "after_tick": 3,
+   "item": 1,
+   "at": {
+    "bin": "C_C"
+   }
+  },
+  {
+   "after_tick": 5,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 5,
+   "item": 1,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "after_tick": 6,
+   "feedback": [
+    0,
+    "E_UNKNOWN_ITEM"
+   ]
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 1,
+    "on_time": 1,
+    "late": 0,
+    "missorted": 0,
+    "refused": 0,
+    "s1": 0,
+    "s2": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "scenario": "G-009-stuck-fault.json",
+ "rules": [
+  "03 s3.6 DIVERTER_STUCK",
+  "03 s3.4 rule 1",
+  "03 s3.2 phase 1 order"
+ ],
+ "description": "Table D_B -> exit 1. Item 1 crosses before the STUCK(0) window [3,6) and takes exit 1; item 2 crosses at tick 3 and is forced to exit 0 (DIVERT:STUCK, then MISSORTED at bin entry); item 3 crosses at tick 6, the tick the fault ends in phase 1, and takes exit 1 again. Trap: applying the END event after transport (item 3 would go to s2) or keeping the diverter stuck after the end.",
+ "script": {
+  "0": [
+   {
+    "op": "set_table",
+    "node": "DV1",
+    "table": {
+     "D_B": 1
+    }
+   }
+  ]
+ },
+ "checkpoints": [
+  {
+   "after_tick": 1,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "tx": [
+    1,
+    "s1",
+    "s3",
+    "DIVERT:TABLE"
+   ]
+  },
+  {
+   "after_tick": 2,
+   "item": 1,
+   "at": {
+    "bin": "C_B"
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 2,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "tx": [
+    2,
+    "s1",
+    "s2",
+    "DIVERT:STUCK"
+   ]
+  },
+  {
+   "after_tick": 4,
+   "item": 2,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 4,
+   "outcome": [
+    2,
+    "MISSORTED"
+   ]
+  },
+  {
+   "after_tick": 5,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 3,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 6,
+   "tx": [
+    3,
+    "s1",
+    "s3",
+    "DIVERT:TABLE"
+   ]
+  },
+  {
+   "after_tick": 7,
+   "item": 3,
+   "at": {
+    "bin": "C_B"
+   }
+  },
+  {
+   "after_tick": 9,
+   "item": 2,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "after_tick": 10,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 10,
+   "outcome": [
+    3,
+    "ON_TIME"
+   ]
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 3,
+    "on_time": 2,
+    "late": 0,
+    "missorted": 1,
+    "refused": 0,
+    "s1": 0,
+    "s2": 0
+   }
+  }
+ ]
+}

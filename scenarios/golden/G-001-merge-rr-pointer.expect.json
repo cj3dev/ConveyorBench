@@ -1,0 +1,282 @@
+{
+ "scenario": "G-001-merge-rr-pointer.json",
+ "rules": [
+  "03 s3.3 step 2",
+  "03 s3.3 step 3"
+ ],
+ "description": "Three-input ROUND_ROBIN merge. Tick 2: pointer is after s1 and s2 has no claimant, so s3 wins (skip, not strict turn-taking and not layout order). Ticks 3: chute C_A is BLOCKED, s1 wins arbitration but cannot move, so the pointer must NOT advance; at tick 4 s1 wins again. Trap: advancing the round-robin pointer on a blocked winner (s2 would wrongly win at tick 4).",
+ "script": {},
+ "checkpoints": [
+  {
+   "after_tick": 0,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 0,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 1,
+   "at": {
+    "seg": "s4",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "tx": [
+    1,
+    "s1",
+    "s4",
+    "MERGE"
+   ]
+  },
+  {
+   "after_tick": 1,
+   "tx": [
+    3,
+    "IN1",
+    "s1",
+    "INDUCT"
+   ]
+  },
+  {
+   "after_tick": 2,
+   "item": 1,
+   "at": {
+    "seg": "s4",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 2,
+   "at": {
+    "seg": "s4",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 2,
+   "tx": [
+    2,
+    "s3",
+    "s4",
+    "MERGE"
+   ]
+  },
+  {
+   "after_tick": 3,
+   "item": 1,
+   "at": {
+    "seg": "s4",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 2,
+   "at": {
+    "seg": "s4",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 4,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 1,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 2,
+   "at": {
+    "seg": "s4",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 3,
+   "at": {
+    "seg": "s4",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 4,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 4,
+   "tx": [
+    3,
+    "s1",
+    "s4",
+    "MERGE"
+   ]
+  },
+  {
+   "after_tick": 5,
+   "item": 2,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 3,
+   "at": {
+    "seg": "s4",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 4,
+   "at": {
+    "seg": "s4",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 5,
+   "tx": [
+    4,
+    "s2",
+    "s4",
+    "MERGE"
+   ]
+  },
+  {
+   "after_tick": 6,
+   "item": 3,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 4,
+   "at": {
+    "seg": "s4",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 4,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 10,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 10,
+   "outcome": [
+    2,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 10,
+   "outcome": [
+    3,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 10,
+   "outcome": [
+    4,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 10,
+   "item": 1,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "after_tick": 10,
+   "item": 4,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 4,
+    "on_time": 4,
+    "late": 0,
+    "missorted": 0,
+    "refused": 0,
+    "s1": 0,
+    "s2": 0
+   }
+  }
+ ]
+}

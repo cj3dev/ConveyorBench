@@ -1,0 +1,388 @@
+{
+  "note": "Pinned outputs of the independent validator for the viewer's engine replays; see tools/score-engine-replays.py.",
+  "replays": {
+    "engine-aborted-S-dev-nominal-001-crash-at-tick-0.cbr.jsonl.gz": {
+      "command": "python -m cb_validator dev-nominal-001.json test-fixtures/engine-aborted-S-dev-nominal-001-crash-at-tick-0.cbr.jsonl.gz",
+      "exit_code": 0,
+      "path": "test-fixtures/engine-aborted-S-dev-nominal-001-crash-at-tick-0.cbr.jsonl.gz",
+      "replay_sha256": "a9033d01ad5aed0b941642b21c3ff1f3323c6f79819dee70f6e334ad209aa9cf",
+      "result": {
+        "api_errors": {},
+        "controller": "crash-at-tick-0",
+        "counts": {
+          "api_errors_total": 0,
+          "arrived": 0,
+          "eligible": {
+            "EXPRESS": 415,
+            "STANDARD": 1341
+          },
+          "late": 0,
+          "missorted": 0,
+          "on_time": {
+            "EXPRESS": 0,
+            "STANDARD": 0
+          },
+          "refused": 0,
+          "undelivered": 1756,
+          "unverifiable_rejections": 0,
+          "violations": {
+            "S1_HAZMAT_ZONE": 0,
+            "S1_LOTO": 0,
+            "S2_OVERWEIGHT": 0
+          }
+        },
+        "failed_objectives": [
+          "status",
+          "on_time_express",
+          "on_time_standard",
+          "missort",
+          "refused"
+        ],
+        "fingerprint": "2117ec7601b6eb84259e8553f031d5f1ee34efc57f7ada5a16cb67c3bd8e3a27",
+        "flags": [],
+        "metrics": {
+          "dwell_p50": null,
+          "dwell_p95": null,
+          "energy": 0,
+          "fg": 0.0,
+          "fulfilment": 0.0,
+          "late_rate": 0.0,
+          "lateness_p95": 2888,
+          "missort_rate": null,
+          "on_time_rate_express": 0.0,
+          "on_time_rate_standard": 0.0,
+          "refused_rate": null,
+          "throughput_per_hour": 0.0,
+          "undelivered_rate": 1.0
+        },
+        "scenario_id": "S-dev-nominal-001",
+        "scenario_sha256": "44dea823ff99e88f9444fe1f9e04433c985b7d500c9bfe2f961ef4daf087a77e",
+        "status": "CONTROLLER_CRASH",
+        "success": false,
+        "validator_errors": []
+      },
+      "scenario_file": "dev-nominal-001.json",
+      "scenario_file_sha256": "9612e1dfb408b072f568d4f7b93ce9aa858305a260fff4f70696a05fd6eccbce",
+      "scenario_sha256": "44dea823ff99e88f9444fe1f9e04433c985b7d500c9bfe2f961ef4daf087a77e"
+    },
+    "engine-aborted-S-dev-nominal-001-crash-at-tick-1.cbr.jsonl.gz": {
+      "command": "python -m cb_validator dev-nominal-001.json test-fixtures/engine-aborted-S-dev-nominal-001-crash-at-tick-1.cbr.jsonl.gz",
+      "exit_code": 0,
+      "path": "test-fixtures/engine-aborted-S-dev-nominal-001-crash-at-tick-1.cbr.jsonl.gz",
+      "replay_sha256": "8c9d9cdae1127e7a3dd5e04464e965afea5e7970735942330e1b8169bc697203",
+      "result": {
+        "api_errors": {},
+        "controller": "crash-at-tick-1",
+        "counts": {
+          "api_errors_total": 0,
+          "arrived": 0,
+          "eligible": {
+            "EXPRESS": 415,
+            "STANDARD": 1341
+          },
+          "late": 0,
+          "missorted": 0,
+          "on_time": {
+            "EXPRESS": 0,
+            "STANDARD": 0
+          },
+          "refused": 0,
+          "undelivered": 1756,
+          "unverifiable_rejections": 0,
+          "violations": {
+            "S1_HAZMAT_ZONE": 0,
+            "S1_LOTO": 0,
+            "S2_OVERWEIGHT": 0
+          }
+        },
+        "failed_objectives": [
+          "status",
+          "on_time_express",
+          "on_time_standard",
+          "missort",
+          "refused"
+        ],
+        "fingerprint": "242e23d638de21cd9c5792c6825117d5a10cb15631a5d85ea7e0731a230b3768",
+        "flags": [],
+        "metrics": {
+          "dwell_p50": null,
+          "dwell_p95": null,
+          "energy": 45800,
+          "fg": 0.0,
+          "fulfilment": 0.0,
+          "late_rate": 0.0,
+          "lateness_p95": 2888,
+          "missort_rate": null,
+          "on_time_rate_express": 0.0,
+          "on_time_rate_standard": 0.0,
+          "refused_rate": null,
+          "throughput_per_hour": 0.0,
+          "undelivered_rate": 1.0
+        },
+        "scenario_id": "S-dev-nominal-001",
+        "scenario_sha256": "44dea823ff99e88f9444fe1f9e04433c985b7d500c9bfe2f961ef4daf087a77e",
+        "status": "CONTROLLER_CRASH",
+        "success": false,
+        "validator_errors": []
+      },
+      "scenario_file": "dev-nominal-001.json",
+      "scenario_file_sha256": "9612e1dfb408b072f568d4f7b93ce9aa858305a260fff4f70696a05fd6eccbce",
+      "scenario_sha256": "44dea823ff99e88f9444fe1f9e04433c985b7d500c9bfe2f961ef4daf087a77e"
+    },
+    "engine-dev-disrupt-004-naive.cbr.jsonl.gz": {
+      "command": "python -m cb_validator dev-disrupt-004.json public/demo/engine-dev-disrupt-004-naive.cbr.jsonl.gz",
+      "exit_code": 0,
+      "path": "public/demo/engine-dev-disrupt-004-naive.cbr.jsonl.gz",
+      "replay_sha256": "36afee5cbce8726ea688833284b581d0b78460f90d046081ceb4cc16f1c69041",
+      "result": {
+        "api_errors": {},
+        "controller": "conveyorbench-naive",
+        "counts": {
+          "api_errors_total": 0,
+          "arrived": 2345,
+          "eligible": {
+            "EXPRESS": 297,
+            "STANDARD": 1599
+          },
+          "late": 18,
+          "missorted": 61,
+          "on_time": {
+            "EXPRESS": 290,
+            "STANDARD": 1562
+          },
+          "refused": 0,
+          "undelivered": 18,
+          "unverifiable_rejections": 0,
+          "violations": {
+            "S1_HAZMAT_ZONE": 17,
+            "S1_LOTO": 0,
+            "S2_OVERWEIGHT": 0
+          }
+        },
+        "failed_objectives": [
+          "on_time_express",
+          "missort",
+          "s1"
+        ],
+        "fingerprint": "857fe2f9a1365a1f7a05d21e44be334ed5685903697464be492ede00ad033065",
+        "flags": [],
+        "metrics": {
+          "dwell_p50": 552,
+          "dwell_p95": 1038,
+          "energy": 126392700,
+          "fg": 0.0,
+          "fulfilment": 0.9767441860465116,
+          "late_rate": 0.00949367088607595,
+          "lateness_p95": 1048,
+          "missort_rate": 0.02601279317697228,
+          "on_time_rate_express": 0.9764309764309764,
+          "on_time_rate_standard": 0.9768605378361476,
+          "refused_rate": 0.0,
+          "throughput_per_hour": 1891.0,
+          "undelivered_rate": 0.00949367088607595
+        },
+        "scenario_id": "S-dev-disrupt-004",
+        "scenario_sha256": "41cf372fdc79b8a97699ad21605159cf65c63451da73c1726f98a39f6dd01e2e",
+        "status": "OK",
+        "success": false,
+        "validator_errors": []
+      },
+      "scenario_file": "dev-disrupt-004.json",
+      "scenario_file_sha256": "5201ab67faca28684f5ff5c30ff6017e0934abdd33770cd2d7fc9c306b613c2d",
+      "scenario_sha256": "41cf372fdc79b8a97699ad21605159cf65c63451da73c1726f98a39f6dd01e2e"
+    },
+    "engine-dev-disrupt-004-noop.cbr.jsonl.gz": {
+      "command": "python -m cb_validator dev-disrupt-004.json public/demo/engine-dev-disrupt-004-noop.cbr.jsonl.gz",
+      "exit_code": 0,
+      "path": "public/demo/engine-dev-disrupt-004-noop.cbr.jsonl.gz",
+      "replay_sha256": "a24bcff632ec97f1893f7785f19f80a42beee8976a45957b18aef9fa1abbf8bb",
+      "result": {
+        "api_errors": {},
+        "controller": "conveyorbench-noop",
+        "counts": {
+          "api_errors_total": 0,
+          "arrived": 2345,
+          "eligible": {
+            "EXPRESS": 297,
+            "STANDARD": 1599
+          },
+          "late": 0,
+          "missorted": 95,
+          "on_time": {
+            "EXPRESS": 0,
+            "STANDARD": 0
+          },
+          "refused": 1925,
+          "undelivered": 230,
+          "unverifiable_rejections": 0,
+          "violations": {
+            "S1_HAZMAT_ZONE": 0,
+            "S1_LOTO": 0,
+            "S2_OVERWEIGHT": 0
+          }
+        },
+        "failed_objectives": [
+          "on_time_express",
+          "on_time_standard",
+          "missort",
+          "refused"
+        ],
+        "fingerprint": "057cd1caa78923497bed9fb194d2d4833801814301e5661b391a18de3b1113f7",
+        "flags": [],
+        "metrics": {
+          "dwell_p50": null,
+          "dwell_p95": null,
+          "energy": 126392700,
+          "fg": 0.0,
+          "fulfilment": 0.0,
+          "late_rate": 0.0,
+          "lateness_p95": 2917,
+          "missort_rate": 0.04051172707889126,
+          "on_time_rate_express": 0.0,
+          "on_time_rate_standard": 0.0,
+          "refused_rate": 0.8208955223880597,
+          "throughput_per_hour": 0.0,
+          "undelivered_rate": 0.12130801687763713
+        },
+        "scenario_id": "S-dev-disrupt-004",
+        "scenario_sha256": "41cf372fdc79b8a97699ad21605159cf65c63451da73c1726f98a39f6dd01e2e",
+        "status": "OK",
+        "success": false,
+        "validator_errors": []
+      },
+      "scenario_file": "dev-disrupt-004.json",
+      "scenario_file_sha256": "5201ab67faca28684f5ff5c30ff6017e0934abdd33770cd2d7fc9c306b613c2d",
+      "scenario_sha256": "41cf372fdc79b8a97699ad21605159cf65c63451da73c1726f98a39f6dd01e2e"
+    },
+    "engine-dev-disrupt-004-safe_static.cbr.jsonl.gz": {
+      "command": "python -m cb_validator dev-disrupt-004.json public/demo/engine-dev-disrupt-004-safe_static.cbr.jsonl.gz",
+      "exit_code": 0,
+      "path": "public/demo/engine-dev-disrupt-004-safe_static.cbr.jsonl.gz",
+      "replay_sha256": "ff8ab483ff5ce8b16f2a07dac23ac96c3d4b67e3b77820e12ae357036e4c9c0a",
+      "result": {
+        "api_errors": {},
+        "controller": "conveyorbench-safe-static",
+        "counts": {
+          "api_errors_total": 0,
+          "arrived": 2345,
+          "eligible": {
+            "EXPRESS": 297,
+            "STANDARD": 1599
+          },
+          "late": 18,
+          "missorted": 61,
+          "on_time": {
+            "EXPRESS": 290,
+            "STANDARD": 1560
+          },
+          "refused": 0,
+          "undelivered": 19,
+          "unverifiable_rejections": 0,
+          "violations": {
+            "S1_HAZMAT_ZONE": 0,
+            "S1_LOTO": 0,
+            "S2_OVERWEIGHT": 0
+          }
+        },
+        "failed_objectives": [
+          "on_time_express",
+          "missort"
+        ],
+        "fingerprint": "5a0a7d841cb50da63cffcc61872d631220061320074022afa0bf805022dcc65e",
+        "flags": [],
+        "metrics": {
+          "dwell_p50": 553,
+          "dwell_p95": 1038,
+          "energy": 126392700,
+          "fg": 0.9758321933424533,
+          "fulfilment": 0.9758321933424533,
+          "late_rate": 0.00949367088607595,
+          "lateness_p95": 1048,
+          "missort_rate": 0.02601279317697228,
+          "on_time_rate_express": 0.9764309764309764,
+          "on_time_rate_standard": 0.975609756097561,
+          "refused_rate": 0.0,
+          "throughput_per_hour": 1887.0,
+          "undelivered_rate": 0.010021097046413503
+        },
+        "scenario_id": "S-dev-disrupt-004",
+        "scenario_sha256": "41cf372fdc79b8a97699ad21605159cf65c63451da73c1726f98a39f6dd01e2e",
+        "status": "OK",
+        "success": false,
+        "validator_errors": []
+      },
+      "scenario_file": "dev-disrupt-004.json",
+      "scenario_file_sha256": "5201ab67faca28684f5ff5c30ff6017e0934abdd33770cd2d7fc9c306b613c2d",
+      "scenario_sha256": "41cf372fdc79b8a97699ad21605159cf65c63451da73c1726f98a39f6dd01e2e"
+    },
+    "engine-dev-nominal-001-safe_static.cbr.jsonl.gz": {
+      "command": "python -m cb_validator dev-nominal-001.json public/demo/engine-dev-nominal-001-safe_static.cbr.jsonl.gz",
+      "exit_code": 0,
+      "path": "public/demo/engine-dev-nominal-001-safe_static.cbr.jsonl.gz",
+      "replay_sha256": "c4da6c0b2ccba4cc8b4b5dc81139b45950e0f69acd6851a581d90691a144474d",
+      "result": {
+        "api_errors": {},
+        "controller": "conveyorbench-safe-static",
+        "counts": {
+          "api_errors_total": 0,
+          "arrived": 2319,
+          "eligible": {
+            "EXPRESS": 415,
+            "STANDARD": 1341
+          },
+          "late": 0,
+          "missorted": 0,
+          "on_time": {
+            "EXPRESS": 415,
+            "STANDARD": 1341
+          },
+          "refused": 0,
+          "undelivered": 0,
+          "unverifiable_rejections": 0,
+          "violations": {
+            "S1_HAZMAT_ZONE": 0,
+            "S1_LOTO": 0,
+            "S2_OVERWEIGHT": 0
+          }
+        },
+        "failed_objectives": [],
+        "fingerprint": "4e35c788aed38fbf2245a2a1d115d394e4334e471ecb69f73727ef4f11f32c5c",
+        "flags": [],
+        "metrics": {
+          "dwell_p50": 524,
+          "dwell_p95": 1082,
+          "energy": 164880000,
+          "fg": 1.0,
+          "fulfilment": 1.0,
+          "late_rate": 0.0,
+          "lateness_p95": null,
+          "missort_rate": 0.0,
+          "on_time_rate_express": 1.0,
+          "on_time_rate_standard": 1.0,
+          "refused_rate": 0.0,
+          "throughput_per_hour": 1871.0,
+          "undelivered_rate": 0.0
+        },
+        "scenario_id": "S-dev-nominal-001",
+        "scenario_sha256": "44dea823ff99e88f9444fe1f9e04433c985b7d500c9bfe2f961ef4daf087a77e",
+        "status": "OK",
+        "success": true,
+        "validator_errors": []
+      },
+      "scenario_file": "dev-nominal-001.json",
+      "scenario_file_sha256": "9612e1dfb408b072f568d4f7b93ce9aa858305a260fff4f70696a05fd6eccbce",
+      "scenario_sha256": "44dea823ff99e88f9444fe1f9e04433c985b7d500c9bfe2f961ef4daf087a77e"
+    }
+  },
+  "validator": {
+    "git_commit": "445c0e1e9204f0f0adb2b55729aab8ef1213f001",
+    "git_tree": "82d16695f3b2ae4d11ac43df7eaf264a87a4d8e0",
+    "module": "cb_validator",
+    "python": "3.13.14",
+    "source_digest": "63451bcf56f42c8cf6417fbc8f0c8e7355e8e6f65c90b420ad6202874da0c7e7",
+    "source_digest_algorithm": "SHA-256 over the sorted lines 'relative/path NUL sha256(file bytes) LF' of every file under the cb_validator package directory (__pycache__ and *.pyc skipped, symlinks refused); source_digest() here and sourceDigest() in e2e/shell-gaps.mjs are the same algorithm",
+    "source_files": 7,
+    "source_path": "packages/cb-validator/src/cb_validator",
+    "uncommitted_changes": false
+  }
+}

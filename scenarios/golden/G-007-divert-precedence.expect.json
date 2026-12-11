@@ -1,0 +1,197 @@
+{
+ "scenario": "G-007-divert-precedence.json",
+ "rules": [
+  "03 s3.4"
+ ],
+ "description": "One diverter with three exits decides four items by the four sources in precedence order: item 1 DEFAULT (no table entry for D_A), item 2 TABLE (D_B -> 1), item 3 ITEM (route to 2 overrides the table's D_C -> 1), item 4 STUCK (stuck exit 0 overrides its route to 2). Trap: letting an item instruction beat a STUCK fault, or letting the table beat an item instruction.",
+ "script": {
+  "1": [
+   {
+    "op": "set_table",
+    "node": "DV1",
+    "table": {
+     "D_B": 1,
+     "D_C": 1
+    }
+   }
+  ],
+  "5": [
+   {
+    "op": "route",
+    "item": 3,
+    "node": "DV1",
+    "exit": 2
+   }
+  ],
+  "6": [
+   {
+    "op": "route",
+    "item": 4,
+    "node": "DV1",
+    "exit": 2
+   }
+  ]
+ },
+ "checkpoints": [
+  {
+   "after_tick": 1,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "tx": [
+    1,
+    "s1",
+    "s2",
+    "DIVERT:DEFAULT"
+   ]
+  },
+  {
+   "after_tick": 2,
+   "item": 1,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 2,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "tx": [
+    2,
+    "s1",
+    "s3",
+    "DIVERT:TABLE"
+   ]
+  },
+  {
+   "after_tick": 4,
+   "item": 2,
+   "at": {
+    "bin": "C_B"
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 3,
+   "at": {
+    "seg": "s4",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 5,
+   "tx": [
+    3,
+    "s1",
+    "s4",
+    "DIVERT:ITEM"
+   ]
+  },
+  {
+   "after_tick": 6,
+   "item": 3,
+   "at": {
+    "bin": "C_C"
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 4,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 4,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 7,
+   "tx": [
+    4,
+    "s1",
+    "s2",
+    "DIVERT:STUCK"
+   ]
+  },
+  {
+   "after_tick": 8,
+   "item": 4,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 10,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 10,
+   "outcome": [
+    2,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 10,
+   "outcome": [
+    3,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 10,
+   "outcome": [
+    4,
+    "ON_TIME"
+   ]
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 4,
+    "on_time": 4,
+    "late": 0,
+    "missorted": 0,
+    "refused": 0,
+    "s1": 0,
+    "s2": 0
+   }
+  }
+ ]
+}

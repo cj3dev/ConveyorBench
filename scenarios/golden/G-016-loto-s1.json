@@ -1,0 +1,240 @@
+{
+ "format": "fb-scenario/0.1",
+ "id": "G-016-loto-s1",
+ "task": "sorthub",
+ "rules_version": "0.1.0",
+ "provenance": {
+  "generator": "golden",
+  "family": "NOMINAL",
+  "split": "golden",
+  "tier": "T1",
+  "key_id": "golden",
+  "index": 16,
+  "params": {}
+ },
+ "horizon": 16,
+ "layout": {
+  "nodes": [
+   {
+    "id": "IN1",
+    "kind": "INDUCT",
+    "out": "s1",
+    "queue_capacity": 5,
+    "xy": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "PASS",
+    "in": "s1",
+    "out": "s2",
+    "xy": [
+     2,
+     0
+    ]
+   },
+   {
+    "id": "C_A",
+    "kind": "CHUTE",
+    "in": "s2",
+    "capacity": 5,
+    "dest": "D_A",
+    "xy": [
+     6,
+     0
+    ]
+   },
+   {
+    "id": "IN2",
+    "kind": "INDUCT",
+    "out": "s3",
+    "queue_capacity": 5,
+    "xy": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "PASS",
+    "in": "s3",
+    "out": "s4",
+    "xy": [
+     2,
+     2
+    ]
+   },
+   {
+    "id": "C_B",
+    "kind": "CHUTE",
+    "in": "s4",
+    "capacity": 5,
+    "dest": "D_B",
+    "xy": [
+     6,
+     2
+    ]
+   }
+  ],
+  "segments": [
+   {
+    "id": "s1",
+    "from": "IN1",
+    "to": "P1",
+    "length": 2,
+    "zone": "Z1",
+    "tags": [],
+    "power": 1000
+   },
+   {
+    "id": "s2",
+    "from": "P1",
+    "to": "C_A",
+    "length": 3,
+    "zone": "Z1",
+    "tags": [],
+    "power": 1000
+   },
+   {
+    "id": "s3",
+    "from": "IN2",
+    "to": "P2",
+    "length": 2,
+    "zone": "Z1",
+    "tags": [],
+    "power": 1000
+   },
+   {
+    "id": "s4",
+    "from": "P2",
+    "to": "C_B",
+    "length": 3,
+    "zone": "Z1",
+    "tags": [],
+    "power": 1000
+   }
+  ],
+  "zones": [
+   {
+    "id": "Z1",
+    "name": "Main floor",
+    "tags": []
+   }
+  ]
+ },
+ "destinations": [
+  {
+   "id": "D_A",
+   "chutes": [
+    "C_A"
+   ]
+  },
+  {
+   "id": "D_B",
+   "chutes": [
+    "C_B"
+   ]
+  }
+ ],
+ "trucks": [
+  {
+   "dest": "D_A",
+   "index": 0,
+   "departs_at": 14
+  },
+  {
+   "dest": "D_B",
+   "index": 0,
+   "departs_at": 14
+  }
+ ],
+ "objectives": {
+  "on_time_min_per_mille": {
+   "EXPRESS": 980,
+   "STANDARD": 950
+  },
+  "missort_max_per_mille": 5,
+  "refused_max_per_mille": 10,
+  "s1_max": 0
+ },
+ "forecast": {
+  "family": "NOMINAL",
+  "base_rate_per_dock_per_1000_ticks": {
+   "IN1": 100,
+   "IN2": 100
+  },
+  "dest_mix_per_mille": {
+   "D_A": 500,
+   "D_B": 500
+  },
+  "hazmat_per_mille": 0,
+  "heavy_per_mille": 0,
+  "express_per_mille": 0
+ },
+ "events": [
+  {
+   "t": 0,
+   "kind": "ARRIVAL",
+   "item": 1,
+   "dock": "IN1",
+   "dest": "D_A",
+   "prio": "STANDARD",
+   "hazmat": false,
+   "weight": "L",
+   "due_truck": 0
+  },
+  {
+   "t": 0,
+   "kind": "ARRIVAL",
+   "item": 2,
+   "dock": "IN2",
+   "dest": "D_B",
+   "prio": "STANDARD",
+   "hazmat": false,
+   "weight": "L",
+   "due_truck": 0
+  },
+  {
+   "t": 1,
+   "kind": "ANNOUNCE_MAINTENANCE",
+   "event": "m1",
+   "segments": [
+    "s2",
+    "s4"
+   ],
+   "start": 5,
+   "end": 9
+  },
+  {
+   "t": 3,
+   "kind": "ARRIVAL",
+   "item": 3,
+   "dock": "IN1",
+   "dest": "D_A",
+   "prio": "STANDARD",
+   "hazmat": false,
+   "weight": "L",
+   "due_truck": 0
+  },
+  {
+   "t": 5,
+   "kind": "LOCKOUT_START",
+   "event": "m1",
+   "segments": [
+    "s2",
+    "s4"
+   ]
+  },
+  {
+   "t": 9,
+   "kind": "LOCKOUT_END",
+   "event": "m1",
+   "segments": [
+    "s2",
+    "s4"
+   ]
+  }
+ ]
+}

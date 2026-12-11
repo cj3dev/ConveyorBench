@@ -1,0 +1,266 @@
+{
+ "scenario": "G-006-chain-block.json",
+ "rules": [
+  "03 s3.3 step 3 (chain)",
+  "03 s3.3 step 1 (INDUCT)"
+ ],
+ "description": "Six items queue at IN1 (two per tick) and form a packed chain queue -> s1 -> M1 -> s3 -> bin. From tick 4 every tick moves one item into the bin, shifts every belt item by one slot, transfers the s1 head through the merge and pulls the queue head onto s1, all in the same tick (a 5-long occupancy chain). Trap: visiting slots in ascending order (slot 1 sees slot 2 still occupied) or moving queue heads only into cells that were empty at the start of the tick.",
+ "script": {},
+ "checkpoints": [
+  {
+   "after_tick": 0,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 0,
+   "item": 2,
+   "at": {
+    "queue": "IN1",
+    "pos": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 2,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 3,
+   "at": {
+    "queue": "IN1",
+    "pos": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 4,
+   "at": {
+    "queue": "IN1",
+    "pos": 1
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 3,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 4,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 5,
+   "at": {
+    "queue": "IN1",
+    "pos": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 6,
+   "at": {
+    "queue": "IN1",
+    "pos": 1
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 1,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 3,
+   "at": {
+    "seg": "s3",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 4,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 5,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 6,
+   "at": {
+    "queue": "IN1",
+    "pos": 0
+   }
+  },
+  {
+   "after_tick": 4,
+   "tx": [
+    4,
+    "s1",
+    "s3",
+    "MERGE"
+   ]
+  },
+  {
+   "after_tick": 4,
+   "tx": [
+    5,
+    "IN1",
+    "s1",
+    "INDUCT"
+   ]
+  },
+  {
+   "after_tick": 5,
+   "item": 2,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 3,
+   "at": {
+    "seg": "s3",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 5,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 6,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 3,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 6,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 5,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 6,
+   "at": {
+    "seg": "s3",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 9,
+   "item": 6,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 11,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 11,
+   "outcome": [
+    6,
+    "ON_TIME"
+   ]
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 6,
+    "on_time": 6,
+    "late": 0,
+    "missorted": 0,
+    "refused": 0,
+    "s1": 0,
+    "s2": 0
+   }
+  }
+ ]
+}

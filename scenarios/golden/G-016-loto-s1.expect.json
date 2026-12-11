@@ -1,0 +1,235 @@
+{
+ "scenario": "G-016-loto-s1.json",
+ "rules": [
+  "03 s3.7 S1_LOTO",
+  "03 s3.6 MAINTENANCE",
+  "04 s6 segment"
+ ],
+ "description": "Maintenance on s2 and s4 during [5,9), announced at tick 1. Item 1 is at the head of s2 when the lockout starts (tick 5): one S1_LOTO, then it is frozen until tick 9 (it cannot even enter the OK chute). Item 3 is at the s1 head at tick 5 and cannot enter the locked segment, so no violation. On the parallel line the controller clears s4 by stopping s3 at tick 1 and restarting it at tick 9: item 2 never touches s4 during the window, no violation. Trap: counting S1_LOTO every tick of the window (4), applying LOCKOUT_START after transport (item 1 would reach the bin), or counting the item waiting upstream.",
+ "script": {
+  "1": [
+   {
+    "op": "segment",
+    "seg": "s3",
+    "run": false
+   }
+  ],
+  "9": [
+   {
+    "op": "segment",
+    "seg": "s3",
+    "run": true
+   }
+  ]
+ },
+ "checkpoints": [
+  {
+   "after_tick": 1,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 5,
+   "violation": [
+    "S1_LOTO",
+    1,
+    "s2"
+   ]
+  },
+  {
+   "after_tick": 5,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 9,
+   "item": 1,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 9,
+   "item": 3,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 9,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 9,
+   "tx": [
+    3,
+    "s1",
+    "s2",
+    "PASS"
+   ]
+  },
+  {
+   "after_tick": 10,
+   "item": 3,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 10,
+   "item": 2,
+   "at": {
+    "seg": "s4",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 10,
+   "tx": [
+    2,
+    "s3",
+    "s4",
+    "PASS"
+   ]
+  },
+  {
+   "after_tick": 12,
+   "item": 3,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 12,
+   "item": 2,
+   "at": {
+    "seg": "s4",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 13,
+   "item": 2,
+   "at": {
+    "bin": "C_B"
+   }
+  },
+  {
+   "after_tick": 14,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 14,
+   "outcome": [
+    2,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 14,
+   "outcome": [
+    3,
+    "ON_TIME"
+   ]
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 3,
+    "on_time": 3,
+    "late": 0,
+    "missorted": 0,
+    "refused": 0,
+    "s1": 1,
+    "s2": 0
+   }
+  }
+ ]
+}

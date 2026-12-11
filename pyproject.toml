@@ -1,0 +1,50 @@
+[project]
+name = "conveyorbench-workspace"
+version = "0.1.0.dev0"
+description = "ConveyorBench development workspace (not published)"
+requires-python = ">=3.12,<3.14"
+dependencies = ["conveyorbench", "cb-validator", "cb-eval", "cb-harness"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv.sources]
+conveyorbench = { workspace = true }
+cb-validator = { workspace = true }
+cb-eval = { workspace = true }
+cb-harness = { workspace = true }
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "hypothesis>=6.100",
+  "jsonschema>=4.23",
+  "ruff>=0.6",
+  "import-linter>=2.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["packages/conveyorbench/tests", "packages/cb-validator/tests", "packages/cb-eval/tests", "packages/cb-harness/tests", "tools"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+# These two evaluator sources are left byte-identical to the code that qualified the active exam
+# (validity protocol 3 records the evaluator's source hash); their style nits wait for the next exam.
+[tool.ruff.lint.per-file-ignores]
+"packages/cb-eval/src/cb_eval/docker_episode.py" = ["SIM102"]
+"packages/cb-eval/src/cb_eval/evidence.py" = ["I001"]
+
+[tool.importlinter]
+root_packages = ["conveyorbench", "cb_validator", "cb_eval", "cb_harness"]
+
+[[tool.importlinter.contracts]]
+name = "The independent validator never imports the engine, SDK or evaluator"
+type = "forbidden"
+source_modules = ["cb_validator"]
+forbidden_modules = ["conveyorbench", "cb_eval"]

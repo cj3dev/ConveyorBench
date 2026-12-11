@@ -1,0 +1,222 @@
+{
+  "authority": {
+    "original_0.4_private_candidate": "FAIL (permanent; untouched)",
+    "owner_approval_sha256": "70ff278248032468c4e664d5a673e5a8d2c8d934365e216491f438a8e0e21b9e",
+    "private_inputs_read": false,
+    "q2_protocol_doc": "docs/qualification-0.4-q2.md",
+    "release_qualification_doc": "docs/harness/release-qualification.md"
+  },
+  "estimates_not_measured": {
+    "disk": "about 0.1-0.3 GB private output",
+    "runtime_per_reference": "about 1-3 h (120 days / 2 workers plus 24 sample and timeout reruns); hard cap is the 20 h official wall"
+  },
+  "evaluation": {
+    "archive_import": {
+      "command": "fb_eval.cli import SRC.tar DEST_ROOT (positional); DEST_ROOT made 0700 by the launcher; umask 022",
+      "umask": "022"
+    },
+    "completeness_rule": "run_evaluations.py COMPLETE: cli exit 0, manifest complete, no incomplete reasons/blockers/disagreement/unsampled strata, pinned image/submission/limits/policy/wall/generator/code identities, frozen roster and result hashes, no EVAL_INFRA_ERROR day, and the frozen qualifier's safety/selected-source/determinism checks.",
+    "controller_seed_mode": {
+      "commitment": "44b38ad1900449327a0ab187623442eca7ceae3178e1452622266a2382385eda",
+      "mode": "32 random bytes written to a new 0600 file by `diag_generate.py mint-secret --out PATH` (O_EXCL; prints only the sha256), passed via --secret-file in hidden mode; same secret for both references",
+      "strip_caveat": "fb_eval.cli run strips the secret file bytes; mint-secret rejects whitespace edge bytes"
+    },
+    "determinism_sample": 24,
+    "entry": "python -B -P -m fb_eval.cli run via tools/diagnostics/run_evaluations.py (official path; no custom scorer)",
+    "frozen_set": "SCENARIO-HASHES.sha256 of the 120 drawn days, passed as --frozen-set",
+    "hidden": true,
+    "image_digest": "sha256:4dfc0586870707e08030d8a06db8801b36ad35cefb6a1067a5a3128fe00e30a3",
+    "image_tag": "factorybench/controller-py312:release-0.4-rc1",
+    "limits": {
+      "episode_ms": 600000,
+      "max_actions_per_tick": 10000,
+      "memory_mb": 1024,
+      "reset_ms": 30000,
+      "step_ms": 500
+    },
+    "python": "/home/hubadmin/Agenticwork/FactoryBench/.venv/bin/python3",
+    "python_note": "Venv .pth files point at another checkout; the launcher sets PYTHONPATH to the runtime worktree packages and probes module files and code_identities before and after each role.",
+    "python_version": [
+      3,
+      12,
+      13
+    ],
+    "references": {
+      "pre_check": "the launcher's official import of each tar must print canonical_sha256 before any run; mismatch aborts. Raw tar sha256 equals canonical for both (development manifests submission_sha256).",
+      "ref_a": {
+        "archive": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-frozen-references/ref_a-0b8f15171941a576b6cb34b10b60aca18a9c34876f933ee90066337ea8c12d5c.tar",
+        "candidate": "A9; exact bytes accepted for joint freeze",
+        "canonical_sha256": "0b8f15171941a576b6cb34b10b60aca18a9c34876f933ee90066337ea8c12d5c",
+        "controller_source_sha256": "b7a9d14bf8508800b402823941a2902055a83d936caace2105ba065b2843de37"
+      },
+      "ref_b": {
+        "archive": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-frozen-references/ref_b-bfe38399bfb16e84291cb171f391447e19ebe4394864aa8b0ac87649a6a847d6.tar",
+        "candidate": "B10; exact bytes accepted for joint freeze",
+        "canonical_sha256": "bfe38399bfb16e84291cb171f391447e19ebe4394864aa8b0ac87649a6a847d6",
+        "controller_source_sha256": "4d03a30201f984e5a79db0e410311a28df3a67ae95c944d017f19f1e5abaad23"
+      }
+    },
+    "runs": "Exactly one full-roster official evaluation per reference, ref_a then ref_b. ref_b starts only after ref_a passes every launcher binding check. No automatic or manual rerun, no replacement cohort, no tuning. Any incomplete or invalid run: stop, retain everything, validation INCOMPLETE, q2 stops.",
+    "scored_vs_invalid": "Scored crashes, timeouts and wall exhaustion inside a COMPLETE run are failures in the denominator. Invalid or infrastructure evidence is INCOMPLETE, never a pass and never retried.",
+    "submission_wall_ms": 72000000,
+    "submission_wall_note": "cli `run` passes no wall; evaluate() default 120*600000 = 72,000,000 = protocol value; the launcher checks the manifest value.",
+    "timing_confirmation": "official evaluator reruns timeouts once and the 24-day stratified sample; all automatic repeats retained, none selected by the operator",
+    "workers": 2
+  },
+  "format": "fb-public-ref-diagnostic-plan/0.1",
+  "frozen_source": {
+    "branch": "DETACHED at frozen head",
+    "engine_source_sha256": "a4b10cd8f0a2e197f0c6b83fbed9637c52a30a24e7afe5162c90904cc54b791f",
+    "evaluator_identity_note": "New package identity, disclosed before freeze: fb_eval differs from the 0.4 runtime 0cec912 (b42fdab1...) only in admission files candidate_registry.py and release_candidate.py; every evaluation/scoring/generation/import file listed below is byte-identical to 0cec912. Development screens ran under b42fdab1; this panel is the first run under fcfdd44b and does not reuse b42fdab1.",
+    "evaluator_source_sha256": "fcfdd44b05631bff09cb952c9e2b075efc0b09b087ed6f0fc5e2282c3b018b44",
+    "file_sha256": {
+      "/home/hubadmin/Agenticwork/scripts/agent-build-scope.sh": "653341615cbf736176b17651d2b02514e806e762b342bf54d8807111d5134593",
+      "packages/factorybench/src/factorybench/scenarios/generate.py": "f9c5310fa73830932909f145f9c5b491d38605f1188779c4cdb131d0ee751807",
+      "packages/factorybench/src/factorybench/scenarios/params.py": "6d44f890c4632756cbdaa983866d72cf17e412fd79515881e5c146187315b0db",
+      "packages/fb-eval/src/fb_eval/candidate_registry.py": "6ed2f82ca4e1d07321c8e620b2fa255c8d350ded208a7e38eb28b641c4e1a242",
+      "packages/fb-eval/src/fb_eval/cli.py": "55cc4dd83f8e120f5a8f52b6a113a69b5bcd0d5b2bc27b5cb49bae1a242168e6",
+      "packages/fb-eval/src/fb_eval/evaluate.py": "5b66bce044117c7bd5eaa8cb10ec8ea25f7eee32147ba0bfd3f4d70c5756ef0c",
+      "packages/fb-eval/src/fb_eval/evidence.py": "0c86c8e84da5d58a6f4cd90c0ee86de13f44f5019754e45b65d6b9e7717a953a",
+      "packages/fb-eval/src/fb_eval/qualify.py": "39bbbdbf6197573b9057207615e5ada6c0ce4a3fcb0a28f58fa2d37b58cdda73",
+      "packages/fb-eval/src/fb_eval/release.py": "386f9faa8a8c503f5cafe241dc29e732f5b5d3b5ba748185408d454e1d33a66e",
+      "packages/fb-eval/src/fb_eval/release_candidate.py": "65683ccde62056d0f584be0f172785392d2eaf4cbad9f33e9ce9c9c61b691f02",
+      "packages/fb-validator/src/fb_validator/score.py": "02173bbcccb6bf363ddee154fab9d2cb44a3442e251de6fd23b543c74bacd6e9",
+      "schemas/factorybench-0.1.schema.json": "aef54621114697fb98f3cca6dd0e367bb72351274d671652dd667bfa54a768d2",
+      "tools/diagnostics/run_evaluations.py": "440b64c9b2c6c0b2c01960a7ce96f1c917404093bbbc7dc996b3ad1c4cce10d3",
+      "tools/diagnostics/verdict.py": "65bf40e94f06f1f152b9b021b39ad9c4f8f2c9f3a3ae1785f03d2bf28e6d9cab"
+    },
+    "generator": "factorybench.scenarios/0.4",
+    "head": "ba5606a3916f1e3438cd07aee6f3cbbc63b25a69",
+    "head_note": "Code commit X, fixed before the draw. Protocol commit P is a direct child adding only docs/validation/q2-public-0.4/; runtime uses detached X.",
+    "protocol_json": {
+      "path": "docs/qualification-0.4-protocol.json",
+      "sha256": "29a9a70166c24288d382416b20ffdbc5810c29c83a3f7fe8f53d5a927ca1381f"
+    },
+    "repo": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-validation-runtime",
+    "repo_kind": "detached git worktree of the integration repository at `head`; tracked clean, no untracked files under packages/*/src (code_identities hash the working tree)",
+    "source_tree_packages_factorybench_src": "0d0c2d409f1f8228c0b0e6b64031070881d34b8d",
+    "tracked_tree_must_be_clean": true,
+    "untracked_allowed": [],
+    "validator_source_sha256": "8bc88a3d4a86c625412b98b2940daf1d1131a6d83f4009083ec9def264761dbf"
+  },
+  "generation": {
+    "api": "factorybench.scenarios.generate.generate(family, *, key: bytes, key_id: str, index: int, split: str, params=None); up to 64 deterministic attempts; accepted scenario provenance.params.generation_attempt = rejections for that index",
+    "attempt_accounting": "Production generate() runs unchanged under the counting wrapper; every attempt is journaled. Exhaustion, any other error or a count mismatch ends the draw INVALID_INCOMPLETE (observed_only=true): validation is INCOMPLETE and q2 stops. No later day, replacement key or redraw.",
+    "canonical_bytes": "factorybench.canon.canonical_json(scenario) + b'\\n'; hash = factorybench.canon.canonical_hash(scenario)",
+    "cli_available": false,
+    "cli_note": "`fb gen` is hard-wired to the public dev key and fb_eval.release_candidate to a private key and the candidate ledger, so generation uses the reviewed tools/diagnostics/diag_generate.py, which calls production generate() unchanged.",
+    "cohorts": [
+      {
+        "first_index": 2000,
+        "indices": "2000..2029 inclusive",
+        "label_in_reporting": "ordinary",
+        "per_family": 30,
+        "split": "dev",
+        "total": 90
+      },
+      {
+        "first_index": 2000,
+        "indices": "2000..2009 inclusive",
+        "label_in_reporting": "shifted",
+        "per_family": 10,
+        "split": "hidden-shift",
+        "total": 30
+      }
+    ],
+    "diagnostic_key_sha256": "7f104750687ab178ffd87025f1a8d42488d1884d8dde1cedd0f611d1780050ec",
+    "diagnostic_key_utf8": "factorybench-q2-public-validation-04-25809d4ccc3daf1b80d7a339",
+    "families": [
+      "NOMINAL",
+      "SURGE",
+      "DISRUPT"
+    ],
+    "forbidden_keys": [
+      "factorybench-public-dev-key-2026.1",
+      "factorybench-rejection-audit-public-v1",
+      "factorybench-generator-holdout-2026-10-29-v2",
+      "factorybench-public-ref-diagnostic-04-0c979b8bc2bdab631b91ded8",
+      "any private/candidate key"
+    ],
+    "index_range_verification": "generate() requires index >= 0; id = f'S-{split}-{family.lower()}-{index:03d}' (4 digits); longest id S-hidden-shift-disrupt-2009 is 27 chars <= 32; 120 ids distinct (abi_audit). Fresh key, so prior index use under other keys is irrelevant; content overlap is checked after the draw.",
+    "journal": "RESULTS.jsonl in a new 0700 directory: start row, one fsynced row per declared day, terminal row; then SCENARIO-HASHES.sha256, MANIFEST.sha256, REJECTIONS.tsv.",
+    "key_generation": "Minted once locally after the joint A9/B10 freeze and before committing P: 'factorybench-q2-public-validation-04-' + secrets.token_hex(12). No generator call occurred. The public key and its SHA256 are fixed here before any draw; the key is never reused or replaced.",
+    "key_id": "q2pubval04-r1",
+    "key_id_regex": "[A-Za-z][A-Za-z0-9_-]{0,31}",
+    "key_id_regex_check": "fullmatch passes (13 chars)",
+    "key_is_secret": false,
+    "no_params_override": true,
+    "order": "for split in (dev, hidden-shift): for family in (NOMINAL, SURGE, DISRUPT): for index ascending",
+    "overlap_check": "release.public_replay_overlaps over repository replays plus the 13 served-gallery files (served-replays.json), and release.public_scenario_overlaps over repository scenarios/dev and scenarios/retired. Any hit is INVALID_OVERLAP: validation INCOMPLETE, q2 stops.",
+    "rejection_gate": "per split/family cell over all candidate draws: 5 * rejected <= accepted + rejected (<=20%); accepted is fixed at 30 or 10. Computed by tools/diagnostics/verdict.py:assess from the journal.",
+    "standard_split_choice": {
+      "chosen": "dev",
+      "reason": "default_params differs only for split == 'hidden-shift'; dev and hidden-id give identical ranges, and S-hidden-id-* matches the exam-id pattern. Public hidden-shift ids and the aggregate projection may be reported; hidden-shift scenario files and every replay stay outside the gallery and repository.",
+      "rejected": "hidden-id"
+    },
+    "total_days": 120
+  },
+  "generation_script": {
+    "invocation": "<PY> -I -B <runtime>/tools/diagnostics/diag_generate.py generate --repo --plan --plan-sha256 --script-sha256 --controller-secret --controller-secret-sha256 --out --public-replay x13",
+    "name": "diag_generate.py",
+    "sha256": "ef220025579e8db4db45e301132918eb5227e7b38cd4c7154e4ce4e36e4f83b0"
+  },
+  "outputs": {
+    "final_record": "fb-q2-public-validation-record/1 written by root at the terminal state (schema: docs/validation/q2-public-0.4/final-record-SCHEMA.md).",
+    "generation_gate_record": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-validation-public-r1/GENERATION-GATE.json",
+    "generation_receipt": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-validation-public-r1/generation-receipt.json",
+    "never_emitted": [
+      "raw reference actions",
+      "reference code or archive contents",
+      "replay or trace excerpts",
+      "controller log tails",
+      "validator free-text"
+    ],
+    "private_out": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-validation-private-r1/evaluation",
+    "private_parent": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-validation-private-r1",
+    "private_restricted": "private_out holds imports, both evaluations (results, replays, timing, diagnostics), summaries, stderr, logs, ROLE-*.json and PUBLIC-OUTPUT.json. Mode 0700. Never read into model/author context; no reference source, trace, replay, action or log leaves it.",
+    "public_allowlist": [
+      "public scenario id",
+      "per-cell days / A successes / B successes / both-fail / A-only / B-only",
+      "success boolean per reference",
+      "official status code",
+      "failed objective names",
+      "official flags",
+      "generation accepted/rejected counts per cell",
+      "hashes and commitments"
+    ],
+    "public_out": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-validation-public-r1/days",
+    "public_output_copy": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-validation-public-r1/PUBLIC-OUTPUT.json",
+    "verifier_inputs": "docs/validation/q2-public-0.4/verifier-inputs.json (fb-q2-validation-verifier-inputs/1), committed in P: exact receipt, gate-record and PUBLIC-OUTPUT-copy paths, the four exact evaluation manifest/results paths, frozen references and non-operator tool pins. The run record keeps the launcher's unchanged ten keys.",
+    "verifier_private_access": "A future independent verifier may locally hash ONLY the four exact evaluation manifest/results files named in verifier-inputs.json; their bytes stay out of model context and output. No original private input, key, secret, log, replay, controller or directory browsing of private_out."
+  },
+  "purpose": "The single fresh public validation panel for approved reference-only revision 0.4-q2 (CJ decision 13). Each reference separately needs >=88/90 dev and 30/30 hidden-shift with complete evidence; every generation cell needs rejection <=20%. A FAIL or INCOMPLETE stops q2 before any private draw. Not a private exam, not qualification, not tuning input.",
+  "scheduling": {
+    "heavy_slots": "both heavy slots must be free before generation and before evaluation",
+    "launch_now": false,
+    "wrapper": "/home/hubadmin/Agenticwork/scripts/agent-build-scope.sh --"
+  },
+  "status": "PROSPECTIVE_COMMIT_PENDING_FINAL_REVIEW_NO_DRAWS",
+  "stop_rules": {
+    "after_pass": "Only a final record with verdict PASS (numerical PASS plus independent review) permits the single private q2 admission in the same parent and ledger. That admission and draw are root actions already authorized by decision 13; no repeat approval absent scope departure.",
+    "before_draw": "Any preflight refusal, path/permission/hash mismatch or missing commitment before the draw is fixed and recommitted: routine nonsemantic path/schema corrections keep the existing authorization, preserve the superseded prospective commit with an explicit no-draw record, and leave the frozen pair, key, cohort and gates unchanged. Any semantic change (pair, key, cohort, gate) is out of scope.",
+    "evaluation": "launcher INCOMPLETE or REFUSED after the draw: validation INCOMPLETE; q2 stops; ref_b NOT_RUN if ref_a stopped.",
+    "generation": "exit != 0, not 122 strict rows, terminal != COMPLETE, observed_only != false, any overlap failure, set/manifest/TSV hash mismatch: validation INCOMPLETE; q2 stops; no replacement key.",
+    "generation_gate_before_evaluation": "MANDATORY: after the exit-0 receipt, start_evaluation_q2.py runs the pinned generation gate. Rejection above 20% in any of the six cells is validation FAIL with evaluation NOT_RUN; INCOMPLETE or REFUSED also stops with evaluation NOT_RUN. Neither reference starts unless the gate is READY_FOR_EVALUATION.",
+    "no_adaptive_extension": true,
+    "no_classified_witness_retry_panel": true,
+    "no_reference_edits_after_freeze": true,
+    "no_second_key": true,
+    "numerical": "assess INCOMPLETE or FAIL: q2 stops; no tuning followed by another validation key.",
+    "retention": "every failed, incomplete and complete version is kept unchanged",
+    "terminal_record": "Every terminal path (FAIL, INCOMPLETE, PASS) ends with a final validation record; absent stages are null, never fabricated."
+  },
+  "validation_gate": {
+    "complete_is_not_pass": true,
+    "generation": "six cells exactly 30/30/30/10/10/10 accepted and 5*rejected <= accepted+rejected in each",
+    "generation_gate": "Mandatory and executable before either reference: start_evaluation_q2.py runs the pinned generation gate and starts run_evaluations.py only on READY_FOR_EVALUATION. A coherent cell with 5*rejected > accepted+rejected is validation FAIL (generation_rejection_rate), evaluation NOT_RUN. READY_FOR_EVALUATION is never validation PASS.",
+    "helper": "tools/diagnostics/verdict.py:assess (sha256 65bf40e9...)",
+    "pass_requires": "generation COMPLETE with receipt; generation gate (attest_validation.py generation) READY_FOR_EVALUATION; launcher COMPLETE; numerical attestation (attest_validation.py evaluation) PASS on byte-bound inputs; independent review CONFIRMED; final validation record fb-q2-public-validation-record/1 with verdict PASS that validates under final_record.py check. The record's actual bytes supply public_validation_sha256.",
+    "per_reference": "each separately: >=88 of 90 dev successes and 30 of 30 hidden-shift successes; a per-day union never counts",
+    "unchanged": "image, limits, workers, repeat policy, shared wall, source/safety/determinism gates, thresholds and keep rule"
+  }
+}

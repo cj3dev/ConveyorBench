@@ -1,0 +1,15 @@
+{
+  "archive_sha256": {
+    "ref_a": "0b8f15171941a576b6cb34b10b60aca18a9c34876f933ee90066337ea8c12d5c",
+    "ref_b": "bfe38399bfb16e84291cb171f391447e19ebe4394864aa8b0ac87649a6a847d6"
+  },
+  "controller_secret_sha256": "44b38ad1900449327a0ab187623442eca7ceae3178e1452622266a2382385eda",
+  "evaluation_script_sha256": "440b64c9b2c6c0b2c01960a7ce96f1c917404093bbbc7dc996b3ad1c4cce10d3",
+  "format": "fb-public-ref-diagnostic-run-record/0.2",
+  "generation_script_sha256": "ef220025579e8db4db45e301132918eb5227e7b38cd4c7154e4ce4e36e4f83b0",
+  "plan_sha256": "d40fdc78cccc0bbdecaebaef5cd86ecdcb6a099fd5f89bf43a76b3321880ea50",
+  "private_out": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-validation-private-r1/evaluation",
+  "public_out": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-validation-public-r1/days",
+  "repo": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-validation-runtime",
+  "served_replays_sha256": "7984e9418cc000e0d2cfef3a6c2d99bfb5dfc21fa5dc8a7e2d3a8d70332dd311"
+}

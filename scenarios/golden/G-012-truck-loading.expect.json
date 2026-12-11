@@ -1,0 +1,187 @@
+{
+ "scenario": "G-012-truck-loading.json",
+ "rules": [
+  "03 s3.5 trucks",
+  "03 s3.6 TRUCK_UPDATE"
+ ],
+ "description": "Dest A: item 1 makes truck 0 (ON_TIME), item 3 (due truck 0) misses it and loads on truck 1 (LATE), item 5 (due truck 1) loads on truck 1 ON_TIME. Dest B: truck 0 is delayed from tick 4 to 7 at tick 2, so item 2 stays in the bin at tick 4 and items 2 and 4 (due truck 0, item 4 only reaching the bin at tick 5) are both ON_TIME at tick 7. Trap: loading at the original departure tick, or judging lateness by a tick instead of the truck index.",
+ "script": {},
+ "checkpoints": [
+  {
+   "after_tick": 2,
+   "item": 1,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 2,
+   "at": {
+    "bin": "C_B"
+   }
+  },
+  {
+   "after_tick": 4,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 4,
+   "item": 1,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 2,
+   "at": {
+    "bin": "C_B"
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 4,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 3,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 4,
+   "at": {
+    "bin": "C_B"
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 5,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 5,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 2,
+   "at": {
+    "bin": "C_B"
+   }
+  },
+  {
+   "after_tick": 7,
+   "outcome": [
+    2,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 7,
+   "outcome": [
+    4,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 7,
+   "item": 2,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 4,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 3,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 9,
+   "item": 3,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 9,
+   "item": 5,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 10,
+   "outcome": [
+    3,
+    "LATE"
+   ]
+  },
+  {
+   "after_tick": 10,
+   "outcome": [
+    5,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 10,
+   "item": 3,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "after_tick": 10,
+   "item": 5,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 5,
+    "on_time": 4,
+    "late": 1,
+    "missorted": 0,
+    "refused": 0,
+    "s1": 0,
+    "s2": 0
+   }
+  }
+ ]
+}

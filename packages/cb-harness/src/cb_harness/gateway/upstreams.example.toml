@@ -1,0 +1,117 @@
+# Operator example. Select entries you use; every nonempty key_env must exist at startup.
+# Credentials belong exclusively in the gateway process environment.
+[gateway]
+max_body_bytes = 16777216
+max_response_bytes = 67108864
+max_nonstream_response_bytes = 8388608
+max_depth = 64
+max_connections = 32
+header_timeout = 10
+max_preauth_per_source = 4
+max_connections_per_attempt = 4
+max_log_bytes = 83886080
+denial_log_burst = 10
+denial_log_interval = 60
+anthropic_tool_types = ["custom"]
+openai_tool_types = ["function", "custom"]
+strict_beta_allowlist = true
+beta_allowlist = []
+
+[upstreams.anthropic]
+api_style = "anthropic"
+base_url = "https://api.anthropic.com"
+key_env = "CB_ANTHROPIC_KEY"
+provider = "anthropic"
+[upstreams.anthropic.models]
+benchmark-model = "REPLACE_WITH_PINNED_SNAPSHOT"
+[upstreams.anthropic.timeouts]
+connect = 10
+first_byte = 120
+idle = 60
+total = 600
+
+[upstreams.openai]
+api_style = "openai"
+base_url = "https://api.openai.com/v1"
+key_env = "CB_OPENAI_KEY"
+provider = "openai"
+refund_statuses = [400, 401, 403, 404, 413, 422, 429, 529] # 408/503 require overload JSON
+[upstreams.openai.models]
+benchmark-model = "REPLACE_WITH_PINNED_SNAPSHOT"
+# Optional per-model pricing; declare the model context bound and all four rates.
+# [upstreams.openai.pricing."REPLACE_WITH_PINNED_SNAPSHOT"]
+# input = 0
+# output = 0
+# cache_read = 0
+# cache_write = 0
+# max_input_tokens = 128000
+
+[upstreams.aggregator]
+api_style = "openai"
+base_url = "https://aggregator.example/api/v1"
+key_env = "CB_AGGREGATOR_KEY"
+provider = "RECORD_ACTUAL_UPSTREAM_PROVIDER_AND_ROUTING_PIN"
+[upstreams.aggregator.models]
+benchmark-model = "provider/REPLACE_WITH_PINNED_SNAPSHOT"
+
+[upstreams.vllm]
+api_style = "openai"
+base_url = "http://127.0.0.1:8000/v1"
+key_env = ""
+allow_insecure_http = true
+[upstreams.vllm.models]
+local-model = "org/model"
+[upstreams.vllm.self_hosted]
+weights_id = "org/model"
+revision = "REPLACE_WITH_IMMUTABLE_COMMIT_OR_FILE_SHA256"
+quantization = "REPLACE_WITH_DTYPE_OR_QUANTIZATION"
+server_name = "vLLM"
+server_version = "REPLACE_WITH_PINNED_VERSION"
+context_length = 32768
+[upstreams.vllm.self_hosted.hardware]
+accelerator = "REPLACE_WITH_TYPE"
+count = 1
+memory_bytes = 0 # replace with actual memory
+[upstreams.vllm.self_hosted.sampling]
+temperature = "provider default" # string preserves exact decimal description in manifests
+
+# Copy vllm.self_hosted and replace every identity/hardware/sampling value for real runs.
+[upstreams.sglang]
+api_style = "openai"
+base_url = "http://127.0.0.1:30000/v1"
+key_env = ""
+allow_insecure_http = true
+[upstreams.sglang.models]
+local-model = "org/model"
+
+[upstreams.llama_cpp]
+api_style = "openai"
+base_url = "http://127.0.0.1:8081/v1"
+key_env = ""
+allow_insecure_http = true
+[upstreams.llama_cpp.models]
+local-model = "served-model"
+
+[upstreams.ollama]
+api_style = "openai"
+base_url = "http://127.0.0.1:11434/v1"
+key_env = ""
+allow_insecure_http = true
+[upstreams.ollama.models]
+local-model = "REPLACE_WITH_LOCAL_MODEL_TAG"
+
+[upstreams.lm_studio]
+api_style = "openai"
+base_url = "http://127.0.0.1:1234/v1"
+key_env = ""
+allow_insecure_http = true
+[upstreams.lm_studio.models]
+local-model = "REPLACE_WITH_LOADED_MODEL_ID"
+
+[upstreams.tgi]
+api_style = "openai"
+base_url = "http://127.0.0.1:8082/v1"
+key_env = ""
+allow_insecure_http = true
+[upstreams.tgi.models]
+local-model = "tgi"

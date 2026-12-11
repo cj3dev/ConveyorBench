@@ -1,0 +1,195 @@
+{
+ "scenario": "G-019-noop-safe.json",
+ "rules": [
+  "03 s3.7 attribution",
+  "04 s6 no-op baseline",
+  "03 s3.3 step 3 (cycle)"
+ ],
+ "description": "No actions at all. The only chute is behind a no_hazmat+light_duty segment on exit 1; the default exit 0 is the 4-cell recirculation loop (s2[0], s2[1], s3[0], s3[1]). A hazmat heavy item and a plain item circulate with period 4 for 30 ticks and nothing is ever delivered or violated: counters stay all-zero except arrived. Trap: any automatic routing by destination, or an off-by-one in long loop traversal (positions after ticks 15, 20, 28 and 29 are pinned).",
+ "script": {},
+ "checkpoints": [
+  {
+   "after_tick": 1,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 2,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "tx": [
+    1,
+    "s1",
+    "s2",
+    "MERGE"
+   ]
+  },
+  {
+   "after_tick": 3,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 3,
+   "tx": [
+    1,
+    "s2",
+    "s3",
+    "DIVERT:DEFAULT"
+   ]
+  },
+  {
+   "after_tick": 4,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 5,
+   "tx": [
+    1,
+    "s3",
+    "s2",
+    "MERGE"
+   ]
+  },
+  {
+   "after_tick": 8,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 15,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 15,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 20,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 20,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 28,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 28,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 29,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 29,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 1
+   }
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 2,
+    "on_time": 0,
+    "late": 0,
+    "missorted": 0,
+    "refused": 0,
+    "s1": 0,
+    "s2": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+/* The simple screen: one run in plain words. A slim top bar, the 3D view with its player, and a side column; on a phone
+   everything stacks into one column. */
+.viewer.simple { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 10px; padding: 8px 12px 12px; height: 100%; overflow: auto; background: var(--bg); }
+
+/* Top bar: one line */
+.s-top { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 40px; }
+.s-back { flex: none; padding: 0 10px 0 6px; color: var(--muted); }
+.s-back .ui-ico { width: 16px; height: 16px; }
+.s-back:hover { color: var(--text); }
+.s-title { display: flex; flex-direction: column; min-width: 0; gap: 1px; padding-left: 10px; border-left: 1px solid var(--line-soft); }
+.s-title b { font-size: 15px; line-height: 1.25; font-weight: 650; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-title span { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-title .s-file { font-family: ui-monospace, 'SF Mono', Menlo, 'Liberation Mono', monospace; max-width: 40ch; }
+.s-status { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
+.s-pill { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 9px; border-radius: 999px; font-size: 12.5px; font-weight: 650; white-space: nowrap; border: 1px solid; }
+.s-pill .ui-ico { width: 14px; height: 14px; stroke-width: 2.4; }
+.s-pill.bad { background: rgba(255, 107, 107, 0.11); color: var(--bad-text); border-color: rgba(255, 107, 107, 0.3); }
+.s-pill.ok { background: rgba(111, 211, 155, 0.11); color: var(--good-text); border-color: rgba(111, 211, 155, 0.3); }
+.s-top .badge { height: 28px; }
+.s-buttons { display: flex; align-items: center; gap: 6px; flex: none; }
+
+/* The view with its player; the side column with the three numbers and the key moments */
+.s-main { display: grid; grid-template-columns: minmax(0, 1fr) 284px; gap: 12px; min-height: 0; }
+.s-stage { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; min-height: 0; min-width: 0; }
+.s-view { border-radius: 12px; min-height: 240px; box-shadow: 0 0 0 1px var(--line-soft); container: s-view / inline-size; }
+.s-side { display: flex; flex-direction: column; gap: 10px; min-height: 0; min-width: 0; }
+
+/* The caption: a floating panel at the bottom of the view, its colour bar telling the kind of moment */
+.s-caption {
+  position: absolute; left: 12px; bottom: 12px; z-index: 5; width: min(680px, calc(100% - 24px)); max-height: calc(100% - 24px);
+  background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-line); border-radius: 10px; box-shadow: var(--shadow-1);
+  padding: 9px 14px 10px 16px; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; overflow: hidden; cursor: pointer;
+}
+.s-caption::before { content: ''; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--tone, rgba(255, 255, 255, 0.28)); }
+/* Long words and long notes: the text is clamped to a few lines, a tap or Enter expands it, hover shows it all. */
+.s-caption-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.s-caption.expanded { overflow: auto; }
+.s-caption.expanded .s-caption-text { display: block; overflow: visible; }
+.s-caption:focus-visible { outline: 2px solid var(--accent); }
+.s-caption.tone-safety { --tone: #ff6b6b; border-color: rgba(255, 107, 107, 0.35); }
+.s-caption.tone-warn { --tone: #f2a93b; }
+.s-caption.tone-end { --tone: #6fd39b; }
+.s-caption.tone-calm { color: #cfd4da; }
+.s-caption small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 2px; font-variant-numeric: tabular-nums; }
+/* The caption stands where the scene draws its mouse-help line, which the simple key repeats in plain words. */
+.viewer.simple .scene-help { display: none; }
+/* The simple screen names no camera projection. */
+.viewer.simple .scene-eyebrow { display: none; }
+/* The picture key of the simple screen ("What do the colours mean?"): top right, collapsed until asked for. Open, it
+   takes only the room above the caption (which publishes its height as --s-caption-h) and scrolls inside it. */
+.viewer.simple .scene-key-simple { --key-top: 12px; --key-gap: 8px; left: auto; right: 12px; top: var(--key-top); bottom: auto; max-width: 380px; font-size: 12px; padding: 6px 11px; z-index: 4; max-height: max(40px, calc(100% - var(--key-top) - var(--s-caption-bottom, 12px) - var(--s-caption-h, 120px) - var(--key-gap))); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; }
+/* Open, the key turns opaque so that its title can stick over the entries scrolling under it. */
+.viewer.simple .scene-key-simple[open] { background: #12161c; }
+.viewer.simple .scene-key-simple[open] summary { position: sticky; top: -6px; background: #12161c; }
+.viewer.simple .scene-key-simple .legend-grid { margin-top: 8px; }
+/* A view narrower than the camera buttons and the open key side by side: the key goes under the buttons. */
+@container s-view (max-width: 720px) {
+  .viewer.simple .scene-key-simple { --key-top: 48px; --key-gap: 6px; }
+}
+
+/* The three numbers: one row each, the number in its result colour */
+.s-score { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 6px; background: var(--panel); border: 1px solid var(--line-soft); border-radius: 12px; }
+.s-box { display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; }
+.s-box b { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.s-box span { display: block; font-size: 12.5px; line-height: 1.3; color: #c9ced5; }
+.s-box span::first-letter { text-transform: uppercase; }
+.s-box small { display: block; font-size: 11.5px; color: var(--muted); }
+.s-box.bad b { color: var(--bad-text); }
+.s-box.ok b { color: var(--good-text); }
+
+/* Key moments */
+.s-moments { flex: 0 1 auto; background: var(--panel); border: 1px solid var(--line-soft); border-radius: 12px; padding: 8px 6px; font-size: 13px; display: flex; flex-direction: column; gap: 1px; overflow: auto; min-height: 0; }
+.s-moments h5 { margin: 2px 8px 6px; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.09em; font-weight: 600; }
+.s-m { display: grid; grid-template-columns: 40px 1fr; gap: 6px; padding: 6px 8px; border-radius: 8px; background: transparent; border: 0; text-align: left; cursor: pointer; color: inherit; font: inherit; align-items: start; line-height: 1.35; transition: background 0.12s; }
+.s-m:hover { background: rgba(255, 255, 255, 0.05); }
+.s-m.active { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
+.s-m time { color: var(--muted); font-size: 12px; padding-top: 1px; font-variant-numeric: tabular-nums; }
+.s-m.active time { color: var(--text); }
+.s-m span { display: flex; gap: 7px; align-items: flex-start; }
+.s-ico { width: 15px; height: 15px; flex: 0 0 15px; margin-top: 1px; }
+.s-ico.ico-safety { color: #ff6b6b; }
+.s-ico.ico-warning { color: #f2a93b; }
+.s-ico.ico-breakdown { color: #f2a93b; }
+.s-ico.ico-repair { color: #f2a93b; }
+.s-ico.ico-truck { color: #6fd39b; }
+.s-ico.ico-refused { color: #ff6b6b; }
+.s-ico.ico-missort { color: #cc79a7; }
+.s-ico.ico-note { color: var(--accent); }
+.s-ico.ico-pileup { color: #e9d27a; }
+.s-ico.ico-end { color: #e6e3dc; }
+.s-ico.ico-start { color: #e6e3dc; }
+.s-ico.ico-late { color: #f2a93b; }
+
+/* Player: play, the shift as one bar with its red (safety) and amber (breakdown) dots, the minute and four speeds */
+.s-player { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 0 4px 0 0; }
+.s-play { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); border: 0; display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 14px rgba(138, 180, 248, 0.22); transition: background 0.12s, transform 0.12s; }
+.s-play:hover:not(:disabled) { background: #a3c4fa; }
+.s-play:active:not(:disabled) { transform: scale(0.96); }
+.s-play:disabled { opacity: 0.4; cursor: default; box-shadow: none; }
+.s-play svg { width: 16px; height: 16px; }
+.s-bar { position: relative; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); margin: 10px 0; }
+.s-done { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, rgba(138, 180, 248, 0.55), var(--accent)); border-radius: 999px; pointer-events: none; }
+/* The playhead's knob, at the end of the played part; none while no run is open. */
+.s-player[data-ready='false'] .s-done::after { display: none; }
+.s-done::after { content: ''; position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #f1f4f8; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); }
+.s-range { position: absolute; left: 0; top: -11px; width: 100%; height: 28px; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+/* The slider itself is invisible: keyboard focus shows on the bar (any focus where :has() is missing). */
+.s-bar:has(.s-range:focus-visible) { outline: 2px solid var(--accent); outline-offset: 5px; }
+@supports not selector(:has(*)) { .s-bar:focus-within { outline: 2px solid var(--accent); outline-offset: 5px; } }
+.s-dot { position: absolute; top: -4px; width: 6px; height: 14px; border-radius: 3px; transform: translateX(-50%); border: 0; padding: 0; cursor: pointer; z-index: 2; box-shadow: 0 0 0 2px var(--bg); transition: transform 0.12s; }
+.s-dot:hover { transform: translateX(-50%) scaleY(1.25); }
+.s-dot.safety { background: #ff6b6b; }
+.s-dot.breakdown { background: #f2a93b; }
+.s-clock { font-size: 12.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.s-speeds { display: inline-flex; gap: 1px; padding: 2px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line-soft); border-radius: 9px; overflow: hidden; }
+.s-speeds button { background: transparent; border: 0; border-radius: 7px; padding: 4px 9px; cursor: pointer; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.s-speeds button:hover { color: var(--text); }
+.s-speeds button.on { background: var(--panel-3); color: var(--text); font-weight: 650; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+
+/* Narrow screens: everything in one column that never shrinks; the screen scrolls. The player sits right under the
+   view; the header puts the way back and the two buttons on one line, the title under them, the result under that. */
+/* The badge's note needs room: below 1280 px the word and the mark stay, the note moves to the hover. */
+@media (max-width: 1280px) and (min-width: 861px) { .s-top .badge-note { display: none; } }
+@media (max-width: 860px) {
+  .s-top .badge { height: auto; min-height: 28px; white-space: normal; padding-top: 3px; padding-bottom: 3px; }
+  .viewer.simple { display: flex; flex-direction: column; gap: 10px; padding: 8px; }
+  .viewer.simple > * { flex: 0 0 auto; }
+  .s-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'back . buttons' 'title title title' 'status status status'; gap: 8px; align-items: center; }
+  .s-back { grid-area: back; justify-self: start; }
+  .s-buttons { grid-area: buttons; }
+  .s-title { grid-area: title; padding: 0 2px; border-left: 0; }
+  .s-title b { white-space: normal; font-size: 16px; }
+  .s-title span { white-space: normal; }
+  .s-status { grid-area: status; margin-left: 0; flex-wrap: wrap; }
+  .s-main { display: flex; flex-direction: column; gap: 10px; min-height: auto; }
+  .s-main > * { flex: 0 0 auto; }
+  .s-stage { display: flex; flex-direction: column; gap: 8px; }
+  .s-view { height: clamp(300px, 72vw, 520px); min-height: 300px; flex: 0 0 auto; }
+  .s-side { gap: 10px; }
+  .s-moments { overflow: visible; min-height: auto; }
+  .s-player { grid-template-columns: 40px minmax(0, 1fr) auto; row-gap: 2px; column-gap: 12px; }
+  .s-play { grid-row: 1 / 3; }
+  .s-bar { grid-column: 2 / 4; }
+  .s-clock { grid-column: 2; }
+  .s-speeds { grid-column: 3; }
+}
+@media (max-width: 700px) {
+  .s-caption { font-size: 13px; left: 8px; bottom: 8px; width: calc(100% - 16px); padding: 8px 10px 8px 13px; max-height: calc(100% - 16px); }
+  .s-view { --s-caption-bottom: 8px; }
+  .viewer.simple .scene-key-simple { right: 8px; max-width: calc(100% - 16px); font-size: 11px; }
+  .s-caption-text { -webkit-line-clamp: 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-m, .s-play, .s-dot { transition: none; }
+}

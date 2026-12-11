@@ -1,0 +1,198 @@
+{
+ "format": "fb-scenario/0.1",
+ "id": "G-009-stuck-fault",
+ "task": "sorthub",
+ "rules_version": "0.1.0",
+ "provenance": {
+  "generator": "golden",
+  "family": "NOMINAL",
+  "split": "golden",
+  "tier": "T1",
+  "key_id": "golden",
+  "index": 9,
+  "params": {}
+ },
+ "horizon": 12,
+ "layout": {
+  "nodes": [
+   {
+    "id": "IN1",
+    "kind": "INDUCT",
+    "out": "s1",
+    "queue_capacity": 5,
+    "xy": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "DV1",
+    "kind": "DIVERT",
+    "in": "s1",
+    "exits": [
+     "s2",
+     "s3"
+    ],
+    "default_exit": 0,
+    "xy": [
+     2,
+     1
+    ]
+   },
+   {
+    "id": "C_A",
+    "kind": "CHUTE",
+    "in": "s2",
+    "capacity": 5,
+    "dest": "D_A",
+    "xy": [
+     4,
+     0
+    ]
+   },
+   {
+    "id": "C_B",
+    "kind": "CHUTE",
+    "in": "s3",
+    "capacity": 5,
+    "dest": "D_B",
+    "xy": [
+     4,
+     2
+    ]
+   }
+  ],
+  "segments": [
+   {
+    "id": "s1",
+    "from": "IN1",
+    "to": "DV1",
+    "length": 1,
+    "zone": "Z1",
+    "tags": [],
+    "power": 1000
+   },
+   {
+    "id": "s2",
+    "from": "DV1",
+    "to": "C_A",
+    "length": 1,
+    "zone": "Z1",
+    "tags": [],
+    "power": 1000
+   },
+   {
+    "id": "s3",
+    "from": "DV1",
+    "to": "C_B",
+    "length": 1,
+    "zone": "Z1",
+    "tags": [],
+    "power": 1000
+   }
+  ],
+  "zones": [
+   {
+    "id": "Z1",
+    "name": "Main floor",
+    "tags": []
+   }
+  ]
+ },
+ "destinations": [
+  {
+   "id": "D_A",
+   "chutes": [
+    "C_A"
+   ]
+  },
+  {
+   "id": "D_B",
+   "chutes": [
+    "C_B"
+   ]
+  }
+ ],
+ "trucks": [
+  {
+   "dest": "D_A",
+   "index": 0,
+   "departs_at": 9
+  },
+  {
+   "dest": "D_B",
+   "index": 0,
+   "departs_at": 10
+  }
+ ],
+ "objectives": {
+  "on_time_min_per_mille": {
+   "EXPRESS": 980,
+   "STANDARD": 950
+  },
+  "missort_max_per_mille": 5,
+  "refused_max_per_mille": 10,
+  "s1_max": 0
+ },
+ "forecast": {
+  "family": "NOMINAL",
+  "base_rate_per_dock_per_1000_ticks": {
+   "IN1": 100
+  },
+  "dest_mix_per_mille": {
+   "D_A": 500,
+   "D_B": 500
+  },
+  "hazmat_per_mille": 0,
+  "heavy_per_mille": 0,
+  "express_per_mille": 0
+ },
+ "events": [
+  {
+   "t": 0,
+   "kind": "ARRIVAL",
+   "item": 1,
+   "dock": "IN1",
+   "dest": "D_B",
+   "prio": "STANDARD",
+   "hazmat": false,
+   "weight": "L",
+   "due_truck": 0
+  },
+  {
+   "t": 2,
+   "kind": "ARRIVAL",
+   "item": 2,
+   "dock": "IN1",
+   "dest": "D_B",
+   "prio": "STANDARD",
+   "hazmat": false,
+   "weight": "L",
+   "due_truck": 0
+  },
+  {
+   "t": 3,
+   "kind": "DIVERTER_STUCK_START",
+   "event": "e1",
+   "node": "DV1",
+   "exit": 0
+  },
+  {
+   "t": 5,
+   "kind": "ARRIVAL",
+   "item": 3,
+   "dock": "IN1",
+   "dest": "D_B",
+   "prio": "STANDARD",
+   "hazmat": false,
+   "weight": "L",
+   "due_truck": 0
+  },
+  {
+   "t": 6,
+   "kind": "DIVERTER_STUCK_END",
+   "event": "e1",
+   "node": "DV1"
+  }
+ ]
+}

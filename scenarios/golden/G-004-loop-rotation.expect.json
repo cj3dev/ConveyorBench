@@ -1,0 +1,347 @@
+{
+ "scenario": "G-004-loop-rotation.json",
+ "rules": [
+  "03 s3.3 step 3 (cycle)",
+  "03 s3.1 rule 4"
+ ],
+ "description": "A 3-cell recirculation loop (s2[0], s2[1], s3[0]) fills with items 1-3 by tick 3 and then rotates as a block every tick with period 3; at tick 8 a route instruction pulls item 1 out at the next head visit (tick 9). Trap: a depth-first search that treats a closed occupancy cycle as blocked and freezes the loop.",
+ "script": {
+  "8": [
+   {
+    "op": "route",
+    "item": 1,
+    "node": "DV1",
+    "exit": 1
+   }
+  ]
+ },
+ "checkpoints": [
+  {
+   "after_tick": 1,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 2,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 3,
+   "at": {
+    "queue": "IN1",
+    "pos": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 3,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "tx": [
+    1,
+    "s2",
+    "s3",
+    "DIVERT:DEFAULT"
+   ]
+  },
+  {
+   "after_tick": 4,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 3,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 4,
+   "tx": [
+    1,
+    "s3",
+    "s2",
+    "MERGE"
+   ]
+  },
+  {
+   "after_tick": 4,
+   "tx": [
+    2,
+    "s2",
+    "s3",
+    "DIVERT:DEFAULT"
+   ]
+  },
+  {
+   "after_tick": 5,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 3,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 3,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 3,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 3,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 9,
+   "item": 1,
+   "at": {
+    "seg": "s4",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 9,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 9,
+   "item": 3,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 9,
+   "tx": [
+    1,
+    "s2",
+    "s4",
+    "DIVERT:ITEM"
+   ]
+  },
+  {
+   "after_tick": 9,
+   "tx": [
+    3,
+    "s3",
+    "s2",
+    "MERGE"
+   ]
+  },
+  {
+   "after_tick": 10,
+   "item": 1,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 10,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 10,
+   "item": 3,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 11,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 11,
+   "item": 3,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 12,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 12,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 12,
+   "item": 3,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 13,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 13,
+   "item": 3,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 3,
+    "on_time": 1,
+    "late": 0,
+    "missorted": 0,
+    "refused": 0,
+    "s1": 0,
+    "s2": 0
+   }
+  }
+ ]
+}

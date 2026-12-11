@@ -1,0 +1,10 @@
+{
+  "name": "conveyorbench-agent-clis",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pinned native agent CLIs for the ConveyorBench agent image (Track B). Regenerate the lock with: npm install --package-lock-only --ignore-scripts",
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.310",
+    "@openai/codex": "0.165.0"
+  }
+}

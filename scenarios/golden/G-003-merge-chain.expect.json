@@ -1,0 +1,206 @@
+{
+ "scenario": "G-003-merge-chain.json",
+ "rules": [
+  "03 s10",
+  "03 s3.3",
+  "03 s3.4"
+ ],
+ "description": "Exactly the worked example of spec 03 section 10: round-robin starts at s1 (tick 2), the chain rule lets item 2 enter s3[0] in the same tick item 1 leaves it (tick 3), a zero-latency route instruction at tick 4 sends item 1 to exit 1, item 2 takes the default exit 0 at tick 5. Trap: sequential movement that blocks item 2 at tick 3 because s3[0] still looks occupied.",
+ "script": {
+  "4": [
+   {
+    "op": "route",
+    "item": 1,
+    "node": "DV1",
+    "exit": 1
+   }
+  ]
+ },
+ "checkpoints": [
+  {
+   "after_tick": 0,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 0,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 2,
+   "tx": [
+    1,
+    "s1",
+    "s3",
+    "MERGE"
+   ]
+  },
+  {
+   "after_tick": 3,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "tx": [
+    2,
+    "s2",
+    "s3",
+    "MERGE"
+   ]
+  },
+  {
+   "after_tick": 4,
+   "item": 1,
+   "at": {
+    "seg": "s5",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 4,
+   "tx": [
+    1,
+    "s3",
+    "s5",
+    "DIVERT:ITEM"
+   ]
+  },
+  {
+   "after_tick": 5,
+   "item": 1,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 2,
+   "at": {
+    "seg": "s4",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 5,
+   "tx": [
+    2,
+    "s3",
+    "s4",
+    "DIVERT:DEFAULT"
+   ]
+  },
+  {
+   "after_tick": 6,
+   "item": 2,
+   "at": {
+    "bin": "C_B"
+   }
+  },
+  {
+   "after_tick": 8,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 8,
+   "item": 1,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 2,
+   "at": {
+    "bin": "C_B"
+   }
+  },
+  {
+   "after_tick": 9,
+   "outcome": [
+    2,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 9,
+   "item": 2,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 2,
+    "on_time": 2,
+    "late": 0,
+    "missorted": 0,
+    "refused": 0,
+    "s1": 0,
+    "s2": 0
+   }
+  }
+ ]
+}

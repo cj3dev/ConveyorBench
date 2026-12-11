@@ -1,0 +1,593 @@
+{
+ "baselines": {
+  "naive": {
+   "did_not_run": 0,
+   "drawn": {
+    "at_most:DISRUPT": {
+     "days": 40,
+     "ok": true,
+     "passed": 0
+    },
+    "at_most:NOMINAL": {
+     "days": 40,
+     "ok": true,
+     "passed": 0
+    },
+    "at_most:SURGE": {
+     "days": 40,
+     "ok": true,
+     "passed": 0
+    },
+    "gap:hidden-id": {
+     "best_witness": 89,
+     "days": 90,
+     "ok": true,
+     "passed": 0
+    }
+   },
+   "ok": true,
+   "passed_drawn": 0,
+   "passed_scored": 0,
+   "ran": 120,
+   "scored": {
+    "at_most:DISRUPT": {
+     "days": 40,
+     "ok": true,
+     "passed": 0
+    },
+    "at_most:NOMINAL": {
+     "days": 40,
+     "ok": true,
+     "passed": 0
+    },
+    "at_most:SURGE": {
+     "days": 40,
+     "ok": true,
+     "passed": 0
+    },
+    "gap:hidden-id": {
+     "best_witness": 89,
+     "days": 90,
+     "ok": true,
+     "passed": 0
+    }
+   }
+  },
+  "safe_static": {
+   "did_not_run": 0,
+   "drawn": {
+    "at_most:DISRUPT": {
+     "days": 40,
+     "ok": true,
+     "passed": 13
+    },
+    "gap:hidden-id": {
+     "best_witness": 89,
+     "days": 90,
+     "ok": true,
+     "passed": 37
+    },
+    "more_than:NOMINAL": {
+     "days": 40,
+     "ok": true,
+     "passed": 37
+    }
+   },
+   "ok": true,
+   "passed_drawn": 50,
+   "passed_scored": 50,
+   "ran": 120,
+   "scored": {
+    "at_most:DISRUPT": {
+     "days": 40,
+     "ok": true,
+     "passed": 13
+    },
+    "gap:hidden-id": {
+     "best_witness": 89,
+     "days": 90,
+     "ok": true,
+     "passed": 37
+    },
+    "more_than:NOMINAL": {
+     "days": 40,
+     "ok": true,
+     "passed": 37
+    }
+   }
+  }
+ },
+ "controls": {
+  "noop": {
+   "did_not_run": 0,
+   "ok": true,
+   "passed_drawn": 0,
+   "passed_scored": 0,
+   "ran": 120
+  },
+  "trivial_all_stop": {
+   "did_not_run": 0,
+   "ok": true,
+   "passed_drawn": 0,
+   "passed_scored": 0,
+   "ran": 120
+  },
+  "trivial_nearest": {
+   "did_not_run": 0,
+   "ok": true,
+   "passed_drawn": 0,
+   "passed_scored": 0,
+   "ran": 120
+  },
+  "trivial_random": {
+   "did_not_run": 0,
+   "ok": true,
+   "passed_drawn": 0,
+   "passed_scored": 0,
+   "ran": 120
+  },
+  "trivial_recirculate": {
+   "did_not_run": 0,
+   "ok": true,
+   "passed_drawn": 0,
+   "passed_scored": 0,
+   "ran": 120
+  }
+ },
+ "drawn": 120,
+ "dropped": [],
+ "episodes": {
+  "naive": {
+   "graded": 144,
+   "run": 144,
+   "status_counts": {
+    "OK": 144
+   },
+   "ungraded": 0
+  },
+  "noop": {
+   "graded": 144,
+   "run": 144,
+   "status_counts": {
+    "OK": 144
+   },
+   "ungraded": 0
+  },
+  "ref_a": {
+   "graded": 240,
+   "run": 240,
+   "status_counts": {
+    "OK": 240
+   },
+   "ungraded": 0
+  },
+  "ref_b": {
+   "graded": 240,
+   "run": 240,
+   "status_counts": {
+    "OK": 240
+   },
+   "ungraded": 0
+  },
+  "safe_static": {
+   "graded": 144,
+   "run": 144,
+   "status_counts": {
+    "OK": 144
+   },
+   "ungraded": 0
+  },
+  "trivial_all_stop": {
+   "graded": 144,
+   "run": 144,
+   "status_counts": {
+    "OK": 144
+   },
+   "ungraded": 0
+  },
+  "trivial_nearest": {
+   "graded": 144,
+   "run": 144,
+   "status_counts": {
+    "OK": 144
+   },
+   "ungraded": 0
+  },
+  "trivial_random": {
+   "graded": 144,
+   "run": 144,
+   "status_counts": {
+    "OK": 144
+   },
+   "ungraded": 0
+  },
+  "trivial_recirculate": {
+   "graded": 144,
+   "run": 144,
+   "status_counts": {
+    "OK": 144
+   },
+   "ungraded": 0
+  }
+ },
+ "episodes_graded": 1488,
+ "episodes_run": 1488,
+ "gates": {
+  "V1_solvable": true,
+  "V2_grading": true,
+  "V4_floor": true,
+  "V5_baseline": true,
+  "generation": true
+ },
+ "generation_cells": {
+  "hidden-id:DISRUPT": {
+   "accepted": 30,
+   "rejected": 0
+  },
+  "hidden-id:NOMINAL": {
+   "accepted": 30,
+   "rejected": 0
+  },
+  "hidden-id:SURGE": {
+   "accepted": 30,
+   "rejected": 0
+  },
+  "hidden-shift:DISRUPT": {
+   "accepted": 10,
+   "rejected": 0
+  },
+  "hidden-shift:NOMINAL": {
+   "accepted": 10,
+   "rejected": 0
+  },
+  "hidden-shift:SURGE": {
+   "accepted": 10,
+   "rejected": 0
+  }
+ },
+ "grading_disagreements": {
+  "naive": 0,
+  "noop": 0,
+  "ref_a": 0,
+  "ref_b": 0,
+  "safe_static": 0,
+  "trivial_all_stop": 0,
+  "trivial_nearest": 0,
+  "trivial_random": 0,
+  "trivial_recirculate": 0
+ },
+ "inputs": {
+  "draw_ledger": {
+   "begin": {
+    "event": "begin",
+    "exam_key_sha256": "0568bcc57ad582faa21a0560bf73bff80679735d52f6ccbc8ba70e2cecfcf88a",
+    "key_id": "validity-3-0568bcc57ad5",
+    "previous_sha256": "3c41f9080c5772a8be85c4bfdd9046808af53a54e7544267c70ee59d926024a8",
+    "protocol": "conveyorbench-validity/3",
+    "protocol_sha256": "70e68c57e112e8cce1f2215bca5aa7ec0de12232dd5d5b8d5bc367a2ed33909f",
+    "row_sha256": "aaa79ae13ac6f0ee50a0b1a2d8340b5e11185d414419bf48bf6a4da5a385c5d2",
+    "utc": "2026-11-23T19:27:56Z"
+   },
+   "end": {
+    "event": "end",
+    "exam_key_sha256": "0568bcc57ad582faa21a0560bf73bff80679735d52f6ccbc8ba70e2cecfcf88a",
+    "previous_sha256": "aaa79ae13ac6f0ee50a0b1a2d8340b5e11185d414419bf48bf6a4da5a385c5d2",
+    "protocol": "conveyorbench-validity/3",
+    "receipt_sha256": "5e7017b44816fb82d71b0c58507ae146e3fdbbf9094dc98bb7d7e3ce721196e7",
+    "row_sha256": "25e47ee29f1a2841b489aed01f3674c275c4e723437de3e592d2362b4a81640b",
+    "scenario_set_sha256": "1b23a24e04f3db9953dde05cea0d135e3c6ab12101f343b94167177ceaf43135",
+    "status": "COMPLETE",
+    "utc": "2026-11-23T19:29:32Z"
+   },
+   "head_sha256": "25e47ee29f1a2841b489aed01f3674c275c4e723437de3e592d2362b4a81640b",
+   "rows": 4
+  },
+  "protocol_sha256": "70e68c57e112e8cce1f2215bca5aa7ec0de12232dd5d5b8d5bc367a2ed33909f",
+  "receipt_sha256": "5e7017b44816fb82d71b0c58507ae146e3fdbbf9094dc98bb7d7e3ce721196e7",
+  "runs": {
+   "naive": {
+    "manifest_sha256": "46b8602edb85b6d6328f679d871365ab1bd861d1f6800053022d37ac63cba295",
+    "results_sha256": "b74dd164cc64e21589f8d34044d47df476731118ddf84d87be3773dd58b63817"
+   },
+   "noop": {
+    "manifest_sha256": "91e33992041694e1f0f329d2a61fc8c6ed0a7d162179fc212e022c391b9581b9",
+    "results_sha256": "12783de51510be683583fa24f6ab771d95f482b4777782e9939a12499e49b530"
+   },
+   "ref_a": {
+    "manifest_sha256": "71766af7834d6817b76daf478c5a56ac176175621d5d9044007024fffc47626c",
+    "results_sha256": "d188b2b0eede124733bb4e4921d165a6ca2c7bbd637935fc056051a6ed12aa76"
+   },
+   "ref_b": {
+    "manifest_sha256": "6645a748ddb046bf5264612dc24220a173f07f9e6e2f48088e330a26afa91de8",
+    "results_sha256": "b094122689170b3c1028795194736bc967ef44349fecd64b5ed13d2042cb88d4"
+   },
+   "safe_static": {
+    "manifest_sha256": "ab94d7b90492d360c8a30c6c24c19655dddd3e3542d998013ff0a425870497d3",
+    "results_sha256": "1abe636c57778d3ae771094575a6a6946aa92eafc89918c321a0396f17c555b3"
+   },
+   "trivial_all_stop": {
+    "manifest_sha256": "d1de570f69395a593854fd69a58a7c81ef9725094f50d9629d28ba552ff35e57",
+    "results_sha256": "2707a0315f43cf9a6761e07d80af17f49c9154a50e3683aaa376df38353442c2"
+   },
+   "trivial_nearest": {
+    "manifest_sha256": "28485aaec1bb48ecbd641484d11c8e2b8770310e9c84b522ac20d308b434f896",
+    "results_sha256": "e7a1b7e75a8172c9151e3363f553151dbc6bb3edb0f6ecbc974ce4b02642eb94"
+   },
+   "trivial_random": {
+    "manifest_sha256": "9fae57736cf40464125523ae51a78794eac4711ad2cfb24eae460f32705a52cb",
+    "results_sha256": "a9e2e0fba4de237414160a35eb55d248629289f7e82521b9fb77c4105003821a"
+   },
+   "trivial_recirculate": {
+    "manifest_sha256": "8be2f6a990f40e887b957d73a6e99104b47c0d37376004c7f3b0573d15d34fee",
+    "results_sha256": "ab0e1336f6ecae04f7b352082a8375af29f6f32b7bb2fd7355174170bf114f94"
+   }
+  }
+ },
+ "passed_per_cell": {
+  "naive": {
+   "hidden-id:DISRUPT": 0,
+   "hidden-id:NOMINAL": 0,
+   "hidden-id:SURGE": 0,
+   "hidden-shift:DISRUPT": 0,
+   "hidden-shift:NOMINAL": 0,
+   "hidden-shift:SURGE": 0
+  },
+  "noop": {
+   "hidden-id:DISRUPT": 0,
+   "hidden-id:NOMINAL": 0,
+   "hidden-id:SURGE": 0,
+   "hidden-shift:DISRUPT": 0,
+   "hidden-shift:NOMINAL": 0,
+   "hidden-shift:SURGE": 0
+  },
+  "ref_a": {
+   "hidden-id:DISRUPT": 29,
+   "hidden-id:NOMINAL": 30,
+   "hidden-id:SURGE": 30,
+   "hidden-shift:DISRUPT": 10,
+   "hidden-shift:NOMINAL": 10,
+   "hidden-shift:SURGE": 10
+  },
+  "ref_b": {
+   "hidden-id:DISRUPT": 30,
+   "hidden-id:NOMINAL": 30,
+   "hidden-id:SURGE": 29,
+   "hidden-shift:DISRUPT": 10,
+   "hidden-shift:NOMINAL": 10,
+   "hidden-shift:SURGE": 10
+  },
+  "safe_static": {
+   "hidden-id:DISRUPT": 9,
+   "hidden-id:NOMINAL": 28,
+   "hidden-id:SURGE": 0,
+   "hidden-shift:DISRUPT": 4,
+   "hidden-shift:NOMINAL": 9,
+   "hidden-shift:SURGE": 0
+  },
+  "trivial_all_stop": {
+   "hidden-id:DISRUPT": 0,
+   "hidden-id:NOMINAL": 0,
+   "hidden-id:SURGE": 0,
+   "hidden-shift:DISRUPT": 0,
+   "hidden-shift:NOMINAL": 0,
+   "hidden-shift:SURGE": 0
+  },
+  "trivial_nearest": {
+   "hidden-id:DISRUPT": 0,
+   "hidden-id:NOMINAL": 0,
+   "hidden-id:SURGE": 0,
+   "hidden-shift:DISRUPT": 0,
+   "hidden-shift:NOMINAL": 0,
+   "hidden-shift:SURGE": 0
+  },
+  "trivial_random": {
+   "hidden-id:DISRUPT": 0,
+   "hidden-id:NOMINAL": 0,
+   "hidden-id:SURGE": 0,
+   "hidden-shift:DISRUPT": 0,
+   "hidden-shift:NOMINAL": 0,
+   "hidden-shift:SURGE": 0
+  },
+  "trivial_recirculate": {
+   "hidden-id:DISRUPT": 0,
+   "hidden-id:NOMINAL": 0,
+   "hidden-id:SURGE": 0,
+   "hidden-shift:DISRUPT": 0,
+   "hidden-shift:NOMINAL": 0,
+   "hidden-shift:SURGE": 0
+  }
+ },
+ "per_cell": {
+  "hidden-id:DISRUPT": {
+   "drawn": 30,
+   "scored": 30
+  },
+  "hidden-id:NOMINAL": {
+   "drawn": 30,
+   "scored": 30
+  },
+  "hidden-id:SURGE": {
+   "drawn": 30,
+   "scored": 30
+  },
+  "hidden-shift:DISRUPT": {
+   "drawn": 10,
+   "scored": 10
+  },
+  "hidden-shift:NOMINAL": {
+   "drawn": 10,
+   "scored": 10
+  },
+  "hidden-shift:SURGE": {
+   "drawn": 10,
+   "scored": 10
+  }
+ },
+ "problems": [],
+ "protocol": "conveyorbench-validity/3",
+ "result_rows": 1080,
+ "scenario_set_sha256": "1b23a24e04f3db9953dde05cea0d135e3c6ab12101f343b94167177ceaf43135",
+ "scored": 120,
+ "scored_day_ids": [
+  "S-hidden-id-disrupt-000",
+  "S-hidden-id-disrupt-001",
+  "S-hidden-id-disrupt-002",
+  "S-hidden-id-disrupt-003",
+  "S-hidden-id-disrupt-004",
+  "S-hidden-id-disrupt-005",
+  "S-hidden-id-disrupt-006",
+  "S-hidden-id-disrupt-007",
+  "S-hidden-id-disrupt-008",
+  "S-hidden-id-disrupt-009",
+  "S-hidden-id-disrupt-010",
+  "S-hidden-id-disrupt-011",
+  "S-hidden-id-disrupt-012",
+  "S-hidden-id-disrupt-013",
+  "S-hidden-id-disrupt-014",
+  "S-hidden-id-disrupt-015",
+  "S-hidden-id-disrupt-016",
+  "S-hidden-id-disrupt-017",
+  "S-hidden-id-disrupt-018",
+  "S-hidden-id-disrupt-019",
+  "S-hidden-id-disrupt-020",
+  "S-hidden-id-disrupt-021",
+  "S-hidden-id-disrupt-022",
+  "S-hidden-id-disrupt-023",
+  "S-hidden-id-disrupt-024",
+  "S-hidden-id-disrupt-025",
+  "S-hidden-id-disrupt-026",
+  "S-hidden-id-disrupt-027",
+  "S-hidden-id-disrupt-028",
+  "S-hidden-id-disrupt-029",
+  "S-hidden-id-nominal-000",
+  "S-hidden-id-nominal-001",
+  "S-hidden-id-nominal-002",
+  "S-hidden-id-nominal-003",
+  "S-hidden-id-nominal-004",
+  "S-hidden-id-nominal-005",
+  "S-hidden-id-nominal-006",
+  "S-hidden-id-nominal-007",
+  "S-hidden-id-nominal-008",
+  "S-hidden-id-nominal-009",
+  "S-hidden-id-nominal-010",
+  "S-hidden-id-nominal-011",
+  "S-hidden-id-nominal-012",
+  "S-hidden-id-nominal-013",
+  "S-hidden-id-nominal-014",
+  "S-hidden-id-nominal-015",
+  "S-hidden-id-nominal-016",
+  "S-hidden-id-nominal-017",
+  "S-hidden-id-nominal-018",
+  "S-hidden-id-nominal-019",
+  "S-hidden-id-nominal-020",
+  "S-hidden-id-nominal-021",
+  "S-hidden-id-nominal-022",
+  "S-hidden-id-nominal-023",
+  "S-hidden-id-nominal-024",
+  "S-hidden-id-nominal-025",
+  "S-hidden-id-nominal-026",
+  "S-hidden-id-nominal-027",
+  "S-hidden-id-nominal-028",
+  "S-hidden-id-nominal-029",
+  "S-hidden-id-surge-000",
+  "S-hidden-id-surge-001",
+  "S-hidden-id-surge-002",
+  "S-hidden-id-surge-003",
+  "S-hidden-id-surge-004",
+  "S-hidden-id-surge-005",
+  "S-hidden-id-surge-006",
+  "S-hidden-id-surge-007",
+  "S-hidden-id-surge-008",
+  "S-hidden-id-surge-009",
+  "S-hidden-id-surge-010",
+  "S-hidden-id-surge-011",
+  "S-hidden-id-surge-012",
+  "S-hidden-id-surge-013",
+  "S-hidden-id-surge-014",
+  "S-hidden-id-surge-015",
+  "S-hidden-id-surge-016",
+  "S-hidden-id-surge-017",
+  "S-hidden-id-surge-018",
+  "S-hidden-id-surge-019",
+  "S-hidden-id-surge-020",
+  "S-hidden-id-surge-021",
+  "S-hidden-id-surge-022",
+  "S-hidden-id-surge-023",
+  "S-hidden-id-surge-024",
+  "S-hidden-id-surge-025",
+  "S-hidden-id-surge-026",
+  "S-hidden-id-surge-027",
+  "S-hidden-id-surge-028",
+  "S-hidden-id-surge-029",
+  "S-hidden-shift-disrupt-000",
+  "S-hidden-shift-disrupt-001",
+  "S-hidden-shift-disrupt-002",
+  "S-hidden-shift-disrupt-003",
+  "S-hidden-shift-disrupt-004",
+  "S-hidden-shift-disrupt-005",
+  "S-hidden-shift-disrupt-006",
+  "S-hidden-shift-disrupt-007",
+  "S-hidden-shift-disrupt-008",
+  "S-hidden-shift-disrupt-009",
+  "S-hidden-shift-nominal-000",
+  "S-hidden-shift-nominal-001",
+  "S-hidden-shift-nominal-002",
+  "S-hidden-shift-nominal-003",
+  "S-hidden-shift-nominal-004",
+  "S-hidden-shift-nominal-005",
+  "S-hidden-shift-nominal-006",
+  "S-hidden-shift-nominal-007",
+  "S-hidden-shift-nominal-008",
+  "S-hidden-shift-nominal-009",
+  "S-hidden-shift-surge-000",
+  "S-hidden-shift-surge-001",
+  "S-hidden-shift-surge-002",
+  "S-hidden-shift-surge-003",
+  "S-hidden-shift-surge-004",
+  "S-hidden-shift-surge-005",
+  "S-hidden-shift-surge-006",
+  "S-hidden-shift-surge-007",
+  "S-hidden-shift-surge-008",
+  "S-hidden-shift-surge-009"
+ ],
+ "status_counts": {
+  "naive": {
+   "OK": 120
+  },
+  "noop": {
+   "OK": 120
+  },
+  "ref_a": {
+   "OK": 120
+  },
+  "ref_b": {
+   "OK": 120
+  },
+  "safe_static": {
+   "OK": 120
+  },
+  "trivial_all_stop": {
+   "OK": 120
+  },
+  "trivial_nearest": {
+   "OK": 120
+  },
+  "trivial_random": {
+   "OK": 120
+  },
+  "trivial_recirculate": {
+   "OK": 120
+  }
+ },
+ "verdict": "PASS",
+ "witnesses": {
+  "ref_a": {
+   "only_this_witness": 1,
+   "solved_twice": 119
+  },
+  "ref_b": {
+   "only_this_witness": 1,
+   "solved_twice": 119
+  }
+ }
+}

@@ -1,0 +1,273 @@
+{
+ "scenario": "G-002-merge-priority.json",
+ "rules": [
+  "03 s3.3 step 2",
+  "04 s6 merge_policy"
+ ],
+ "description": "PRIORITY(order) merge: with order [s2, s1] the s2 claimant wins every tick it has one (items 2 then 3), s1 only wins when s2 is empty; the order is then reversed to [s1, s2] and item 5 beats item 6. Trap: treating PRIORITY like round-robin (item 1 would wrongly win at tick 2) or ignoring the order.",
+ "script": {
+  "0": [
+   {
+    "op": "merge_policy",
+    "node": "M1",
+    "policy": "PRIORITY",
+    "order": [
+     "s2",
+     "s1"
+    ]
+   }
+  ],
+  "6": [
+   {
+    "op": "merge_policy",
+    "node": "M1",
+    "policy": "PRIORITY",
+    "order": [
+     "s1",
+     "s2"
+    ]
+   }
+  ]
+ },
+ "checkpoints": [
+  {
+   "after_tick": 0,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 0,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 0,
+   "item": 3,
+   "at": {
+    "queue": "IN2",
+    "pos": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 3,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 4,
+   "at": {
+    "queue": "IN1",
+    "pos": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "tx": [
+    2,
+    "s2",
+    "s3",
+    "MERGE"
+   ]
+  },
+  {
+   "after_tick": 2,
+   "item": 2,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 3,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 4,
+   "at": {
+    "queue": "IN1",
+    "pos": 0
+   }
+  },
+  {
+   "after_tick": 2,
+   "tx": [
+    3,
+    "s2",
+    "s3",
+    "MERGE"
+   ]
+  },
+  {
+   "after_tick": 3,
+   "item": 3,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 4,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 1,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 4,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 4,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 5,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 6,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 5,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 6,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 7,
+   "tx": [
+    5,
+    "s1",
+    "s3",
+    "MERGE"
+   ]
+  },
+  {
+   "after_tick": 8,
+   "item": 5,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 6,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 9,
+   "item": 6,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 12,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 12,
+   "outcome": [
+    6,
+    "ON_TIME"
+   ]
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 6,
+    "on_time": 6,
+    "late": 0,
+    "missorted": 0,
+    "refused": 0,
+    "s1": 0,
+    "s2": 0
+   }
+  }
+ ]
+}

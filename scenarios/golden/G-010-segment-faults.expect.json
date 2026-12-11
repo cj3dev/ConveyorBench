@@ -1,0 +1,212 @@
+{
+ "scenario": "G-010-segment-faults.json",
+ "rules": [
+  "03 s3.6 SEGMENT_FAULT",
+  "03 s3.6 composition",
+  "03 s3.3 step 1 (not RUNNING)"
+ ],
+ "description": "Two overlapping faults on s2: e1 [3,6) and e2 [5,8). Items 1 and 2 on s2 freeze and item 3 waits at the PASS input; when e1 ends at tick 6, e2 is still active so s2 stays FAULTED; movement resumes at tick 8. Trap: a boolean fault flag that is cleared by e1's end while e2 is still active (items would move at tick 6).",
+ "script": {},
+ "checkpoints": [
+  {
+   "after_tick": 2,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 1,
+   "at": {
+    "seg": "s2",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 3,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 8,
+   "tx": [
+    3,
+    "s1",
+    "s2",
+    "PASS"
+   ]
+  },
+  {
+   "after_tick": 9,
+   "item": 1,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 9,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 9,
+   "item": 3,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 10,
+   "item": 2,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 10,
+   "item": 3,
+   "at": {
+    "seg": "s2",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 11,
+   "item": 3,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 13,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 13,
+   "outcome": [
+    3,
+    "ON_TIME"
+   ]
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 3,
+    "on_time": 3,
+    "late": 0,
+    "missorted": 0,
+    "refused": 0,
+    "s1": 0,
+    "s2": 0
+   }
+  }
+ ]
+}

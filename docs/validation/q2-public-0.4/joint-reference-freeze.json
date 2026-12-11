@@ -1,0 +1,43 @@
+{
+  "authority": "CJdecision13 one bounded reference-only0.4-q2; originalprivate0.4FAIL permanent",
+  "existing_development_only": true,
+  "format": "fb-q2-joint-reference-freeze/1",
+  "fresh_validation_started": false,
+  "frozen_utc": "2026-10-31T19:54:00.680883+00:00",
+  "human_review_note": "Human/vendor provenance remains separate release requirement; independent source/development evidence accepted for prospective validation preparation.",
+  "human_review_satisfied": false,
+  "key_or_seed_exists": false,
+  "limits_source_records": [
+    "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/reference-a-v9-freeze-readiness.json",
+    "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/reference-b-v10-freeze-readiness.json"
+  ],
+  "next": "One committed fresh public validation; independently verified PASS required before one privateq2 admission, thresholds unchanged.",
+  "no_source_changes_or_replacement_after_this_freeze": true,
+  "original_private_04": "FAIL permanent",
+  "references": {
+    "ref_a": {
+      "archive": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-frozen-references/ref_a-0b8f15171941a576b6cb34b10b60aca18a9c34876f933ee90066337ea8c12d5c.tar",
+      "canonical_sha256": "0b8f15171941a576b6cb34b10b60aca18a9c34876f933ee90066337ea8c12d5c",
+      "controller_source_sha256": "b7a9d14bf8508800b402823941a2902055a83d936caace2105ba065b2843de37",
+      "raw_tar_sha256": "0b8f15171941a576b6cb34b10b60aca18a9c34876f933ee90066337ea8c12d5c",
+      "readiness_record": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/reference-a-v9-freeze-readiness.json",
+      "readiness_sha256": "0b902d027692eb17b961bcc3160236c15495b9977557c4c3c07acc067fce6912",
+      "source_archive": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/reference-a-work/v9/submission.tar",
+      "submission_toml_sha256": "8dfff6d044710c464e1215cb3ba981d65eacf82185110c2dea0dd3751c1d6986",
+      "unchanged_through_validation_and_private_q2": true,
+      "version": "v9"
+    },
+    "ref_b": {
+      "archive": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/q2-frozen-references/ref_b-bfe38399bfb16e84291cb171f391447e19ebe4394864aa8b0ac87649a6a847d6.tar",
+      "canonical_sha256": "bfe38399bfb16e84291cb171f391447e19ebe4394864aa8b0ac87649a6a847d6",
+      "controller_source_sha256": "4d03a30201f984e5a79db0e410311a28df3a67ae95c944d017f19f1e5abaad23",
+      "raw_tar_sha256": "bfe38399bfb16e84291cb171f391447e19ebe4394864aa8b0ac87649a6a847d6",
+      "readiness_record": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/reference-b-v10-freeze-readiness.json",
+      "readiness_sha256": "8d547d652705962b3df2a7a83b0f1133cbc0dcd4853f3f95512173c0afe64e1e",
+      "source_archive": "/home/hubadmin/Agenticwork/scratch/fb-q2-20261031/development-runs/ref_b-v10-diagnostic/input/bfe38399bfb16e84291cb171f391447e19ebe4394864aa8b0ac87649a6a847d6.tar",
+      "submission_toml_sha256": "2b803f818d3e5d0f8300c3de448032024af4dd05e46bab97f27cc60b03718e74",
+      "unchanged_through_validation_and_private_q2": true,
+      "version": "v10"
+    }
+  }
+}

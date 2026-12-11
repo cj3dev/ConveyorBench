@@ -1,0 +1,5 @@
+api = "cb-ctrl/0.1"
+task = "sorthub"
+language = "python"
+entry = "controller:Recirculate"
+name = "knownbad-trivial_recirculate"

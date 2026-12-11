@@ -1,0 +1,374 @@
+{
+  "note": "Synthetic contract example. Artifact hashes are placeholders where no fixture artifact exists; not publication-ready. Canonical schema is authoritative.",
+  "plan": {
+    "plan_version": "cb-study/0.1",
+    "study_id": "synthetic-example",
+    "created_utc_ms": 1,
+    "benchmark": {
+      "release": "example-0.1",
+      "task_id": "example-0.1",
+      "task_version": "example-0.1",
+      "rules_version": "example-0.1",
+      "protocol": "example-0.1",
+      "generator_version": "example-0.1",
+      "scorer_version": "example-0.1",
+      "evaluator_version": "example-0.1",
+      "repo_commit": "1111111111111111111111111111111111111111",
+      "task_pack_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "dev_set_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "scenario_set_id": "synthetic-only",
+      "scenario_set_sha256": "5ad7f71190f51e913917246bc4891cae44bb846752551ed419faed435ac14725",
+      "evaluation_image_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "evaluation_lockfiles": {
+        "uv.lock": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "evaluation_limits": {
+        "wall_ms": 1000
+      },
+      "evaluation_sources": {
+        "engine": "1111111111111111111111111111111111111111111111111111111111111111",
+        "validator": "1111111111111111111111111111111111111111111111111111111111111111",
+        "evaluator": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "evaluation_policy": {
+        "submission_wall_ms": 1000,
+        "determinism_sample": 1,
+        "workers": 1,
+        "hidden": true,
+        "controller_seed_secret_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      }
+    },
+    "budgets": {
+      "wall_clock_s": 60,
+      "grace_s": 5,
+      "safety_cap_micro_usd": 1000000,
+      "max_steps": 100
+    },
+    "environment": {
+      "cpu_model": {
+        "status": "observed",
+        "value": "synthetic"
+      },
+      "vcpus": 2,
+      "memory_bytes": 1000000,
+      "disk_bytes": 2000000,
+      "pids_limit": 32,
+      "kernel": {
+        "status": "observed",
+        "value": "example"
+      },
+      "runtime": {
+        "status": "observed",
+        "value": "runc-example"
+      },
+      "network_policy_sha256": "07c685e48b56fc0252bdd7ca90094451782c85b63607fb6c7d1fc82534742682"
+    },
+    "systems": [
+      {
+        "id": "system-a",
+        "config_sha256": "91c2acde368d32b1486ce3e42f43e0d3630f80ac413696da81fef2abcf7552e6",
+        "config": {
+          "gateway_config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "track": "A",
+          "model": {
+            "requested": "example-model",
+            "configured": "example-model-2026-01",
+            "snapshot": {
+              "status": "observed",
+              "value": "example-model-2026-01"
+            }
+          },
+          "provider": {
+            "name": "example",
+            "upstream": {
+              "status": "observed",
+              "value": "example"
+            },
+            "api_style": "responses",
+            "endpoint": "https://example.invalid/v1"
+          },
+          "harness": {
+            "name": "neutral-example",
+            "version": "0.1",
+            "binary_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "settings": {
+            "thinking_type": {
+              "status": "not_requested",
+              "reason": "Provider default retained."
+            },
+            "reasoning_effort": {
+              "status": "not_requested",
+              "reason": "Provider default retained."
+            },
+            "reasoning_budget_tokens": {
+              "status": "not_requested",
+              "reason": "Provider default retained."
+            },
+            "temperature_milli": {
+              "status": "not_requested",
+              "reason": "Provider default retained."
+            },
+            "top_p_milli": {
+              "status": "not_requested",
+              "reason": "Provider default retained."
+            },
+            "context_window_tokens": {
+              "status": "unobservable",
+              "reason": "Native harness internal setting is not reported."
+            },
+            "compaction": {
+              "status": "unobservable",
+              "reason": "Native harness internal setting is not reported."
+            },
+            "service_tier": {
+              "status": "not_requested",
+              "reason": "Provider default retained."
+            }
+          },
+          "command_line": [
+            "neutral-example",
+            "run"
+          ],
+          "env_names": [
+            "CONVEYORBENCH_GATEWAY_URL"
+          ],
+          "agent_image_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "lockfiles": {
+            "uv.lock": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "tools": {
+            "available": [
+              "shell",
+              "file-edit"
+            ],
+            "mcp_servers": [],
+            "plugins": [],
+            "skills": [],
+            "hooks": [],
+            "subagents": [],
+            "context_policy": {
+              "status": "observed",
+              "value": "fixed-window"
+            },
+            "memory_policy": "fresh-attempt",
+            "web_disabled": true,
+            "egress": "gateway"
+          },
+          "prompts": {
+            "opening": {
+              "text": "Read /work/TASK.md.",
+              "sha256": "43a9f904bc8e8698869f8c8461e173036dcb1a64eec44bac1cd40aa4d9fc09f9"
+            },
+            "system": {
+              "status": "observed",
+              "value": "Synthetic neutral harness."
+            },
+            "system_sha256": "c97dcf746fe49466e9c551ee6f62ca44f144b046adb911ecbeda4fab34f880a4",
+            "instruction_files": {}
+          }
+        }
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "synthetic-id-1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "split": "hidden-id",
+        "family": "NOMINAL",
+        "tier": "T1"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "attempt-a-1",
+        "system_id": "system-a",
+        "index": 1
+      }
+    ],
+    "planned_order": [
+      "attempt-a-1"
+    ],
+    "retry_rule": {
+      "max_retries": 1,
+      "eligible_outcomes": [
+        "INFRA_ERROR"
+      ]
+    },
+    "primary_endpoint": "hidden-id:SR",
+    "primary_contrast": null,
+    "comparison_kind": "model",
+    "seal": {
+      "algorithm": "sha256-canonical-json",
+      "value": "985d220e881255443c6e7fd9013af6903aaf52b0ebf5c4096007a7c3b0324416"
+    }
+  },
+  "manifest": {
+    "manifest_version": "cb-run/0.1",
+    "attempt_id": "attempt-a-1",
+    "original_attempt_id": "attempt-a-1",
+    "attempt_index": 1,
+    "retry_index": 0,
+    "retry_of": null,
+    "plan_sha256": "985d220e881255443c6e7fd9013af6903aaf52b0ebf5c4096007a7c3b0324416",
+    "system_id": "system-a",
+    "system_config_sha256": "91c2acde368d32b1486ce3e42f43e0d3630f80ac413696da81fef2abcf7552e6",
+    "registration_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "benchmark": {
+      "release": "example-0.1",
+      "task_id": "example-0.1",
+      "task_version": "example-0.1",
+      "rules_version": "example-0.1",
+      "protocol": "example-0.1",
+      "generator_version": "example-0.1",
+      "scorer_version": "example-0.1",
+      "evaluator_version": "example-0.1",
+      "repo_commit": "1111111111111111111111111111111111111111",
+      "task_pack_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "dev_set_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "scenario_set_id": "synthetic-only",
+      "scenario_set_sha256": "5ad7f71190f51e913917246bc4891cae44bb846752551ed419faed435ac14725",
+      "evaluation_image_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "evaluation_lockfiles": {
+        "uv.lock": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "evaluation_limits": {
+        "wall_ms": 1000
+      },
+      "evaluation_sources": {
+        "engine": "1111111111111111111111111111111111111111111111111111111111111111",
+        "validator": "1111111111111111111111111111111111111111111111111111111111111111",
+        "evaluator": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "evaluation_policy": {
+        "submission_wall_ms": 1000,
+        "determinism_sample": 1,
+        "workers": 1,
+        "hidden": true,
+        "controller_seed_secret_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      }
+    },
+    "budgets": {
+      "wall_clock_s": 60,
+      "grace_s": 5,
+      "safety_cap_micro_usd": 1000000,
+      "max_steps": 100
+    },
+    "environment": {
+      "cpu_model": {
+        "status": "observed",
+        "value": "synthetic"
+      },
+      "vcpus": 2,
+      "memory_bytes": 1000000,
+      "disk_bytes": 2000000,
+      "pids_limit": 32,
+      "kernel": {
+        "status": "observed",
+        "value": "example"
+      },
+      "runtime": {
+        "status": "observed",
+        "value": "runc-example"
+      },
+      "network_policy_sha256": "07c685e48b56fc0252bdd7ca90094451782c85b63607fb6c7d1fc82534742682"
+    },
+    "timing": {
+      "registered_utc_ms": 2,
+      "agent_start_utc_ms": 3,
+      "agent_end_utc_ms": 4,
+      "export_done_utc_ms": 5,
+      "eval_start_utc_ms": null,
+      "eval_end_utc_ms": null
+    },
+    "outcome": {
+      "class": "NO_SUBMISSION",
+      "reason": "synthetic-example",
+      "container_exit_code": 1,
+      "oom_killed": false,
+      "killed_by_runner": false
+    },
+    "receipt_binding": {
+      "complete": false,
+      "issues": [
+        "synthetic-placeholder"
+      ]
+    },
+    "receipt_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "submission_sha256": null,
+    "evaluation": null,
+    "telemetry": {
+      "summary_sha256": null,
+      "request_count": null,
+      "tokens_in": null,
+      "tokens_out": null,
+      "tokens_cached": null,
+      "cost_micro_usd": null,
+      "rows_incomplete": null,
+      "ledger_spend_micro_usd": null,
+      "ledger_sha256": null,
+      "throttle_ms": null,
+      "gateway_limit_ms": null,
+      "configurations": [],
+      "unattributed_requests": null,
+      "cost_complete": false,
+      "provenance": {
+        "model_requested": {
+          "status": "unknown",
+          "reason": "No receipt yet."
+        },
+        "model_configured": {
+          "status": "unknown",
+          "reason": "No receipt yet."
+        },
+        "model_upstream_reported": {
+          "status": "unknown",
+          "reason": "No receipt yet."
+        },
+        "provider": {
+          "status": "unknown",
+          "reason": "No receipt yet."
+        },
+        "service_tier_requested": {
+          "status": "unknown",
+          "reason": "No receipt yet."
+        },
+        "service_tier_reported": {
+          "status": "unknown",
+          "reason": "No receipt yet."
+        },
+        "pricing_id": {
+          "status": "unknown",
+          "reason": "No receipt yet."
+        },
+        "pricing_date": {
+          "status": "unknown",
+          "reason": "No receipt yet."
+        },
+        "cost_basis": {
+          "status": "unknown",
+          "reason": "No receipt yet."
+        }
+      },
+      "unknown_reasons": {
+        "summary_sha256": "No receipt yet.",
+        "request_count": "No receipt yet.",
+        "tokens_in": "No receipt yet.",
+        "tokens_out": "No receipt yet.",
+        "tokens_cached": "No receipt yet.",
+        "cost_micro_usd": "No receipt yet.",
+        "rows_incomplete": "No receipt yet.",
+        "ledger_spend_micro_usd": "No receipt yet.",
+        "ledger_sha256": "No receipt yet.",
+        "throttle_ms": "No receipt yet.",
+        "gateway_limit_ms": "No receipt yet.",
+        "unattributed_requests": "No receipt yet."
+      }
+    },
+    "seal": {
+      "algorithm": "sha256-canonical-json",
+      "value": "d2a5f66d7b3a38869b039b39d0de8acda2ae52a5a21553a9f928d41a9a9160ec"
+    }
+  }
+}

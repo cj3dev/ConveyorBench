@@ -1,0 +1,142 @@
+{
+ "scenario": "G-015-hazmat-s1.json",
+ "rules": [
+  "03 s3.7 S1_HAZMAT_ZONE"
+ ],
+ "description": "Table D_B -> exit 1 leads through two consecutive no_hazmat segments s3 (2 slots) and s4. Hazmat item 1 triggers S1_HAZMAT_ZONE once on entering s3 (tick 1) and once on entering s4 (tick 3): once per item per segment entry, not per tick on the segment. Non-hazmat item 2 follows the same path with no violation. Trap: counting every tick spent on a no_hazmat segment (s1 would be 3), or once per item (1).",
+ "script": {
+  "0": [
+   {
+    "op": "set_table",
+    "node": "DV1",
+    "table": {
+     "D_B": 1
+    }
+   }
+  ]
+ },
+ "checkpoints": [
+  {
+   "after_tick": 1,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "violation": [
+    "S1_HAZMAT_ZONE",
+    1,
+    "s3"
+   ]
+  },
+  {
+   "after_tick": 1,
+   "tx": [
+    1,
+    "s1",
+    "s3",
+    "DIVERT:TABLE"
+   ]
+  },
+  {
+   "after_tick": 2,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 1,
+   "at": {
+    "seg": "s4",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "violation": [
+    "S1_HAZMAT_ZONE",
+    1,
+    "s4"
+   ]
+  },
+  {
+   "after_tick": 3,
+   "tx": [
+    1,
+    "s3",
+    "s4",
+    "PASS"
+   ]
+  },
+  {
+   "after_tick": 4,
+   "item": 1,
+   "at": {
+    "bin": "C_B"
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 2,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 2,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 2,
+   "at": {
+    "seg": "s4",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 2,
+   "at": {
+    "bin": "C_B"
+   }
+  },
+  {
+   "after_tick": 10,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 10,
+   "outcome": [
+    2,
+    "ON_TIME"
+   ]
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 2,
+    "on_time": 2,
+    "late": 0,
+    "missorted": 0,
+    "refused": 0,
+    "s1": 2,
+    "s2": 0
+   }
+  }
+ ]
+}

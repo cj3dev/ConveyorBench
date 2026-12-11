@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ConveyorBench">
+  <rect x="0.5" y="0.5" width="63" height="63" rx="14" fill="#0b0d11" stroke="#262b33"/>
+  <!-- main belt, and the diverted lane that leaves it -->
+  <path d="M10 24h44" stroke="#3a4250" stroke-width="7" stroke-linecap="round"/>
+  <path d="M30 24l12 20h12" fill="none" stroke="#8ab4f8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- the diverter, and one parcel about to be sorted -->
+  <circle cx="30" cy="24" r="5" fill="#0b0d11" stroke="#8ab4f8" stroke-width="3"/>
+  <rect x="11" y="18.5" width="11" height="11" rx="2.5" fill="#e9eaec"/>
+</svg>

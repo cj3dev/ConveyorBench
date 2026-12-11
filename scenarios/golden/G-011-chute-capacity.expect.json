@@ -1,0 +1,196 @@
+{
+ "scenario": "G-011-chute-capacity.json",
+ "rules": [
+  "03 s3.5 chute",
+  "03 s3.2 phases 5-6",
+  "03 s3.6 CHUTE_BLOCKED"
+ ],
+ "description": "Chute capacity 2: items 1 and 2 fill the bin, item 3 waits at the head (ticks 4-6) until truck 0 departs at tick 6, which happens AFTER transport so item 3 enters only at tick 7 and is LATE on truck 1; item 4 then waits during the BLOCKED window [8,10) although the bin has room. Trap: departing before transport (item 3 would enter at tick 6), exceeding capacity, or ignoring BLOCKED when fill < capacity.",
+ "script": {},
+ "checkpoints": [
+  {
+   "after_tick": 2,
+   "item": 1,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 2,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 4,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 4,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 4,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 6,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 6,
+   "outcome": [
+    2,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 6,
+   "item": 1,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 2,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 4,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 3,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 4,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 4,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 9,
+   "item": 4,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 10,
+   "item": 4,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 12,
+   "outcome": [
+    3,
+    "LATE"
+   ]
+  },
+  {
+   "after_tick": 12,
+   "outcome": [
+    4,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 12,
+   "item": 3,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "after_tick": 12,
+   "item": 4,
+   "at": {
+    "gone": true
+   }
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 4,
+    "on_time": 3,
+    "late": 1,
+    "missorted": 0,
+    "refused": 0,
+    "s1": 0,
+    "s2": 0
+   }
+  }
+ ]
+}

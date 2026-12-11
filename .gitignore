@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+node_modules/
+viewer/dist/
+out/
+*.cbr.jsonl.gz
+!viewer/public/demo/*.cbr.jsonl.gz
+!viewer/test-fixtures/*.cbr.jsonl.gz
+
+# Screenshots, videos and receipts written by the viewer's browser suite (viewer/e2e)
+viewer/docs/scene-verification*.json
+viewer/docs/screenshots/
+viewer/docs/media/

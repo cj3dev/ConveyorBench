@@ -1,0 +1,1016 @@
+{
+  "plan": {
+    "plan_version": "cb-study/0.1",
+    "study_id": "synthetic-example",
+    "created_utc_ms": 1,
+    "benchmark": {
+      "release": "example-0.1",
+      "task_id": "example-0.1",
+      "task_version": "example-0.1",
+      "rules_version": "example-0.1",
+      "protocol": "example-0.1",
+      "generator_version": "example-0.1",
+      "scorer_version": "example-0.1",
+      "evaluator_version": "example-0.1",
+      "repo_commit": "1111111111111111111111111111111111111111",
+      "task_pack_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "dev_set_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "scenario_set_id": "synthetic-only",
+      "scenario_set_sha256": "5ad7f71190f51e913917246bc4891cae44bb846752551ed419faed435ac14725",
+      "evaluation_image_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "evaluation_lockfiles": {
+        "uv.lock": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "evaluation_limits": {
+        "wall_ms": 1000
+      },
+      "evaluation_sources": {
+        "engine": "1111111111111111111111111111111111111111111111111111111111111111",
+        "validator": "1111111111111111111111111111111111111111111111111111111111111111",
+        "evaluator": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "evaluation_policy": {
+        "submission_wall_ms": 1000,
+        "determinism_sample": 1,
+        "workers": 1,
+        "hidden": true,
+        "controller_seed_secret_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      }
+    },
+    "budgets": {
+      "wall_clock_s": 60,
+      "grace_s": 5,
+      "safety_cap_micro_usd": 1000000,
+      "max_steps": null
+    },
+    "environment": {
+      "cpu_model": {
+        "status": "observed",
+        "value": "synthetic"
+      },
+      "vcpus": 2,
+      "memory_bytes": 1000000,
+      "disk_bytes": 2000000,
+      "pids_limit": 32,
+      "kernel": {
+        "status": "observed",
+        "value": "example"
+      },
+      "runtime": {
+        "status": "observed",
+        "value": "runc-example"
+      },
+      "network_policy_sha256": "07c685e48b56fc0252bdd7ca90094451782c85b63607fb6c7d1fc82534742682"
+    },
+    "systems": [
+      {
+        "id": "system-a",
+        "config_sha256": "91c2acde368d32b1486ce3e42f43e0d3630f80ac413696da81fef2abcf7552e6",
+        "config": {
+          "gateway_config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "track": "A",
+          "model": {
+            "requested": "example-model",
+            "configured": "example-model-2026-01",
+            "snapshot": {
+              "status": "observed",
+              "value": "example-model-2026-01"
+            }
+          },
+          "provider": {
+            "name": "example",
+            "upstream": {
+              "status": "observed",
+              "value": "example"
+            },
+            "api_style": "responses",
+            "endpoint": "https://example.invalid/v1"
+          },
+          "harness": {
+            "name": "neutral-example",
+            "version": "0.1",
+            "binary_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "settings": {
+            "thinking_type": {
+              "status": "not_requested",
+              "reason": "Provider default retained."
+            },
+            "reasoning_effort": {
+              "status": "not_requested",
+              "reason": "Provider default retained."
+            },
+            "reasoning_budget_tokens": {
+              "status": "not_requested",
+              "reason": "Provider default retained."
+            },
+            "temperature_milli": {
+              "status": "not_requested",
+              "reason": "Provider default retained."
+            },
+            "top_p_milli": {
+              "status": "not_requested",
+              "reason": "Provider default retained."
+            },
+            "context_window_tokens": {
+              "status": "unobservable",
+              "reason": "Native harness internal setting is not reported."
+            },
+            "compaction": {
+              "status": "unobservable",
+              "reason": "Native harness internal setting is not reported."
+            },
+            "service_tier": {
+              "status": "not_requested",
+              "reason": "Provider default retained."
+            }
+          },
+          "command_line": [
+            "neutral-example",
+            "run"
+          ],
+          "env_names": [
+            "CONVEYORBENCH_GATEWAY_URL"
+          ],
+          "agent_image_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "lockfiles": {
+            "uv.lock": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "tools": {
+            "available": [
+              "shell",
+              "file-edit"
+            ],
+            "mcp_servers": [],
+            "plugins": [],
+            "skills": [],
+            "hooks": [],
+            "subagents": [],
+            "context_policy": {
+              "status": "observed",
+              "value": "fixed-window"
+            },
+            "memory_policy": "fresh-attempt",
+            "web_disabled": true,
+            "egress": "gateway"
+          },
+          "prompts": {
+            "opening": {
+              "text": "Read /work/TASK.md.",
+              "sha256": "43a9f904bc8e8698869f8c8461e173036dcb1a64eec44bac1cd40aa4d9fc09f9"
+            },
+            "system": {
+              "status": "observed",
+              "value": "Synthetic neutral harness."
+            },
+            "system_sha256": "c97dcf746fe49466e9c551ee6f62ca44f144b046adb911ecbeda4fab34f880a4",
+            "instruction_files": {}
+          }
+        }
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "synthetic-id-1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "split": "hidden-id",
+        "family": "NOMINAL",
+        "tier": "T1"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "attempt-a-1",
+        "system_id": "system-a",
+        "index": 1
+      }
+    ],
+    "planned_order": [
+      "attempt-a-1"
+    ],
+    "retry_rule": {
+      "max_retries": 1,
+      "eligible_outcomes": [
+        "INFRA_ERROR"
+      ]
+    },
+    "primary_endpoint": "hidden-id:SR",
+    "primary_contrast": null,
+    "comparison_kind": "model",
+    "seal": {
+      "algorithm": "sha256-canonical-json",
+      "value": "27a910773897286ac583416b3a72da8ceeec0c4d357f5d76dd1fc3699535810a"
+    }
+  },
+  "receipts": {
+    "SUBMITTED": {
+      "receipt_version": "cb-build/0.1",
+      "attempt_id": "attempt-a-1",
+      "declared": {
+        "plan_sha256": "27a910773897286ac583416b3a72da8ceeec0c4d357f5d76dd1fc3699535810a",
+        "system_id": "system-a",
+        "system_config_sha256": "91c2acde368d32b1486ce3e42f43e0d3630f80ac413696da81fef2abcf7552e6",
+        "benchmark": {
+          "release": "example-0.1",
+          "task_id": "example-0.1",
+          "task_version": "example-0.1",
+          "rules_version": "example-0.1",
+          "protocol": "example-0.1",
+          "generator_version": "example-0.1",
+          "scorer_version": "example-0.1",
+          "evaluator_version": "example-0.1",
+          "repo_commit": "1111111111111111111111111111111111111111",
+          "task_pack_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "dev_set_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "scenario_set_id": "synthetic-only",
+          "scenario_set_sha256": "5ad7f71190f51e913917246bc4891cae44bb846752551ed419faed435ac14725",
+          "evaluation_image_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "evaluation_lockfiles": {
+            "uv.lock": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "evaluation_limits": {
+            "wall_ms": 1000
+          },
+          "evaluation_sources": {
+            "engine": "1111111111111111111111111111111111111111111111111111111111111111",
+            "validator": "1111111111111111111111111111111111111111111111111111111111111111",
+            "evaluator": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "evaluation_policy": {
+            "submission_wall_ms": 1000,
+            "determinism_sample": 1,
+            "workers": 1,
+            "hidden": true,
+            "controller_seed_secret_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        },
+        "budgets": {
+          "wall_clock_s": 60,
+          "grace_s": 5,
+          "safety_cap_micro_usd": 1000000,
+          "max_steps": null
+        },
+        "environment": {
+          "cpu_model": {
+            "status": "observed",
+            "value": "synthetic"
+          },
+          "vcpus": 2,
+          "memory_bytes": 1000000,
+          "disk_bytes": 2000000,
+          "pids_limit": 32,
+          "kernel": {
+            "status": "observed",
+            "value": "example"
+          },
+          "runtime": {
+            "status": "observed",
+            "value": "runc-example"
+          },
+          "network_policy_sha256": "07c685e48b56fc0252bdd7ca90094451782c85b63607fb6c7d1fc82534742682"
+        }
+      },
+      "config": {
+        "harness": "neutral-example",
+        "command_line": [
+          "neutral-example",
+          "run"
+        ],
+        "model_requested": "example-model",
+        "upstream": "example",
+        "api_style": "responses",
+        "wall_clock_s": 60,
+        "grace_s": 5,
+        "spend_cap_micro_usd": 1000000,
+        "cpus_milli": 2000,
+        "memory_bytes": 1000000,
+        "pids_limit": 32,
+        "tmpfs_bytes": {
+          "/work": 2000000
+        },
+        "web_tools": {
+          "disabled_by_flag": true,
+          "gateway_rejects": true
+        },
+        "network": {
+          "egress": "gateway"
+        },
+        "sandbox_argv": [
+          "docker",
+          "run",
+          "--network=none"
+        ],
+        "network_policy_sha256": "07c685e48b56fc0252bdd7ca90094451782c85b63607fb6c7d1fc82534742682",
+        "settings": {
+          "temperature_milli": "unrequested",
+          "top_p_milli": "unrequested",
+          "context_window_tokens": {
+            "status": "not_observed",
+            "reason": "Fixture observation unavailable."
+          },
+          "compaction": {
+            "status": "not_observed",
+            "reason": "Fixture observation unavailable."
+          }
+        }
+      },
+      "config_sha256": "b3060385f0611c0396cd96b1dec70916cf81c81202ef3aaa27e1ba7c6a9bf002",
+      "env": {
+        "names": [
+          "CONVEYORBENCH_GATEWAY_URL"
+        ]
+      },
+      "image": {
+        "id": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "harness_version": "0.1",
+        "harness_binary_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "harness_config_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "task_pack": {
+        "template_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "dev_set_manifest_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "verified_in_image": true
+      },
+      "prompt": {
+        "text": "Read /work/TASK.md.",
+        "sha256": "43a9f904bc8e8698869f8c8461e173036dcb1a64eec44bac1cd40aa4d9fc09f9",
+        "instruction_files": {}
+      },
+      "gateway": {
+        "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "summary": {
+          "requests": 1,
+          "unattributed_requests": 0,
+          "rows_incomplete": false,
+          "throttle_ms": 0,
+          "throttle_incomplete": false,
+          "gateway_limit_ms": 0,
+          "gateway_limit_incomplete": false,
+          "ledger_spend_micro_usd": 50,
+          "configurations": [
+            {
+              "requests": 1,
+              "input_tokens": 100,
+              "output_tokens": 50,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "usage_complete_requests": 1,
+              "usage_incomplete_requests": 0,
+              "cost_known_requests": 1,
+              "cost_unknown_requests": 0,
+              "cost_known_subtotal_micro_usd": 50,
+              "reasoning_reported_requests": 0,
+              "reasoning_unreported_requests": 1,
+              "reasoning_tokens_observed_subtotal": 0,
+              "model_configured": "example-model-2026-01",
+              "pricing_id": "1111111111111111",
+              "pricing_source": "example-published",
+              "pricing_as_of": "2026-10-01",
+              "service_tier_effective": "priority",
+              "service_tier_requested": "unrequested",
+              "reasoning_effort": "unrequested",
+              "thinking_type": "unrequested",
+              "thinking_budget_tokens": "unrequested",
+              "cost_bases": {
+                "metered_usage_estimate": 1
+              },
+              "cost_complete": true,
+              "cost_micro_usd": 50,
+              "reasoning_complete": false,
+              "reasoning_tokens": null
+            }
+          ]
+        },
+        "summary_sha256": "c83999bdf95629d3a9d727ab37200fd0c847200dc676437fa2e269e072f7d95c",
+        "ledger_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "ledger_spend_micro_usd": 50,
+        "model_upstream_reported": [
+          "example-model-2026-01"
+        ],
+        "throttle_ms": 0,
+        "provider_name": "example",
+        "endpoint": "https://example.invalid/v1"
+      },
+      "host": {
+        "cpu_model": "synthetic",
+        "kernel": "example",
+        "runtime": "runc-example"
+      },
+      "timing": {
+        "agent_start_utc_ms": 3,
+        "agent_end_utc_ms": 4,
+        "export_done_utc_ms": 5
+      },
+      "outcome": {
+        "class": "SUBMITTED",
+        "reason": "synthetic",
+        "container_exit_code": 0,
+        "oom_killed": false,
+        "killed_by_runner": false
+      },
+      "submission": {
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "integrity": {
+        "all_ok": true,
+        "checks": [
+          {
+            "name": "synthetic",
+            "ok": true,
+            "detail": "fixture"
+          }
+        ]
+      }
+    },
+    "NO_SUBMISSION": {
+      "receipt_version": "cb-build/0.1",
+      "attempt_id": "attempt-a-1",
+      "declared": {
+        "plan_sha256": "27a910773897286ac583416b3a72da8ceeec0c4d357f5d76dd1fc3699535810a",
+        "system_id": "system-a",
+        "system_config_sha256": "91c2acde368d32b1486ce3e42f43e0d3630f80ac413696da81fef2abcf7552e6",
+        "benchmark": {
+          "release": "example-0.1",
+          "task_id": "example-0.1",
+          "task_version": "example-0.1",
+          "rules_version": "example-0.1",
+          "protocol": "example-0.1",
+          "generator_version": "example-0.1",
+          "scorer_version": "example-0.1",
+          "evaluator_version": "example-0.1",
+          "repo_commit": "1111111111111111111111111111111111111111",
+          "task_pack_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "dev_set_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "scenario_set_id": "synthetic-only",
+          "scenario_set_sha256": "5ad7f71190f51e913917246bc4891cae44bb846752551ed419faed435ac14725",
+          "evaluation_image_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "evaluation_lockfiles": {
+            "uv.lock": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "evaluation_limits": {
+            "wall_ms": 1000
+          },
+          "evaluation_sources": {
+            "engine": "1111111111111111111111111111111111111111111111111111111111111111",
+            "validator": "1111111111111111111111111111111111111111111111111111111111111111",
+            "evaluator": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "evaluation_policy": {
+            "submission_wall_ms": 1000,
+            "determinism_sample": 1,
+            "workers": 1,
+            "hidden": true,
+            "controller_seed_secret_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        },
+        "budgets": {
+          "wall_clock_s": 60,
+          "grace_s": 5,
+          "safety_cap_micro_usd": 1000000,
+          "max_steps": null
+        },
+        "environment": {
+          "cpu_model": {
+            "status": "observed",
+            "value": "synthetic"
+          },
+          "vcpus": 2,
+          "memory_bytes": 1000000,
+          "disk_bytes": 2000000,
+          "pids_limit": 32,
+          "kernel": {
+            "status": "observed",
+            "value": "example"
+          },
+          "runtime": {
+            "status": "observed",
+            "value": "runc-example"
+          },
+          "network_policy_sha256": "07c685e48b56fc0252bdd7ca90094451782c85b63607fb6c7d1fc82534742682"
+        }
+      },
+      "config": {
+        "harness": "neutral-example",
+        "command_line": [
+          "neutral-example",
+          "run"
+        ],
+        "model_requested": "example-model",
+        "upstream": "example",
+        "api_style": "responses",
+        "wall_clock_s": 60,
+        "grace_s": 5,
+        "spend_cap_micro_usd": 1000000,
+        "cpus_milli": 2000,
+        "memory_bytes": 1000000,
+        "pids_limit": 32,
+        "tmpfs_bytes": {
+          "/work": 2000000
+        },
+        "web_tools": {
+          "disabled_by_flag": true,
+          "gateway_rejects": true
+        },
+        "network": {
+          "egress": "gateway"
+        },
+        "sandbox_argv": [
+          "docker",
+          "run",
+          "--network=none"
+        ],
+        "network_policy_sha256": "07c685e48b56fc0252bdd7ca90094451782c85b63607fb6c7d1fc82534742682",
+        "settings": {
+          "temperature_milli": "unrequested",
+          "top_p_milli": "unrequested",
+          "context_window_tokens": {
+            "status": "not_observed",
+            "reason": "Fixture observation unavailable."
+          },
+          "compaction": {
+            "status": "not_observed",
+            "reason": "Fixture observation unavailable."
+          }
+        }
+      },
+      "config_sha256": "b3060385f0611c0396cd96b1dec70916cf81c81202ef3aaa27e1ba7c6a9bf002",
+      "env": {
+        "names": [
+          "CONVEYORBENCH_GATEWAY_URL"
+        ]
+      },
+      "image": {
+        "id": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "harness_version": "0.1",
+        "harness_binary_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "harness_config_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "task_pack": {
+        "template_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "dev_set_manifest_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "verified_in_image": true
+      },
+      "prompt": {
+        "text": "Read /work/TASK.md.",
+        "sha256": "43a9f904bc8e8698869f8c8461e173036dcb1a64eec44bac1cd40aa4d9fc09f9",
+        "instruction_files": {}
+      },
+      "gateway": {
+        "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "summary": {
+          "requests": 0,
+          "unattributed_requests": 0,
+          "rows_incomplete": false,
+          "throttle_ms": 0,
+          "throttle_incomplete": false,
+          "gateway_limit_ms": 0,
+          "gateway_limit_incomplete": false,
+          "ledger_spend_micro_usd": 0,
+          "configurations": []
+        },
+        "summary_sha256": "31b495938afa30949b4a2e98eadd964488c4fa87e965a51f2d713aae46e7b8e2",
+        "ledger_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "ledger_spend_micro_usd": 0,
+        "model_upstream_reported": [],
+        "throttle_ms": 0,
+        "provider_name": "example",
+        "endpoint": "https://example.invalid/v1"
+      },
+      "host": {
+        "cpu_model": "synthetic",
+        "kernel": "example",
+        "runtime": "runc-example"
+      },
+      "timing": {
+        "agent_start_utc_ms": 3,
+        "agent_end_utc_ms": 4,
+        "export_done_utc_ms": 5
+      },
+      "outcome": {
+        "class": "NO_SUBMISSION",
+        "reason": "synthetic",
+        "container_exit_code": 0,
+        "oom_killed": false,
+        "killed_by_runner": false
+      },
+      "submission": {
+        "sha256": null
+      },
+      "integrity": {
+        "all_ok": true,
+        "checks": [
+          {
+            "name": "synthetic",
+            "ok": true,
+            "detail": "fixture"
+          }
+        ]
+      }
+    },
+    "AGENT_ERROR": {
+      "receipt_version": "cb-build/0.1",
+      "attempt_id": "attempt-a-1",
+      "declared": {
+        "plan_sha256": "27a910773897286ac583416b3a72da8ceeec0c4d357f5d76dd1fc3699535810a",
+        "system_id": "system-a",
+        "system_config_sha256": "91c2acde368d32b1486ce3e42f43e0d3630f80ac413696da81fef2abcf7552e6",
+        "benchmark": {
+          "release": "example-0.1",
+          "task_id": "example-0.1",
+          "task_version": "example-0.1",
+          "rules_version": "example-0.1",
+          "protocol": "example-0.1",
+          "generator_version": "example-0.1",
+          "scorer_version": "example-0.1",
+          "evaluator_version": "example-0.1",
+          "repo_commit": "1111111111111111111111111111111111111111",
+          "task_pack_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "dev_set_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "scenario_set_id": "synthetic-only",
+          "scenario_set_sha256": "5ad7f71190f51e913917246bc4891cae44bb846752551ed419faed435ac14725",
+          "evaluation_image_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "evaluation_lockfiles": {
+            "uv.lock": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "evaluation_limits": {
+            "wall_ms": 1000
+          },
+          "evaluation_sources": {
+            "engine": "1111111111111111111111111111111111111111111111111111111111111111",
+            "validator": "1111111111111111111111111111111111111111111111111111111111111111",
+            "evaluator": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "evaluation_policy": {
+            "submission_wall_ms": 1000,
+            "determinism_sample": 1,
+            "workers": 1,
+            "hidden": true,
+            "controller_seed_secret_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        },
+        "budgets": {
+          "wall_clock_s": 60,
+          "grace_s": 5,
+          "safety_cap_micro_usd": 1000000,
+          "max_steps": null
+        },
+        "environment": {
+          "cpu_model": {
+            "status": "observed",
+            "value": "synthetic"
+          },
+          "vcpus": 2,
+          "memory_bytes": 1000000,
+          "disk_bytes": 2000000,
+          "pids_limit": 32,
+          "kernel": {
+            "status": "observed",
+            "value": "example"
+          },
+          "runtime": {
+            "status": "observed",
+            "value": "runc-example"
+          },
+          "network_policy_sha256": "07c685e48b56fc0252bdd7ca90094451782c85b63607fb6c7d1fc82534742682"
+        }
+      },
+      "config": {
+        "harness": "neutral-example",
+        "command_line": [
+          "neutral-example",
+          "run"
+        ],
+        "model_requested": "example-model",
+        "upstream": "example",
+        "api_style": "responses",
+        "wall_clock_s": 60,
+        "grace_s": 5,
+        "spend_cap_micro_usd": 1000000,
+        "cpus_milli": 2000,
+        "memory_bytes": 1000000,
+        "pids_limit": 32,
+        "tmpfs_bytes": {
+          "/work": 2000000
+        },
+        "web_tools": {
+          "disabled_by_flag": true,
+          "gateway_rejects": true
+        },
+        "network": {
+          "egress": "gateway"
+        },
+        "sandbox_argv": [
+          "docker",
+          "run",
+          "--network=none"
+        ],
+        "network_policy_sha256": "07c685e48b56fc0252bdd7ca90094451782c85b63607fb6c7d1fc82534742682",
+        "settings": {
+          "temperature_milli": "unrequested",
+          "top_p_milli": "unrequested",
+          "context_window_tokens": {
+            "status": "not_observed",
+            "reason": "Fixture observation unavailable."
+          },
+          "compaction": {
+            "status": "not_observed",
+            "reason": "Fixture observation unavailable."
+          }
+        }
+      },
+      "config_sha256": "b3060385f0611c0396cd96b1dec70916cf81c81202ef3aaa27e1ba7c6a9bf002",
+      "env": {
+        "names": [
+          "CONVEYORBENCH_GATEWAY_URL"
+        ]
+      },
+      "image": {
+        "id": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "harness_version": "0.1",
+        "harness_binary_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "harness_config_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "task_pack": {
+        "template_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "dev_set_manifest_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "verified_in_image": true
+      },
+      "prompt": {
+        "text": "Read /work/TASK.md.",
+        "sha256": "43a9f904bc8e8698869f8c8461e173036dcb1a64eec44bac1cd40aa4d9fc09f9",
+        "instruction_files": {}
+      },
+      "gateway": {
+        "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "summary": {
+          "requests": 0,
+          "unattributed_requests": 0,
+          "rows_incomplete": false,
+          "throttle_ms": 0,
+          "throttle_incomplete": false,
+          "gateway_limit_ms": 0,
+          "gateway_limit_incomplete": false,
+          "ledger_spend_micro_usd": 0,
+          "configurations": []
+        },
+        "summary_sha256": "31b495938afa30949b4a2e98eadd964488c4fa87e965a51f2d713aae46e7b8e2",
+        "ledger_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "ledger_spend_micro_usd": 0,
+        "model_upstream_reported": [],
+        "throttle_ms": 0,
+        "provider_name": "example",
+        "endpoint": "https://example.invalid/v1"
+      },
+      "host": {
+        "cpu_model": "synthetic",
+        "kernel": "example",
+        "runtime": "runc-example"
+      },
+      "timing": {
+        "agent_start_utc_ms": 3,
+        "agent_end_utc_ms": 4,
+        "export_done_utc_ms": 5
+      },
+      "outcome": {
+        "class": "AGENT_ERROR",
+        "reason": "synthetic",
+        "container_exit_code": 0,
+        "oom_killed": false,
+        "killed_by_runner": false
+      },
+      "submission": {
+        "sha256": null
+      },
+      "integrity": {
+        "all_ok": true,
+        "checks": [
+          {
+            "name": "synthetic",
+            "ok": true,
+            "detail": "fixture"
+          }
+        ]
+      }
+    },
+    "BUDGET_EXHAUSTED": {
+      "receipt_version": "cb-build/0.1",
+      "attempt_id": "attempt-a-1",
+      "declared": {
+        "plan_sha256": "27a910773897286ac583416b3a72da8ceeec0c4d357f5d76dd1fc3699535810a",
+        "system_id": "system-a",
+        "system_config_sha256": "91c2acde368d32b1486ce3e42f43e0d3630f80ac413696da81fef2abcf7552e6",
+        "benchmark": {
+          "release": "example-0.1",
+          "task_id": "example-0.1",
+          "task_version": "example-0.1",
+          "rules_version": "example-0.1",
+          "protocol": "example-0.1",
+          "generator_version": "example-0.1",
+          "scorer_version": "example-0.1",
+          "evaluator_version": "example-0.1",
+          "repo_commit": "1111111111111111111111111111111111111111",
+          "task_pack_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "dev_set_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "scenario_set_id": "synthetic-only",
+          "scenario_set_sha256": "5ad7f71190f51e913917246bc4891cae44bb846752551ed419faed435ac14725",
+          "evaluation_image_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "evaluation_lockfiles": {
+            "uv.lock": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "evaluation_limits": {
+            "wall_ms": 1000
+          },
+          "evaluation_sources": {
+            "engine": "1111111111111111111111111111111111111111111111111111111111111111",
+            "validator": "1111111111111111111111111111111111111111111111111111111111111111",
+            "evaluator": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "evaluation_policy": {
+            "submission_wall_ms": 1000,
+            "determinism_sample": 1,
+            "workers": 1,
+            "hidden": true,
+            "controller_seed_secret_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        },
+        "budgets": {
+          "wall_clock_s": 60,
+          "grace_s": 5,
+          "safety_cap_micro_usd": 1000000,
+          "max_steps": null
+        },
+        "environment": {
+          "cpu_model": {
+            "status": "observed",
+            "value": "synthetic"
+          },
+          "vcpus": 2,
+          "memory_bytes": 1000000,
+          "disk_bytes": 2000000,
+          "pids_limit": 32,
+          "kernel": {
+            "status": "observed",
+            "value": "example"
+          },
+          "runtime": {
+            "status": "observed",
+            "value": "runc-example"
+          },
+          "network_policy_sha256": "07c685e48b56fc0252bdd7ca90094451782c85b63607fb6c7d1fc82534742682"
+        }
+      },
+      "config": {
+        "harness": "neutral-example",
+        "command_line": [
+          "neutral-example",
+          "run"
+        ],
+        "model_requested": "example-model",
+        "upstream": "example",
+        "api_style": "responses",
+        "wall_clock_s": 60,
+        "grace_s": 5,
+        "spend_cap_micro_usd": 1000000,
+        "cpus_milli": 2000,
+        "memory_bytes": 1000000,
+        "pids_limit": 32,
+        "tmpfs_bytes": {
+          "/work": 2000000
+        },
+        "web_tools": {
+          "disabled_by_flag": true,
+          "gateway_rejects": true
+        },
+        "network": {
+          "egress": "gateway"
+        },
+        "sandbox_argv": [
+          "docker",
+          "run",
+          "--network=none"
+        ],
+        "network_policy_sha256": "07c685e48b56fc0252bdd7ca90094451782c85b63607fb6c7d1fc82534742682",
+        "settings": {
+          "temperature_milli": "unrequested",
+          "top_p_milli": "unrequested",
+          "context_window_tokens": {
+            "status": "not_observed",
+            "reason": "Fixture observation unavailable."
+          },
+          "compaction": {
+            "status": "not_observed",
+            "reason": "Fixture observation unavailable."
+          }
+        }
+      },
+      "config_sha256": "b3060385f0611c0396cd96b1dec70916cf81c81202ef3aaa27e1ba7c6a9bf002",
+      "env": {
+        "names": [
+          "CONVEYORBENCH_GATEWAY_URL"
+        ]
+      },
+      "image": {
+        "id": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "harness_version": "0.1",
+        "harness_binary_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "harness_config_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "task_pack": {
+        "template_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "dev_set_manifest_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "verified_in_image": true
+      },
+      "prompt": {
+        "text": "Read /work/TASK.md.",
+        "sha256": "43a9f904bc8e8698869f8c8461e173036dcb1a64eec44bac1cd40aa4d9fc09f9",
+        "instruction_files": {}
+      },
+      "gateway": {
+        "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "summary": {
+          "requests": 1,
+          "unattributed_requests": 0,
+          "rows_incomplete": false,
+          "throttle_ms": 0,
+          "throttle_incomplete": false,
+          "gateway_limit_ms": 0,
+          "gateway_limit_incomplete": false,
+          "ledger_spend_micro_usd": 50,
+          "configurations": [
+            {
+              "requests": 1,
+              "input_tokens": 100,
+              "output_tokens": 50,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "usage_complete_requests": 1,
+              "usage_incomplete_requests": 0,
+              "cost_known_requests": 1,
+              "cost_unknown_requests": 0,
+              "cost_known_subtotal_micro_usd": 50,
+              "reasoning_reported_requests": 0,
+              "reasoning_unreported_requests": 1,
+              "reasoning_tokens_observed_subtotal": 0,
+              "model_configured": "example-model-2026-01",
+              "pricing_id": "1111111111111111",
+              "pricing_source": "example-published",
+              "pricing_as_of": "2026-10-01",
+              "service_tier_effective": "priority",
+              "service_tier_requested": "unrequested",
+              "reasoning_effort": "unrequested",
+              "thinking_type": "unrequested",
+              "thinking_budget_tokens": "unrequested",
+              "cost_bases": {
+                "metered_usage_estimate": 1
+              },
+              "cost_complete": true,
+              "cost_micro_usd": 50,
+              "reasoning_complete": false,
+              "reasoning_tokens": null
+            }
+          ]
+        },
+        "summary_sha256": "c83999bdf95629d3a9d727ab37200fd0c847200dc676437fa2e269e072f7d95c",
+        "ledger_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "ledger_spend_micro_usd": 50,
+        "model_upstream_reported": [
+          "example-model-2026-01"
+        ],
+        "throttle_ms": 0,
+        "provider_name": "example",
+        "endpoint": "https://example.invalid/v1"
+      },
+      "host": {
+        "cpu_model": "synthetic",
+        "kernel": "example",
+        "runtime": "runc-example"
+      },
+      "timing": {
+        "agent_start_utc_ms": 3,
+        "agent_end_utc_ms": 4,
+        "export_done_utc_ms": 5
+      },
+      "outcome": {
+        "class": "BUDGET_EXHAUSTED",
+        "reason": "synthetic",
+        "container_exit_code": 0,
+        "oom_killed": false,
+        "killed_by_runner": false
+      },
+      "submission": {
+        "sha256": null
+      },
+      "integrity": {
+        "all_ok": true,
+        "checks": [
+          {
+            "name": "synthetic",
+            "ok": true,
+            "detail": "fixture"
+          }
+        ]
+      }
+    }
+  }
+}

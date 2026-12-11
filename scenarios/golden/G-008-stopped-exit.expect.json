@@ -1,0 +1,154 @@
+{
+ "scenario": "G-008-stopped-exit.json",
+ "rules": [
+  "03 s3.4 (no fallback)",
+  "04 s6 segment"
+ ],
+ "description": "Item 1 is routed to exit 1 while its segment s3 is stopped by the controller: it waits at the diverter head (ticks 1-2), blocking item 2 in the dock queue, and crosses to s3 only after s3 is restarted at tick 3. Trap: falling back to the running default exit 0 when the chosen exit is stopped.",
+ "script": {
+  "0": [
+   {
+    "op": "segment",
+    "seg": "s3",
+    "run": false
+   },
+   {
+    "op": "route",
+    "item": 1,
+    "node": "DV1",
+    "exit": 1
+   }
+  ],
+  "3": [
+   {
+    "op": "segment",
+    "seg": "s3",
+    "run": true
+   }
+  ]
+ },
+ "checkpoints": [
+  {
+   "after_tick": 0,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 1,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 2,
+   "at": {
+    "queue": "IN1",
+    "pos": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 2,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "tx": [
+    1,
+    "s1",
+    "s3",
+    "DIVERT:ITEM"
+   ]
+  },
+  {
+   "after_tick": 4,
+   "item": 1,
+   "at": {
+    "seg": "s3",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 2,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 4,
+   "tx": [
+    2,
+    "s1",
+    "s2",
+    "DIVERT:DEFAULT"
+   ]
+  },
+  {
+   "after_tick": 5,
+   "item": 1,
+   "at": {
+    "bin": "C_B"
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 2,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 8,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 8,
+   "outcome": [
+    2,
+    "ON_TIME"
+   ]
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 2,
+    "on_time": 2,
+    "late": 0,
+    "missorted": 0,
+    "refused": 0,
+    "s1": 0,
+    "s2": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use ConveyorBench, please cite it as below."
+title: ConveyorBench
+abstract: >-
+  A benchmark where AI coding systems write the controller for a simulated
+  parcel-sorting plant. The program is then tested alone on days it has never
+  seen, with safety as a hard gate.
+type: software
+authors:
+  - name: ConveyorBench contributors
+repository-code: "https://github.com/cj3dev/ConveyorBench"
+license: Apache-2.0
+keywords:
+  - benchmark
+  - AI coding agents
+  - simulation
+  - control software

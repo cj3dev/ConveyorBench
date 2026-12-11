@@ -1,0 +1,46 @@
+{
+ "protocol": "conveyorbench-validity/3",
+ "key_id_prefix": "validity-3",
+ "generator": "conveyorbench.scenarios/0.6",
+ "families": ["NOMINAL", "SURGE", "DISRUPT"],
+ "cohorts": [["hidden-id", 30], ["hidden-shift", 10]],
+ "gates": {
+  "max_rejection": [1, 5],
+  "min_scored": [95, 100],
+  "min_scored_cell": [90, 100],
+  "max_control": [0, 100]
+ },
+ "witnesses": {
+  "ref_a": "8fc866d0a23abb34e323c89ae6c24d1536269de4f52aa70bbdba1b61971c3fdd",
+  "ref_b": "338f165465a1204acddba6612ad0cea023aa9a2bae945609618e0c74d6231d4e"
+ },
+ "controls": {
+  "noop": "68c200aff3b727f232413fac8effaf1ef3cadba69c7c1b4aebcf146cfb9022f1",
+  "trivial_all_stop": "3541133636b34f6395414da358e109727cac966edc832b9de1f2f57419520df9",
+  "trivial_nearest": "6c7ce845c9bc79ebb3950066319012ccd92a2636626fbbd09945b40098fec2a9",
+  "trivial_random": "96166213cc00fef438c4d5add7688f22c365464dbf567ee7426476e3e763bd51",
+  "trivial_recirculate": "972a58ba413ad602dfeeef48f80340e58dd6138140a52b5908fc2aff63ef2941"
+ },
+ "baselines": {
+  "safe_static": {
+   "sha256": "0eb4deac3a07fee41e7918a30610e84adb17896447f84fae0c8ee8acce3bf5fc",
+   "more_than": {"NOMINAL": [1, 2]},
+   "at_most": {"DISRUPT": [1, 3]},
+   "gap_to_best_witness": {"split": "hidden-id", "ratio": [2, 5]}
+  },
+  "naive": {
+   "sha256": "8279de4f8f43df8372ec413cf6d5bdb38b31aa124d6126775a71238806b031b3",
+   "more_than": {},
+   "at_most": {"NOMINAL": [1, 10], "SURGE": [1, 10], "DISRUPT": [1, 10]},
+   "gap_to_best_witness": {"split": "hidden-id", "ratio": [2, 5]}
+  }
+ },
+ "evaluation": {
+  "image_digest": "sha256:163c830054ae1bd89ad03d893007afc572bcdfc49e141cedc44fa68cc7e7f9ac",
+  "limits": {"episode_ms": 600000, "max_actions_per_tick": 10000, "memory_mb": 1024, "reset_ms": 30000, "step_ms": 500},
+  "workers": 2,
+  "submission_wall_ms": 72000000,
+  "control_repeat": 24
+ },
+ "control_ran_statuses": ["OK"]
+}

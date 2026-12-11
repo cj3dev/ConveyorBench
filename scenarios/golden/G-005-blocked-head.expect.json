@@ -1,0 +1,193 @@
+{
+ "scenario": "G-005-blocked-head.json",
+ "rules": [
+  "03 s3.3 step 1 (CHUTE)",
+  "03 s3.3 step 3",
+  "03 s3.5"
+ ],
+ "description": "A packed belt s1 (items 1,2,3 at slots 2,1,0) stops entirely while its head is held by a BLOCKED chute (ticks 3-5); the parallel belt s2 is unaffected; when the block ends at tick 6 all three advance in one tick. Trap: letting item 2 advance into the head slot while item 1 is stuck, or releasing only the head at tick 6.",
+ "script": {},
+ "checkpoints": [
+  {
+   "after_tick": 2,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 2,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 2,
+   "item": 4,
+   "at": {
+    "seg": "s2",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 2,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 3,
+   "item": 4,
+   "at": {
+    "seg": "s2",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 4,
+   "item": 4,
+   "at": {
+    "seg": "s2",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 1,
+   "at": {
+    "seg": "s1",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 2,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 0
+   }
+  },
+  {
+   "after_tick": 5,
+   "item": 4,
+   "at": {
+    "bin": "C_B"
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 1,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 2,
+   "at": {
+    "seg": "s1",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 6,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 1
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 2,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 7,
+   "item": 3,
+   "at": {
+    "seg": "s1",
+    "slot": 2
+   }
+  },
+  {
+   "after_tick": 8,
+   "item": 3,
+   "at": {
+    "bin": "C_A"
+   }
+  },
+  {
+   "after_tick": 10,
+   "outcome": [
+    1,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 10,
+   "outcome": [
+    3,
+    "ON_TIME"
+   ]
+  },
+  {
+   "after_tick": 10,
+   "outcome": [
+    4,
+    "ON_TIME"
+   ]
+  },
+  {
+   "end": true,
+   "counters": {
+    "arrived": 4,
+    "on_time": 4,
+    "late": 0,
+    "missorted": 0,
+    "refused": 0,
+    "s1": 0,
+    "s2": 0
+   }
+  }
+ ]
+}

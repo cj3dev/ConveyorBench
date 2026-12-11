@@ -1,0 +1,147 @@
+{
+ "cases": [
+  {
+   "name": "sorted_keys_nested",
+   "value": {
+    "b": 1,
+    "a": [
+     1,
+     2,
+     {
+      "d": true,
+      "c": null
+     }
+    ],
+    "A": "upper sorts before lower"
+   },
+   "canonical": "{\"A\":\"upper sorts before lower\",\"a\":[1,2,{\"c\":null,\"d\":true}],\"b\":1}",
+   "sha256": "eb8590c4d47eeb703cbe13ee05844c289512e3b0d539fa97c00b269f0d0e4685"
+  },
+  {
+   "name": "escapes",
+   "value": {
+    "q": "he said \"hi\"\\ \n\t\r\b\f \u0001 \u001f",
+    "slash": "a/b",
+    "del": ""
+   },
+   "canonical": "{\"del\":\"\",\"q\":\"he said \\\"hi\\\"\\\\ \\n\\t\\r\\b\\f \\u0001 \\u001f\",\"slash\":\"a/b\"}",
+   "sha256": "e60cfd036c92a974203c3c8f50afc768a5452c4c29101ce6e27b01ed2a712989"
+  },
+  {
+   "name": "unicode_raw",
+   "value": {
+    "name": "Staff canteen bridge — no hazmat ☢ 日本語 😀",
+    "ünï": "x"
+   },
+   "canonical": "{\"name\":\"Staff canteen bridge — no hazmat ☢ 日本語 😀\",\"ünï\":\"x\"}",
+   "sha256": "f971977593bd903e4ae87620a1928666a18cc459e599d2c1629432cf1663a89c"
+  },
+  {
+   "name": "key_order_codepoints",
+   "value": {
+    "zz": 1,
+    "Z": 2,
+    "_": 3,
+    "a": 4,
+    "10": 5,
+    "9": 6,
+    "": 7,
+    "é": 8,
+    "e": 9
+   },
+   "canonical": "{\"\":7,\"10\":5,\"9\":6,\"Z\":2,\"_\":3,\"a\":4,\"e\":9,\"zz\":1,\"é\":8}",
+   "sha256": "624fce7bb2138b575f140e7b15fd7080d4845634930256797a2bcffd3dfd4618"
+  },
+  {
+   "name": "ints",
+   "value": {
+    "neg": -17,
+    "zero": 0,
+    "big": 9007199254740991,
+    "negbig": -9007199254740991,
+    "list": [
+     0,
+     0,
+     1
+    ]
+   },
+   "canonical": "{\"big\":9007199254740991,\"list\":[0,0,1],\"neg\":-17,\"negbig\":-9007199254740991,\"zero\":0}",
+   "sha256": "3beef774378d7969a46590981f52ea2f08413ac2e1347fa3d17fe70941a429dd"
+  },
+  {
+   "name": "empty",
+   "value": {
+    "e": {},
+    "l": [],
+    "s": ""
+   },
+   "canonical": "{\"e\":{},\"l\":[],\"s\":\"\"}",
+   "sha256": "a74061826dfda15b0e0951842767751637062885097f5ddfbcd14641ae7a6f94"
+  },
+  {
+   "name": "tick_like",
+   "value": {
+    "type": "tick",
+    "t": 0,
+    "ev": [],
+    "act": {
+     "ok": [],
+     "rej": [
+      [
+       0,
+       "E_SCHEMA",
+       null
+      ]
+     ]
+    },
+    "rf": [],
+    "mv": [],
+    "tx": [
+     [
+      1,
+      "IN1",
+      "s1",
+      "INDUCT"
+     ]
+    ],
+    "dl": [],
+    "dep": [],
+    "st": [],
+    "vio": [],
+    "note": [
+     [
+      "hello",
+      {
+       "item": 1
+      }
+     ]
+    ]
+   },
+   "canonical": "{\"act\":{\"ok\":[],\"rej\":[[0,\"E_SCHEMA\",null]]},\"dep\":[],\"dl\":[],\"ev\":[],\"mv\":[],\"note\":[[\"hello\",{\"item\":1}]],\"rf\":[],\"st\":[],\"t\":0,\"tx\":[[1,\"IN1\",\"s1\",\"INDUCT\"]],\"type\":\"tick\",\"vio\":[]}",
+   "sha256": "d5b18607f74f2cc6f3a34d7bac0931ea7b89b134bf91cc37f26b3bcf95574c9f"
+  }
+ ],
+ "chain": {
+  "header": {
+   "type": "header",
+   "format": "fbr/0.1",
+   "x": [
+    1,
+    {
+     "y": "z"
+    }
+   ]
+  },
+  "h0": "7e1d9e476a645f23d922307655a5dbf973291ecbb96443441f4211ee9cb76264",
+  "record": {
+   "type": "tick",
+   "t": 0,
+   "mv": [
+    1,
+    2
+   ]
+  },
+  "h1": "e1d9350b5fbfb9d54db4c204ed81c54e300f552fef9932dd2c1b8e91958475b5",
+  "h2": "58ca85e7b8c3abf5fd64edb23ae079fbc11087e1f91ed77e579e95a5b3732a18"
+ }
+}
