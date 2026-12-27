@@ -5,6 +5,7 @@ import * as THREE from "three";
 import type { Selection } from "../store";
 import { useViewer } from "../store";
 import type { Vec3 } from "./layoutGeometry";
+import { Metal } from "./surfaces";
 
 export interface Part {
   p: Vec3;
@@ -72,7 +73,7 @@ export function Parts({
       onPointerOut={() => setHover(null)}
     >
       <boxGeometry />
-      <meshLambertMaterial />
+      {preserveColors ? <meshLambertMaterial /> : <Metal />}
     </instancedMesh>
   );
 }

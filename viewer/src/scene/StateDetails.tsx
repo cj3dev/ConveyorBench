@@ -28,9 +28,11 @@ import {
   presentedPosition,
 } from "./presentation";
 import { useReplayEffects } from "./effects";
+import { Metal, useSurfaces } from "./surfaces";
+import { ContactPads } from "./ContactShadows";
 
-/** Floor colour (plantGeometry.ts) the next truck fades in from. */
-const TRUCK_FLOOR = new THREE.Color("#202d37");
+/** Approximate the concrete at the loading bays during a fade. */
+const TRUCK_FLOOR = new THREE.Color("#62737b");
 
 export function StateDetails({
   geo,
@@ -83,8 +85,8 @@ export function StateDetails({
           stuck = health?.health === "STUCK";
         parts.push(
           part(
-            [x - scale, 1.65, z - scale],
-            [0.22, 0.65, 0.22],
+            [x - scale, 1.4, z - scale],
+            [0.18, 1.04, 0.18],
             "#172b33",
             selection,
           ),
@@ -109,8 +111,8 @@ export function StateDetails({
           // The flap retains the most recent recorded exit; STUCK overrides it immediately.
           parts.push(
             part(
-              [x, 1.56, z],
-              [0.28, 0.12, 1.6 * scale],
+              [x, 0.94, z],
+              [0.28, 0.02, 1.6 * scale],
               stuck ? "#de5149" : "#c8dbdc",
               selection,
               angle,
@@ -144,11 +146,12 @@ export function StateDetails({
             selection,
           ),
         );
+        // This is a live measurement. The optional destination name is separate in plantGeometry.
         labels.push({
           text: `${node.id}${dock ? "" : ` / ${node.dest}`} · ${count}/${cap}${count === cap ? " FULL" : ""}`,
-          simpleText: dock ? undefined : node.dest,
+          simpleText: count < cap ? undefined : `${dock ? node.id : node.dest} · Full`,
           p: [gx, 2, z],
-          priority: count ? 3 : 1,
+          priority: count === cap ? 6 : count ? 3 : 1,
         });
         if (!dock && state.chuteStatus.get(node.id) === "BLOCKED") {
           parts.push(
@@ -157,7 +160,8 @@ export function StateDetails({
           );
           labels.push({
             text: `${node.id} · BLOCKED`,
-            p: [x, 2.4, z],
+            simpleText: `${node.dest} · Blocked`,
+            p: [gx, 2.4, z],
             color: "#ffb1a5",
             priority: 7,
           });
@@ -174,13 +178,13 @@ export function StateDetails({
       for (const id of maintenance.segments) {
         const seg = geo.segments.get(id);
         if (!seg) continue;
-        const [x, , z] = pointAlong(seg, seg.length / 2);
+        const [x, lift, z] = pointAlong(seg, seg.length / 2);
         const active = state.segStatus.get(id) === "LOCKED_OUT";
         labels.push({
           text: active
             ? `${id} · LOCKED / ${maintenance.end - tick} ticks left`
             : `${id} · LOCKOUT IN ${maintenance.start - tick}`,
-          p: [x, 2.7, z],
+          p: [x, lift + 2.7, z],
           priority: 8,
           color: "#ffe39b",
         });
@@ -193,7 +197,7 @@ export function StateDetails({
               part(
                 [
                   p[0] + Math.cos(angle) * side * 1.25,
-                  0.08,
+                  p[1] + 0.08,
                   p[2] - Math.sin(angle) * side * 1.25,
                 ],
                 [0.18, 0.06, 1],
@@ -207,22 +211,22 @@ export function StateDetails({
     }
     for (const seg of geo.segments.values())
       if (state.segStatus.get(seg.id) === "LOCKED_OUT") {
-        const [x, , z] = pointAlong(seg, seg.length / 2);
+        const [x, lift, z] = pointAlong(seg, seg.length / 2);
         for (const side of [-1, 1]) {
           parts.push(
-            part([x + side * 1.4, 0.75, z], [0.25, 1.5, 0.25], "#e6c66c"),
+            part([x + side * 1.4, lift + 0.75, z], [0.25, 1.5, 0.25], "#e6c66c"),
           );
           for (const y of [0.4, 0.9, 1.4])
             parts.push(
-              part([x + side * 1.4, y, z], [0.27, 0.18, 0.27], "#14232b"),
+              part([x + side * 1.4, lift + y, z], [0.27, 0.18, 0.27], "#14232b"),
             );
         }
-        parts.push(part([x, 1.6, z], [0.7, 0.7, 0.3], "#e6c66c"));
+        parts.push(part([x, lift + 1.6, z], [0.7, 0.7, 0.3], "#e6c66c"));
         for (const side of [-1, 1])
           parts.push(
-            part([x + side * 0.22, 2.12, z], [0.12, 0.4, 0.12], "#dde7df"),
+            part([x + side * 0.22, lift + 2.12, z], [0.12, 0.4, 0.12], "#dde7df"),
           );
-        parts.push(part([x, 2.32, z], [0.55, 0.12, 0.12], "#dde7df"));
+        parts.push(part([x, lift + 2.32, z], [0.55, 0.12, 0.12], "#dde7df"));
       }
     return { parts, labels };
   }, [tick, frames, replay, geo, history]);
@@ -355,6 +359,8 @@ function DecisionArrows({
 }
 
 export function Trucks({ bays, replay }: { bays: Bay[]; replay: Replay }) {
+  const { quality } = useSurfaces();
+  const contacts = useRef<THREE.InstancedMesh>(null);
   const frames = useViewer((s) => s.frames),
     index = useViewer((s) => s.index),
     reduced = useViewer((s) => s.reducedMotion);
@@ -414,7 +420,8 @@ export function Trucks({ bays, replay }: { bays: Bay[]; replay: Replay }) {
     const state = frames.frameAt(playhead.tau).state;
     let b = 0,
       l = 0,
-      w = 0;
+      w = 0,
+      shadows = 0;
     // One piece of the truck at a bay: position and size (a wheel turned onto its side), its colour faded toward the floor while it appears.
     const place = (target: THREE.InstancedMesh, i: number, bay: Bay, piece: TruckPiece, offset: number, opacity: number, roll: number) => {
       asset.obj.position.set(bay.p[0] + piece.p[0], piece.p[1], bay.p[2] + piece.p[2] + offset);
@@ -422,7 +429,7 @@ export function Trucks({ bays, replay }: { bays: Bay[]; replay: Replay }) {
       asset.obj.scale.set(piece.s[0], piece.s[1], piece.s[2]);
       asset.obj.updateMatrix();
       target.setMatrixAt(i, asset.obj.matrix);
-      // Fade toward the floor: an instanced Lambert mesh has no per-instance alpha.
+      // Fade toward the floor colour without a separate transparent draw per truck.
       target.setColorAt(i, opacity < 1 ? asset.fade.copy(TRUCK_FLOOR).lerp(cachedColor(piece.color), opacity) : cachedColor(piece.color));
     };
     for (const bay of bays) {
@@ -432,10 +439,23 @@ export function Trucks({ bays, replay }: { bays: Bay[]; replay: Replay }) {
         );
       const pose = truckPose(next, departure ? effectAge(departure.born, performance.now()) : null, reduced);
       if (!pose) continue;
+      if (contacts.current && pose.offset > -5) {
+        const obj = asset.obj;
+        obj.position.set(bay.p[0] + 0.35, 0.06, bay.p[2] + pose.offset - 0.4);
+        obj.rotation.set(-Math.PI / 2, 0, 0);
+        // Fade the shadow before the cab reaches the edge of the floor.
+        obj.scale.set(4.8, 8.8, pose.opacity * Math.min(1, (5 + pose.offset) / 2));
+        obj.updateMatrix();
+        contacts.current.setMatrixAt(shadows++, obj.matrix);
+      }
       for (const piece of TRUCK_BODY) place(boxMesh, b++, bay, piece, pose.offset, pose.opacity, 0);
       for (const piece of TRUCK_LAMPS) place(lampMesh, l++, bay, piece, pose.offset, pose.opacity, 0);
       // A wheel is a cylinder laid on its side: a quarter turn about z puts its axle along x.
       for (const piece of TRUCK_WHEELS) place(wheelMesh, w++, bay, piece, pose.offset, pose.opacity, Math.PI / 2);
+    }
+    if (contacts.current) {
+      contacts.current.count = shadows;
+      contacts.current.instanceMatrix.needsUpdate = true;
     }
     for (const [target, count] of [[boxMesh, b], [lampMesh, l], [wheelMesh, w]] as const) {
       target.count = count;
@@ -445,6 +465,7 @@ export function Trucks({ bays, replay }: { bays: Bay[]; replay: Replay }) {
   });
   return (
     <>
+      {quality !== "performance" && <ContactPads mesh={contacts} capacity={Math.max(1, bays.length)} />}
       <instancedMesh
         ref={boxes}
         args={[undefined, undefined, Math.max(1, bays.length * TRUCK_BODY.length)]}
@@ -452,7 +473,7 @@ export function Trucks({ bays, replay }: { bays: Bay[]; replay: Replay }) {
         raycast={() => null}
       >
         <boxGeometry />
-        <meshLambertMaterial />
+        <Metal />
       </instancedMesh>
       <instancedMesh
         ref={lamps}
@@ -577,7 +598,7 @@ export function Incidents({
     () =>
       active.map((e) => ({
         text: e.label,
-        p: [e.p[0], 3.1, e.p[2]] as Vec3,
+        p: [e.p[0], e.p[1] + 3.1, e.p[2]] as Vec3,
         color:
           e.kind === "s1" ? "#ffb0a9" : e.kind === "s2" ? "#ffe19b" : "#bde5ef",
         priority: 10,
@@ -599,7 +620,7 @@ export function Incidents({
             const angle = (k * Math.PI) / 6;
             tmp.position.set(
               e.p[0] + Math.cos(angle) * age * 3,
-              1.2 + Math.sin((age / 0.7) * Math.PI) * 1.7,
+              e.p[1] + 1.2 + Math.sin((age / 0.7) * Math.PI) * 1.7,
               e.p[2] + Math.sin(angle) * age * 3,
             );
             tmp.scale.setScalar(0.12 * (1 - age / 0.7));
@@ -696,8 +717,8 @@ export function RouteTrail({
                 b = seg.points[i];
               if (a && b)
                 points.push(
-                  new THREE.Vector3(a[0], 1.12, a[2]),
-                  new THREE.Vector3(b[0], 1.12, b[2]),
+                  new THREE.Vector3(a[0], a[1] + 1.12, a[2]),
+                  new THREE.Vector3(b[0], b[1] + 1.12, b[2]),
                 );
             }
           ends.push({ t: rec.t, count: points.length });
@@ -707,7 +728,7 @@ export function RouteTrail({
       geometry,
       new THREE.LineBasicMaterial({
         color: "#e4f5fa",
-        depthTest: false,
+        depthWrite: false,
         transparent: true,
         opacity: 0.7,
       }),
@@ -742,7 +763,7 @@ export function RouteTrail({
       currentGeometry,
       new THREE.LineBasicMaterial({
         color: "#e4f5fa",
-        depthTest: false,
+        depthWrite: false,
         transparent: true,
         opacity: 0.7,
       }),
@@ -780,8 +801,8 @@ export function RouteTrail({
           if (!a || !b || (seg.cum[i - 1] ?? 0) >= distance) break;
           const end =
             (seg.cum[i] ?? 0) <= distance ? b : pointAlong(seg, distance);
-          currentAttr.setXYZ(currentCount++, a[0], 1.12, a[2]);
-          currentAttr.setXYZ(currentCount++, end[0], 1.12, end[2]);
+          currentAttr.setXYZ(currentCount++, a[0], a[1] + 1.12, a[2]);
+          currentAttr.setXYZ(currentCount++, end[0], end[1] + 1.12, end[2]);
         }
       }
     }
@@ -805,7 +826,7 @@ export function RouteTrail({
         if (seg)
           for (let i = 1; i < seg.points.length; i++)
             for (const p of [seg.points[i - 1], seg.points[i]])
-              if (p) attr.setXYZ(count++, p[0], 1.15, p[2]);
+              if (p) attr.setXYZ(count++, p[0], p[1] + 1.15, p[2]);
       }
     attr.needsUpdate = true;
     asset.future.geometry.setDrawRange(0, count);
@@ -865,7 +886,7 @@ function SelectionPin({
       );
     ref.current.visible = !!p;
     if (p) {
-      ref.current.position.set(p[0], p[1] + 0.08, p[2]);
+      ref.current.position.set(p[0], p[1] + 0.945, p[2]);
       const info = frame.state.items.get(selection.id);
       const label = labels[0];
       if (label) {
@@ -887,12 +908,12 @@ function SelectionPin({
         renderOrder={9}
         raycast={() => null}
       >
-        <ringGeometry args={[1.1, 1.23, 48]} />
+        <ringGeometry args={[0.98, 1.055, 64]} />
         <meshBasicMaterial
           color="#ffffff"
-          depthTest={false}
+          depthWrite={false}
           transparent
-          opacity={0.8}
+          opacity={0.78}
         />
       </mesh>
       <Labels labels={labels} />

@@ -9,7 +9,7 @@ import { parseReplay } from '../../replay/parse';
 import { fixturesDir } from '../../replay/test-util';
 import { storyFor } from '../../story';
 import { useViewer } from '../../store';
-import { DaySection, Gallery, RunRow, entriesOf, resultOf, sectionsOf, type DemoEntry } from '../Gallery';
+import { DaySection, Gallery, RunRow, entriesOf, filteredGallery, resultOf, sectionsOf, type DemoEntry } from '../Gallery';
 import { GALLERY, goalsOf } from '../../story';
 import { Legend } from '../../scene/Legend';
 import { IntegrityBadge } from '../TopBar';
@@ -237,6 +237,22 @@ describe('a clicked moment’s pin lives as long as its replay', () => {
 });
 
 describe('the gallery and the entry a link points at', () => {
+  it('counts outcomes per run, keeping unscored and synthetic entries out of both result filters', () => {
+    const base = { title: '', description: '', scenario: 'S-dev-disrupt-004' };
+    const pass = { ...base, file: 'p', goals: { met: 6, total: 6, failed: [] } };
+    const fail = { ...base, file: 'f', goals: { met: 5, total: 6, failed: ['missort'] } };
+    const other = { ...base, file: 'other' };
+    const test = { ...pass, file: 'test', tags: ['synthetic'] };
+    const empty = { ...base, file: 'empty', goals: { met: 0, total: 0, failed: [] } };
+    const runs = [pass, fail, test, other, empty];
+    const all = filteredGallery(runs, 'all');
+    expect(all.counts).toEqual({ all: 4, pass: 1, fail: 1 });
+    expect(all.days[0]?.runs).toEqual([pass, fail, other, empty]);
+    expect(all.tests).toEqual([test]);
+    expect(filteredGallery(runs, 'pass').days[0]?.runs).toEqual([pass]);
+    expect(filteredGallery(runs, 'fail').days[0]?.runs).toEqual([fail]);
+    expect(filteredGallery(runs, 'pass').tests).toEqual([]);
+  });
   it('finds the gallery file of a demo link and nothing for other links', () => {
     expect(demoFileOf('/demo/engine-x.cbr.jsonl.gz', '/', 'http://site.example/')).toBe('engine-x.cbr.jsonl.gz');
     expect(demoFileOf('http://site.example/demo/engine-x.cbr.jsonl.gz', '/', 'http://site.example/')).toBe('engine-x.cbr.jsonl.gz');
@@ -274,7 +290,9 @@ describe('the gallery and the entry a link points at', () => {
     expect(crashed?.missed).toBe('Missed: a full shift · express on time · standard on time · wrong-chute limit · turned-away limit');
     expect(crashed?.missed).not.toMatch(/late|wrong chutes|turned away\b(?! limit)|safety breaks|stopped/);
     expect(resultOf(run({ met: 4, total: 6, failed: ['status', 'mystery'] }))?.missed).toBe('Missed: a full shift · mystery');
-    expect(resultOf(run({ met: 0, total: 0, failed: [] }))?.pass).toBe(false); // nothing to meet is not a pass
+    const empty = run({ met: 0, total: 0, failed: [] });
+    expect(resultOf(empty)).toBeNull();
+    expect(markup(RunRow, { entry: empty })).not.toContain('demo-result');
     expect(resultOf(run())).toBeNull();
     expect(markup(RunRow, { entry: run() })).toMatch(/class="g-run g-unknown"/);
     expect(markup(RunRow, { entry: run() })).not.toContain('demo-result');
@@ -317,6 +335,7 @@ describe('the gallery and the entry a link points at', () => {
     ];
     const group = sectionsOf(runs.map((r) => ({ ...r, scenario: 'S-hidden-shift-disrupt-025' }))).days[0]!;
     const html = markup(DaySection, { group });
+    expect(html).toContain('href="?replay=%2Fdemo%2Fc.cbr.jsonl.gz&amp;t=2074" data-testid="day-preview"');
     expect(html).toMatch(/<img src="\/demo\/thumbs\/c\.jpg" alt="The plant on Breakdown day 25 during Codex CLI \(GPT-6\.1 Sol\)&#x27;s run, minute 34:34"/);
     expect(html).toMatch(/<figcaption>Codex CLI \(GPT-6\.1 Sol\), minute 34:34<\/figcaption>/);
     expect(html).toMatch(/data-testid="day-title">Breakdown day 25</);

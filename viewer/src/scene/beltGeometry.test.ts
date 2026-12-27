@@ -27,6 +27,38 @@ function hits(geometry: THREE.BufferGeometry, x: number, z: number) {
 }
 
 describe("continuous conveyor corners", () => {
+  it("keeps the physical grain continuous over a turn and trims only the rail ends", () => {
+    const route = segment([[0, 0, 0], [10, 0, 0], [10, 0, 10]]);
+    const { surface, frame, ranges } = buildBeltGeometry([route], new Map([["bend", [1.4, 0.7]]]));
+    const uv = frame.getAttribute("uv");
+    const width = frame.getAttribute("faceWidth");
+    expect(uv.count).toBe(frame.getAttribute("position").count);
+    const topU = new Set<number>();
+    for (let i = 0; i < uv.count; i++) {
+      expect(uv.getY(i)).toBeGreaterThanOrEqual(0);
+      expect(uv.getY(i)).toBeLessThanOrEqual(width.getX(i));
+      if (Math.abs(width.getX(i) - 0.13) < 0.001) topU.add(uv.getX(i));
+    }
+    expect(Math.min(...topU)).toBeCloseTo(1.4);
+    expect(Math.max(...topU)).toBeCloseTo(19.3);
+    expect(topU.has(10)).toBe(true);
+    expect(hits(frame, 0.5, 0.94)).toHaveLength(0);
+    expect(hits(surface, 0.5, 0.1)).toHaveLength(1);
+    expect(beltAtFace(ranges, hits(frame, 4, 0.94)[0]!.faceIndex, true)).toBe("bend");
+    surface.dispose();
+    frame.dispose();
+  });
+
+  it("keeps a short transfer's entire belt when there is no room for side rails", () => {
+    const route = segment([[0, 0, 0], [1, 0, 0]]);
+    const { surface, frame } = buildBeltGeometry([route], new Map([["bend", [0.7, 0.7]]]));
+    expect(hits(surface, 0.3, 0.1)).toHaveLength(1);
+    expect(hits(frame, 0.3, 0.94)).toHaveLength(0);
+    expect(hits(frame, 0.3, 0.1)).toHaveLength(1);
+    surface.dispose();
+    frame.dispose();
+  });
+
   for (const side of [-1, 1])
     it(`fills the exposed outside corner on a ${side === 1 ? "right" : "left"} turn`, () => {
       const seg = segment([

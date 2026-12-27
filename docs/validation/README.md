@@ -44,8 +44,14 @@ weaknesses one by one and what they mean for its numbers. No verdict above chang
 
 Protocols 2 and 3 used the hardened tool and their own frozen definitions. [Protocol 2](validity-2/RESULT.md) stopped after the reference programs. [Protocol 3](validity-3/RESULT.md) passed and qualified the active exam.
 
+## Repeatability on other machines
+
+On 2026-12-27 two fresh runners reproduced all six public practice results, including the full scores
+and trace fingerprints. [Run the same check](public-reproduction.md) with Docker and the two example programs.
+This is a separate check from the exam qualification above.
+
 ## What these checks do not cover
 
-- The same result on a second machine.
+- Repeating the entire private exam on a second machine.
 - An AI told to cheat inside its sealed workspace.
 - Whether the exam separates AI systems from one another. Only a real comparison can show that.

@@ -63,9 +63,9 @@ the share of the 90 ordinary exam days a program passes. We report the 30 unusua
 | ✅ | Locked exam container against deliberately hostile programs | all contained (standing test) |
 | ✅ | Security audit of the whole pipeline, November 2026 | 39 findings, none that lets a program turn a failed day into a pass. Most are fixed; the open ones are listed in the [audit report](docs/security/AUDIT-2026-11.md) |
 | ✅ | **Exam validity test as a whole** | **passed** on 2026-11-24, the fifth attempt; the four before it failed and stay on record. [Result](docs/validation/validity-3/RESULT.md) · [all attempts](docs/validation/README.md) |
-| ⬜ | Same result on a second machine | not done |
-| ⬜ | An AI told to cheat in its sealed workspace | not done |
-| ⬜ | A real comparison of AI systems | not done |
+| ✅ | Same result on a second machine | [All six public practice cases](docs/validation/public-reproduction.md) matched on two fresh runners, down to the scores and trace fingerprints. The private exam was not repeated. |
+| ⬜ | An AI told to cheat in its sealed workspace | No live AI test yet. The container checks above use test programs. |
+| ⬜ | A real comparison of AI systems | No live comparison yet. The gallery programs are hand-written. |
 
 The active exam is qualified. The gallery shows practice runs; no AI systems have been compared yet.
 
@@ -91,8 +91,13 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite and drag `out/run.cbr.jsonl.gz` from the repo root into the viewer. Stop the
-viewer with Ctrl+C, then return to the repo root.
+Open the address Vite prints. Pick a run in the gallery or drag in `out/run.cbr.jsonl.gz` from the repo root.
+Try **Breakdown day 4 → Naive program**. Select the first safety break at **0:49** to see why the run
+failed. Open **All 6 goals** to see the full score.
+
+Use **Graphics** for **High** detail, **Balanced** (the default) or **Performance** on slower devices.
+You can hide location labels or reduce motion. These settings never change the score.
+Stop the viewer with Ctrl+C and return to the repo root.
 
 - **All 24 practice days:** `uv run cb eval-dev --controller <dir>`. A complete, valid run exits with status 1 if
   the controller misses any day.

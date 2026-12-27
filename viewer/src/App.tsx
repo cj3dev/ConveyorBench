@@ -76,6 +76,8 @@ function Viewer({ replayUrl }: { replayUrl: string | null }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
+      // Space activates the focused control. Elsewhere it remains the playback shortcut.
+      if (e.defaultPrevented || (e.key === ' ' && target instanceof Element && target.closest('button, summary'))) return;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
         if (target.getAttribute('type') !== 'range') return;
       }

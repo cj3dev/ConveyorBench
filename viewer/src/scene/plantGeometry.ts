@@ -33,6 +33,7 @@ export function buildPlant(header: ReplayHeader, geo: LayoutGeometry) {
   }
   labels.push({
     text: "CONVEYORBENCH  /  SORTATION HALL",
+    location: true,
     p: [center[0], 0.03, max[2] + 13],
     width: 34,
     height: 1.4,
@@ -40,12 +41,14 @@ export function buildPlant(header: ReplayHeader, geo: LayoutGeometry) {
   });
   labels.push({
     text: "INBOUND",
+    location: true,
     p: [min[0] - 4, 0.035, min[2] + 1],
     width: 7,
     height: 1.4,
   });
   labels.push({
     text: "OUTBOUND  /  DISPATCH",
+    location: true,
     p: [center[0], 0.035, min[2] - 11],
     width: 26,
     height: 1.4,
@@ -66,7 +69,17 @@ export function buildPlant(header: ReplayHeader, geo: LayoutGeometry) {
       const w = display.width,
         bx = x + display.x;
       const c = destColor(dests, n.dest);
-      parts.push(part([bx, 0.45, z], [w - 0.12, 0.5, 2.7], "#14232b", sel));
+      labels.push({
+        text: n.dest,
+        simpleText: n.dest,
+        simpleOnly: true,
+        location: true,
+        p: [bx, 2.8, z],
+        priority: 1,
+        background: "#14222cd9",
+      });
+      parts.push(part([bx, 0.45, z], [w - 0.12, 0.86, 2.7], "#20303a", sel));
+      parts.push(part([bx, 0.9, z], [w - 0.16, 0.05, 2.58], "#334655", sel));
       parts.push(
         part([bx, 1, z + 1.25], [w - 0.12, 1.2, 0.18], "#6f8793", sel),
       );
@@ -88,7 +101,12 @@ export function buildPlant(header: ReplayHeader, geo: LayoutGeometry) {
         ),
       );
     } else if (n.kind === "INDUCT") {
-      parts.push(part([x - 5.5, 0.35, z], [8, 0.7, 7.3], "#53636a", sel));
+      parts.push(
+        part([x - 5.5, 0.4, z], [8, 0.8, 7.3], "#31434f", sel),
+        part([x - 5.5, 0.86, z], [8.14, 0.13, 7.4], "#627581", sel),
+      );
+      for (const side of [-1, 1])
+        parts.push(part([x - 5.5, 0.933, z + side * 3.47], [7.6, 0.012, 0.11], "#c8a562", sel));
       parts.push(part([x - 1.7, 1.75, z], [0.6, 3.5, 4.2], "#536c7c", sel));
       for (let k = 0; k < 9; k++)
         parts.push(
@@ -102,25 +120,29 @@ export function buildPlant(header: ReplayHeader, geo: LayoutGeometry) {
       for (const s of [-1, 1])
         parts.push(
           part([x - 1.1, 1.7, z + s * 2.1], [0.5, 3.4, 0.25], "#d7a84d", sel),
+          part([x - 1.1, 0.32, z + s * 2.1], [0.6, 0.64, 0.35], "#26323d", sel),
+          part([x - 1.1, 2.72, z + s * 2.1], [0.53, 0.09, 0.28], "#f4e3ba", sel),
         );
       parts.push(part([x - 1.05, 3.5, z], [0.6, 0.3, 4.5], "#253946", sel));
+      parts.push(part([x - 0.73, 3.47, z], [0.08, 0.12, 2.2], "#eee6ce", sel));
     } else {
       const w = (n.kind === "PASS" ? 1.4 : 2.8) * machineScale(geo, n.id);
       parts.push(
         part(
-          [x, 0.65, z],
-          [w, 1.1, w],
+          [x, 0.42, z],
+          [w, 0.76, w],
           n.kind === "DIVERT" ? "#af8550" : "#4c7481",
           sel,
         ),
       );
       parts.push(
-        part([x, 1.27, z], [w + 0.16, 0.15, w + 0.16], "#344651", sel),
+        part([x, 0.85, z], [w + 0.16, 0.14, w + 0.16], "#344651", sel),
+        part([x, 0.922, z], [w * 0.85, 0.02, w * 0.85], "#6e8187", sel),
       );
-      parts.push(part([x, 1.4, z], [w * 0.72, 0.12, w * 0.72], "#78939e", sel));
       if (n.kind !== "PASS")
         labels.push({
           text: n.id,
+          location: true,
           detail: true,
           p: [x, 0.04, z + 2.5],
           width: 3.4,
@@ -136,11 +158,12 @@ export function buildPlant(header: ReplayHeader, geo: LayoutGeometry) {
     const z = min[2] - 5.5;
     bays.push({ dest: d.id, p: [x, 0, z] });
     for (const side of [-1, 1])
-      parts.push(part([x + side * 2.5, 0.025, z], [0.1, 0.03, 7], "#768b88"));
-    parts.push(part([x, 0.03, z + 3.5], [5, 0.03, 0.1], "#768b88"));
+      parts.push(part([x + side * 2.5, 0.025, z], [0.12, 0.03, 7], "#96a19b"));
+    parts.push(part([x, 0.03, z + 3.5], [5, 0.03, 0.13], "#96a19b"));
     labels.push({
       text: d.id,
-      simpleText: d.id,
+      // In simple view each chute already has its destination at the actual drop point.
+      location: true,
       p: [x, 0.04, z + 4.6],
       width: 3.5,
       height: 1.1,

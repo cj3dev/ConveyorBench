@@ -6,7 +6,7 @@ function Sparkline({ values, width = 160, height = 28, color = '#8fb3d9', label 
   const n = values.length;
   const pts = values.map((v, i) => `${((i / Math.max(n - 1, 1)) * width).toFixed(1)},${(height - (v / max) * (height - 2) - 1).toFixed(1)}`).join(' ');
   return (
-    <svg className="spark" width={width} height={height} role="img" aria-label={label}>
+    <svg className="spark" width={width} height={height} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" role="img" aria-label={label}>
       <polyline points={pts} fill="none" stroke={color} strokeWidth={1.5} />
     </svg>
   );
@@ -59,14 +59,14 @@ export function MetricsStrip() {
         <span>backlog</span>
         <div className="spark-wrap" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); seek(((e.clientX - r.left) / r.width) * (index.horizon - 1)); }}>
           <Sparkline values={sparks.backlog} label="backlog over time" />
-          <svg className="spark cursor" width={160} height={28}><line x1={cursor(160)} x2={cursor(160)} y1={0} y2={28} stroke="#f1e7d0" strokeWidth={1} /></svg>
+          <svg className="spark cursor" width={160} height={28} viewBox="0 0 160 28" preserveAspectRatio="none"><line x1={cursor(160)} x2={cursor(160)} y1={0} y2={28} stroke="#f1e7d0" strokeWidth={1} vectorEffect="non-scaling-stroke" /></svg>
         </div>
       </div>
       <div className="metric spark-metric" title="items loaded on trucks per window; click to seek">
         <span>throughput</span>
         <div className="spark-wrap" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); seek(((e.clientX - r.left) / r.width) * (index.horizon - 1)); }}>
           <Sparkline values={sparks.throughput} color="#7fc8a9" label="throughput over time" />
-          <svg className="spark cursor" width={160} height={28}><line x1={cursor(160)} x2={cursor(160)} y1={0} y2={28} stroke="#f1e7d0" strokeWidth={1} /></svg>
+          <svg className="spark cursor" width={160} height={28} viewBox="0 0 160 28" preserveAspectRatio="none"><line x1={cursor(160)} x2={cursor(160)} y1={0} y2={28} stroke="#f1e7d0" strokeWidth={1} vectorEffect="non-scaling-stroke" /></svg>
         </div>
       </div>
     </section>

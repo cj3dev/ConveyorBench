@@ -38,8 +38,8 @@ Deliverable 9 of the Phase 0 specification. Status: **proposed**.
 
 | Element | Representation |
 | --- | --- |
-| Floor | Matte graphite with a faint slot grid. Zones are floor decals with hatched borders and stencilled labels, e.g. "STAFF CANTEEN BRIDGE — NO HAZMAT" |
-| Belts | Mid-grey rollers with **animated chevrons** (texture scroll) showing direction. Chevrons freeze when a segment stops, so stopped is visible without colour |
+| Floor | Concrete panels with expansion joints, diffuse light and contact shadows. Marked zones keep their hatched borders and labels in expert view. |
+| Belts | Dark rubber with **animated chevrons** showing direction and brushed steel rails. Chevrons dim and freeze when a segment stops. |
 | Diverters / merges | Chunky low-poly blocks with a **status beacon** (green OK, amber warning, red STUCK) and a small arrow showing the exit just taken |
 | Inbound docks | Roll-up doors with a queue gauge |
 | Chutes | Bins with a fill gauge and destination label; a truck bay behind each destination group |
@@ -172,6 +172,32 @@ Narratives come from trace facts and documented rules only. An optional LLM "com
 | Loading | Replay parsed in a Web Worker; 1-hour replay ≤ 5 MB compressed, ≤ 300 MB memory |
 
 ## 10. Assets and tooling
+
+### Display settings in V0.1
+
+The **Graphics** menu shows the actual 3D drawing resolution. Text and controls stay at the browser's
+native resolution. The viewer scales from the scene's CSS size and caps the total pixels and each dimension
+(8,192 px). The setting changes the drawing buffer in place, preserving the camera, selection and playback time.
+
+| Quality | Maximum scale | Pixel budget | Material tile | Floor shadow map |
+| --- | ---: | ---: | ---: | ---: |
+| Performance | 0.75× | 1,600,000 | 128² | 512 px |
+| Balanced (default) | 1.25× | 3,600,000 | 512² | 1,024 px |
+| High | 2× | 8,294,400 | 1,024² | 2,048 px |
+
+The tile packs four procedurally generated surfaces. Coordinates follow the rails through bends and
+the individual faces of each carton. A separate floor texture follows the actual conveyor layout.
+Balanced and High add rounded parcels, brushed metal and shadows under moving objects.
+Performance uses simpler geometry and lighting. All three keep the status markings.
+
+The viewer raises long return and bypass belts where they cross the lower lanes. This height is a
+visual aid. Every slot keeps its original position on the floor plan and its recorded timing.
+
+**Location labels** hides optional wayfinding. Warnings and the current selection keep their labels.
+**Reduce motion** uses the same control as the expert view. The tab remembers only the quality and location
+preferences in session storage when available. They never enter a replay, a share link or the score.
+
+### Rendering and checks
 
 - **V0.1:** fully procedural geometry from the scenario layout: extruded belts along polylines, primitive-based machines, decals as textures. Good lighting and materials do most of the work. No hand-modelled levels.
 - **V1:** a small custom low-poly kit (diverter, merge, dock, chute, truck, technician) authored in Blender and exported as compressed glTF. The visual identity (logo, palette, type) is decided in Phase 3.

@@ -39,20 +39,24 @@ export interface Label {
   background?: string;
   priority?: number;
   detail?: boolean;
+  /** Optional wayfinding. Warnings and selections never opt out. */
+  location?: boolean;
   opacity?: number;
 }
 type Entry = LabelEntry;
 const Registry = createContext<Set<Entry> | null>(null);
 /** One projection/collision pass; DOM text stays upright, fixed-size and above the plant. */
-export function LabelLayer({ children }: { children: ReactNode }) {
+export function LabelLayer({ children, locations }: { children: ReactNode; locations: boolean }) {
   const entries = useMemo(() => new Set<Entry>(), []);
   const { gl, invalidate } = useThree();
   const point = useMemo(() => new THREE.Vector3(), []);
   useEffect(() => {
     void loadSceneFont().then(() => invalidate());
   }, [invalidate]);
+  // A paused demand-driven scene also needs to refresh when just this preference changes.
+  useEffect(() => invalidate(), [invalidate, locations]);
   useFrame(({ camera, size }) => {
-    const visible = placeLabels(entries, camera, size, point);
+    const visible = placeLabels(entries, camera, size, point, locations);
     if (SCENE_DEBUG) gl.domElement.dataset.visibleLabels = String(visible);
   });
   return <Registry.Provider value={entries}>{children}</Registry.Provider>;

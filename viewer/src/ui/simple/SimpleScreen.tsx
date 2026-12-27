@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Scene } from '../../scene/Scene';
 import { storyFor } from '../../story';
 import { useViewer } from '../../store';
@@ -21,11 +21,12 @@ export function SimpleScreen({ overlay }: { overlay: ReactNode }) {
   const index = useViewer((s) => s.index);
   const phase = useViewer((s) => s.phase);
   const selection = useViewer((s) => s.selection);
+  const [details, setDetails] = useState(true);
   const story = useMemo(() => (replay && index ? storyFor(replay, index) : null), [replay, index]);
   return (
     <div className="viewer simple" data-testid="viewer" data-ui="simple" data-phase={phase} data-selection={selection ? `${selection.kind}:${selection.id}` : ''}>
-      <SimpleTopBar story={story} />
-      <div className="s-main">
+      <SimpleTopBar story={story} details={details} onToggleDetails={() => setDetails((v) => !v)} />
+      <div className="s-main" data-wide={!details || !story}>
         <div className="s-stage">
           <div className="scene-wrap s-view">
             <Scene />
@@ -35,7 +36,7 @@ export function SimpleScreen({ overlay }: { overlay: ReactNode }) {
           <SimplePlayer story={story} />
         </div>
         {story && (
-          <div className="s-side">
+          <div id="run-details" className="s-side">
             <ScoreStrip story={story} />
             <KeyMoments story={story} />
           </div>

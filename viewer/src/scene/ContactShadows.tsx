@@ -1,6 +1,33 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from "react";
 import * as THREE from "three";
 import type { LayoutGeometry } from "./layoutGeometry";
+
+/** One soft rectangular contact per moving object. The plane's unused Z scale carries opacity. */
+export function ContactPads({ mesh, capacity }: {
+  mesh: RefObject<THREE.InstancedMesh | null>;
+  capacity: number;
+}) {
+  return (
+    <instancedMesh ref={mesh} args={[undefined, undefined, capacity]}
+      frustumCulled={false} raycast={() => null}>
+      <planeGeometry />
+      <shaderMaterial transparent depthWrite={false}
+        vertexShader={`varying vec2 vUv; varying float vAlpha;
+          void main(){
+            vUv=uv;
+            vAlpha=length(instanceMatrix[2].xyz);
+            gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);
+          }`}
+        fragmentShader={`varying vec2 vUv; varying float vAlpha;
+          void main(){
+            vec2 p=abs(vUv-.5);
+            float a=1.-smoothstep(.26,.5,length(max(p-.17,0.))+.17);
+            gl_FragColor=vec4(.02,.04,.055,a*.52*vAlpha);
+          }`} />
+    </instancedMesh>
+  );
+}
+
 /** Soft analytic contact shading: one batched draw, no runtime shadow-map passes. */
 export function ContactShadows({ geo }: { geo: LayoutGeometry }) {
   const mesh = useRef<THREE.InstancedMesh>(null);

@@ -54,14 +54,17 @@ export function SimplePlayer({ story }: { story: Story | null }) {
             }}
           />
         ))}
-        <input className="s-range" type="range" min={0} max={max} value={tick} disabled={!ready} data-testid="simple-scrub" aria-label={STR.playhead} onChange={(e) => seek(Number(e.target.value))} />
+        <input className="s-range" type="range" min={0} max={max} value={tick} disabled={!ready} data-testid="simple-scrub" aria-label={STR.playhead} aria-valuetext={clock(tick)} onChange={(e) => seek(Number(e.target.value))} />
       </div>
-      <div className="s-clock" data-testid="simple-clock">
-        {STR.clockLine(minuteReadout(tick, shiftTicks), speed)}
+      <div className="s-readout">
+        <span className="s-time" data-testid="play-time">{clock(tick)}</span>
+        <span className="s-clock" data-testid="simple-clock">
+          {STR.clockLine(minuteReadout(tick, shiftTicks), speed)}
+        </span>
       </div>
       <div className="s-speeds" role="group" aria-label={STR.speedChoice}>
         {SIMPLE_SPEEDS.map((v) => (
-          <button key={v} type="button" className={v === speed ? 'on' : ''} data-testid="simple-speed" data-speed={v} onClick={() => setSpeed(v)} title={STR.speedHint(v)}>
+          <button key={v} type="button" className={v === speed ? 'on' : ''} data-testid="simple-speed" data-speed={v} aria-pressed={v === speed} onClick={() => setSpeed(v)} title={STR.speedHint(v)}>
             {STR.speed(v)}
           </button>
         ))}

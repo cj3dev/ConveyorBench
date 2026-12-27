@@ -51,9 +51,10 @@ export function Caption({ story }: { story: Story }) {
       role="button"
       tabIndex={0}
       title={c.text}
+      aria-expanded={expanded}
       onClick={toggle}
       onKeyDown={(e) => {
-        if (e.key === 'Enter') {
+        if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           toggle();
         }

@@ -1,12 +1,15 @@
+/** Read-only replay presentation. Graphics controls never edit recorded state. */
 import { sceneRenderer } from "./renderer";
+import { Floor } from "./Floor";
+import { Graphics, useGraphics } from "./Graphics";
+import { Surfaces } from "./surfaces";
 import { SCENE_DEBUG } from "./presentation";
-/** Read-only replay presentation. Only user selection gestures call the store. */
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { playhead, useViewer } from "../store";
+import { buildSceneGeometry } from "./bridges";
 import {
-  buildLayoutGeometry,
   itemPosition,
   pointAlong,
   type LayoutGeometry,
@@ -22,51 +25,6 @@ import { SceneBoundary } from "./SceneBoundary";
 import { ContactShadows } from "./ContactShadows";
 import { OperationalSigns } from "./OperationalSigns";
 import { Legend } from "./Legend";
-
-function FloorGrid({
-  width,
-  depth,
-  x,
-  z,
-}: {
-  width: number;
-  depth: number;
-  x: number;
-  z: number;
-}) {
-  const texture = useMemo(() => {
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 128;
-    const c = canvas.getContext("2d");
-    if (!c) throw new Error("Canvas text context unavailable");
-    c.fillStyle = "#3c4a50";
-    c.fillRect(0, 0, 128, 128);
-    c.strokeStyle = "#414f55";
-    c.lineWidth = 1;
-    c.beginPath();
-    c.moveTo(0.5, 128);
-    c.lineTo(0.5, 0.5);
-    c.lineTo(128, 0.5);
-    c.stroke();
-    const t = new THREE.CanvasTexture(canvas);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(width / 5, depth / 5);
-    t.anisotropy = 4;
-    return t;
-  }, [width, depth]);
-  useEffect(() => () => texture.dispose(), [texture]);
-  return (
-    <mesh
-      position={[x, -0.015, z + 1]}
-      rotation={[-Math.PI / 2, 0, 0]}
-      raycast={() => null}
-    >
-      <planeGeometry args={[width, depth]} />
-      <meshBasicMaterial map={texture} />
-    </mesh>
-  );
-}
 
 /** Actual rendered-frame telemetry, separate from the DOM requestAnimationFrame counter. */
 function RenderStats({ geo }: { geo: LayoutGeometry }) {
@@ -102,7 +60,7 @@ function RenderStats({ geo }: { geo: LayoutGeometry }) {
         height: number,
       ) {
         if (!p || p[0] === undefined || p[2] === undefined) return;
-        tmp.set(p[0], height, p[2]).project(camera);
+        tmp.set(p[0], height + (p[1] ?? 0), p[2]).project(camera);
         probes[kind] = {
           id,
           x: ((tmp.x + 1) * size.width) / 2,
@@ -140,8 +98,9 @@ function SceneContent() {
     view = useViewer((s) => s.viewMode);
   const [mode, setMode] = useState<CameraMode>("overview"),
     [revision, setRevision] = useState(0);
+  const graphics = useGraphics(!!replay);
   const geo = useMemo(
-    () => (replay ? buildLayoutGeometry(replay.header.layout) : null),
+    () => (replay ? buildSceneGeometry(replay.header.layout) : null),
     [replay],
   );
   const plant = useMemo(
@@ -166,47 +125,44 @@ function SceneContent() {
         className="scene"
         flat
         frameloop="demand"
-        dpr={[1, 2]}
+        dpr={graphics.dpr}
         gl={sceneRenderer}
         onPointerMissed={() => useViewer.getState().select(null)}
         data-testid="scene"
         data-camera={view === "top" ? "top" : mode}
       >
-        <LabelLayer>
-          <color attach="background" args={["#18232d"]} />
-          <hemisphereLight args={["#e0edf2", "#56606a", 1.15]} />
-          <directionalLight
-            position={[-30, 65, 25]}
-            color="#fff0da"
-            intensity={1.15}
-          />
-          <directionalLight
-            position={[55, 35, -50]}
-            color="#9dc5e7"
-            intensity={0.4}
-          />
-          <Parts parts={plant.parts} />
-          <ContactShadows geo={geo} />
-          <Labels labels={plant.labels} />
-          <FloorGrid
-            width={plant.width}
-            depth={plant.depth}
-            x={geo.bounds.center[0]}
-            z={geo.bounds.center[2]}
-          />
-          <Belts geo={geo} replay={replay} />
-          <StateDetails geo={geo} replay={replay} bays={plant.bays} />
-          <OperationalSigns geo={geo} replay={replay} />
-          <Trucks bays={plant.bays} replay={replay} />
-          <Items geo={geo} />
-          <RouteTrail geo={geo} replay={replay} />
-          <Incidents geo={geo} replay={replay} />
-          <CameraRig geo={geo} mode={mode} revision={revision} />
-          <DemandFrames />
-          {SCENE_DEBUG && <RenderStats geo={geo} />}
-        </LabelLayer>
+        <Surfaces quality={graphics.settings.quality}>
+          <LabelLayer locations={graphics.settings.locations}>
+            <color attach="background" args={["#14212c"]} />
+            <hemisphereLight args={["#e1eff8", "#677785", 1.52]} />
+            <directionalLight
+              position={[-38, 64, -28]}
+              color="#fff3dc"
+              intensity={2.25}
+            />
+            <directionalLight
+              position={[50, 35, 62]}
+              color="#a6d6ff"
+              intensity={0.88}
+            />
+            <Parts parts={plant.parts} />
+            <ContactShadows geo={geo} />
+            <Labels labels={plant.labels} />
+            <Floor geo={geo} width={plant.width} depth={plant.depth} />
+            <Belts geo={geo} replay={replay} />
+            <StateDetails geo={geo} replay={replay} bays={plant.bays} />
+            <OperationalSigns geo={geo} replay={replay} />
+            <Trucks bays={plant.bays} replay={replay} />
+            <Items geo={geo} />
+            <RouteTrail geo={geo} replay={replay} />
+            <Incidents geo={geo} replay={replay} />
+            <CameraRig geo={geo} mode={mode} revision={revision} />
+            <DemandFrames />
+            {SCENE_DEBUG && <RenderStats geo={geo} />}
+          </LabelLayer>
+        </Surfaces>
       </Canvas>
-      <div className="scene-cameras" role="group" aria-label="Scene camera">
+      <div ref={graphics.toolbar} className="scene-cameras" role="group" aria-label="Camera and graphics">
         <span className="scene-eyebrow">
           {view === "top" ? "PLAN / ORTHOGRAPHIC" : "PLANT / PERSPECTIVE"}
         </span>
@@ -234,6 +190,7 @@ function SceneContent() {
           >
             Follow parcel
           </button>
+          <Graphics {...graphics} />
         </div>
       </div>
       <div className="scene-vignette" />

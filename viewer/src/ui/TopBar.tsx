@@ -72,12 +72,11 @@ export function TopBar() {
           <>
             <span className="id-chip" title="scenario id, as stated in the file">{h.scenario_id}</span>
             <span className="id-sep">·</span>
-            <span title="controller name, as stated in the file">{h.controller.name}</span>
+            <span className="controller-name" title={`Controller as stated in the file: ${h.controller.name}`}>{h.controller.name}</span>
             <span className="id-sep">·</span>
             <span title="episode status">{index?.summary.status ?? '…'}</span>
-            <span className="id-sep">·</span>
-            <span className="muted" title="engine / rules">
-              engine {h.engine_version} · rules {h.rules_version}
+            <span className="muted run-versions" title={`Engine ${h.engine_version} · rules ${h.rules_version}`}>
+              · engine {h.engine_version} · rules {h.rules_version}
             </span>
           </>
         ) : (
@@ -87,12 +86,12 @@ export function TopBar() {
       <IntegrityBadge />
       <div className="toggles">
         <div className="seg" role="group" aria-label="Colour mode">
-          <button className={colorMode === 'status' ? 'on' : ''} onClick={() => setColorMode('status')} title="Colour packages by status (C)">Status</button>
-          <button className={colorMode === 'destination' ? 'on' : ''} onClick={() => setColorMode('destination')} title="Colour packages by destination (C)">Destination</button>
+          <button className={colorMode === 'status' ? 'on' : ''} aria-pressed={colorMode === 'status'} onClick={() => setColorMode('status')} title="Colour packages by status (C)">Status</button>
+          <button className={colorMode === 'destination' ? 'on' : ''} aria-pressed={colorMode === 'destination'} onClick={() => setColorMode('destination')} title="Colour packages by destination (C)">Destination</button>
         </div>
         <div className="seg" role="group" aria-label="View">
-          <button className={viewMode === '3d' ? 'on' : ''} onClick={() => setViewMode('3d')} title="Perspective view (T)">3D</button>
-          <button className={viewMode === 'top' ? 'on' : ''} onClick={() => setViewMode('top')} title="Orthographic top-down view (T)">Top</button>
+          <button className={viewMode === '3d' ? 'on' : ''} aria-pressed={viewMode === '3d'} onClick={() => setViewMode('3d')} title="Perspective view (T)">3D</button>
+          <button className={viewMode === 'top' ? 'on' : ''} aria-pressed={viewMode === 'top'} onClick={() => setViewMode('top')} title="Orthographic top-down view (T)">Top</button>
         </div>
         <label className="chk" title="No camera flights, flashing or particles (M)">
           <input type="checkbox" checked={reducedMotion} onChange={(e) => setReducedMotion(e.target.checked)} /> reduced motion

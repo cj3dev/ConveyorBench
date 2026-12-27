@@ -26,7 +26,7 @@ export function PlaybackBar() {
         <button className="btn icon" onClick={() => jumpEvent(1)} disabled={!ready} title="Next event (K)"><IconNextEvent /></button>
         <div className="speeds" role="group" aria-label="Playback speed">
           {SPEEDS.map((v) => (
-            <button key={v} className={v === speed ? 'on' : ''} onClick={() => setSpeed(v)} title={`${v}× (one tick = ${(1 / v).toFixed(3)} s)`}>
+            <button key={v} className={v === speed ? 'on' : ''} aria-pressed={v === speed} onClick={() => setSpeed(v)} title={`${v}× (one tick = ${(1 / v).toFixed(3)} s)`}>
               {v}×
             </button>
           ))}

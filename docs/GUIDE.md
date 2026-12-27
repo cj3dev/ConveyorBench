@@ -58,6 +58,16 @@ One day is 3,600 seconds of plant time. The controller is asked for its decision
 
 One break of either rule fails the day, however many parcels were delivered.
 
+**See it happen.** [Open the viewer](../README.md#quickstart) and select **Failed**. On **Breakdown day 4**,
+choose **Naive program** to start at the beginning. Clicking a preview picture starts at the time below it.
+Pick the first safety break at **0:49** in **Key moments**. The camera focuses on parcel 23.
+Drag to orbit and scroll to zoom. **All 6 goals** shows the thresholds and final results for the whole shift.
+In **Expert view**, you can inspect the parcel's route and see the counts at the current second.
+
+Use **Graphics** (the sliders icon on a phone) to change the picture. **High** shows the most detail.
+Choose **Performance** if playback stutters. **Balanced** is the default. Turn off **Location labels** to see
+the belts more clearly, or turn on **Reduce motion** for instant camera moves. The score comes from the recording.
+
 **Check:** a controller delivers every parcel on time but sends one hazardous parcel over the canteen bridge. Pass
 or fail? Fail.
 
@@ -228,7 +238,7 @@ simulated plant safe and on schedule on this share of unfamiliar days.
 | 3D replay viewer and gallery | finished |
 | Chaos mode | a toy on its own page, just for fun; not part of the benchmark |
 | Exam validity test | **passed** on 2026-11-24 (fifth attempt); one exam is qualified (section 7) |
-| Same result on a second machine | not done |
+| Same result on a second machine | [Six public cases reproduced](validation/public-reproduction.md) on two fresh runners. The private exam has run on one machine. |
 | An AI told to cheat | not done; needs paid model calls |
 | First real comparison of AI systems | not done; needs paid model calls |
 | Stronger isolation for outside submissions | not built |

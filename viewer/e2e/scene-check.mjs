@@ -3,20 +3,25 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 
-// The scene checks drive the expert screen (view=expert); the simple screen is the default view.
-// Facts read straight from the replay file, independent of the viewer. The engine demo replays were regenerated on
-// 2026-10-22 (62f9404), so no tick or event count of the naive replay is hard-coded in the checks below any more.
-function recordedFacts(file) {
-  let firstS1 = null;
+// Read the first safety event from the raw fixture, independently of the viewer.
+// The expert marker and the simple player's recording must describe the same incident.
+export function recordedFacts(file) {
+  let firstS1 = null, firstS1Item = null;
   let lockouts = 0;
   for (const line of gunzipSync(readFileSync(file)).toString('utf8').split('\n')) {
     if (!line) continue;
     const record = JSON.parse(line);
     if (record.type !== 'tick') continue;
     lockouts += record.ev.filter((e) => e.kind === 'LOCKOUT_START').length;
-    if (firstS1 === null && record.vio.some((v) => v[0].startsWith('S1'))) firstS1 = record.t;
+    if (firstS1 === null) {
+      const incident = record.vio.find(([kind]) => kind.startsWith('S1'));
+      if (incident) {
+        firstS1 = record.t;
+        firstS1Item = incident[1];
+      }
+    }
   }
-  return { firstS1, lockouts };
+  return { firstS1, firstS1Item, lockouts };
 }
 
 export async function checkEngineScene({page,browser,base,root,results,check,target,shot,measureFps}) {
@@ -133,29 +138,74 @@ export async function checkEngineScene({page,browser,base,root,results,check,tar
   }
 
   }
-  // Video captured by Playwright, then trimmed to the last 18 seconds (load time excluded).
+  // Follow the parcel, pause on the exact safety event, then continue the replay.
   if(!process.env.SKIP_VIDEO){
+    const { firstS1, firstS1Item } = recorded;
+    if (!Number.isSafeInteger(firstS1) || firstS1 < 1 || !Number.isSafeInteger(firstS1Item))
+      throw new Error('The naive demo needs a recorded safety event with a parcel and a lead-in.');
+    const startTick = Math.max(0, firstS1 - 8);
+    const selection = `item:${firstS1Item}`;
     await page.close();
     const media=path.join(root,'docs/media');mkdirSync(media,{recursive:true});
     const context=await browser.newContext({viewport:{width:1280,height:800},deviceScaleFactor:1,bypassCSP:true,recordVideo:{dir:media,size:{width:1280,height:800}}}); // see run.mjs: waitForFunction needs eval
     const videoPage=await context.newPage();
-    await videoPage.goto(`${base}/?debug&replay=${naive}&t=448&sel=item:247&view=expert`);
-    await videoPage.locator('[data-testid=topbar] [data-testid=integrity-badge][data-ok=true]').waitFor({timeout:180000});
-    await videoPage.locator('[data-testid=close-summary]').click();
-    await videoPage.locator('[data-testid=camera-follow]').click();
-    await videoPage.waitForFunction(()=>document.querySelector('canvas')?.dataset.cameraSettled==='true',null,{timeout:60000});
-    await videoPage.getByRole('button',{name:'4×',exact:true}).click();
-    await videoPage.locator('[data-testid=play]').click();
-    await videoPage.waitForTimeout(14000);
-    const endTick=Number(await videoPage.locator('[data-testid=tick]').textContent());
-    check('4x video crosses S1 tick',endTick>451,`448 -> ${endTick}`);
-    const video=videoPage.video();await context.close();const raw=await video.path();
+    const viewer = videoPage.getByTestId('viewer');
+    const player = videoPage.getByTestId('simple-player');
+    const play = videoPage.getByTestId('simple-play');
+    const follow = videoPage.getByTestId('camera-follow');
+    const settled = () => videoPage.locator('canvas[data-camera-settled=true]').waitFor({ timeout: 60000 });
+    await videoPage.goto(`${base}/?debug&replay=${naive}&t=${startTick}&sel=${selection}`);
+    await videoPage.locator('[data-testid=integrity-badge][data-state=matches-record]').first().waitFor({timeout:180000});
+    await follow.click();
+    const speed = videoPage.locator('[data-testid=simple-speed][data-speed="4"]');
+    await speed.click();
+    await settled();
+    check('video starts on the recorded parcel before its first safety incident',
+      await player.getAttribute('data-tick') === String(startTick) &&
+      await viewer.getAttribute('data-selection') === selection &&
+      await follow.getAttribute('aria-pressed') === 'true' && await speed.getAttribute('aria-pressed') === 'true',
+      `${selection} at tick ${startTick}`);
+    const started = performance.now();
+    await videoPage.waitForTimeout(1800);
+    await play.click();
+    await videoPage.waitForFunction(t => Number(document.querySelector('[data-testid=simple-player]')?.dataset.tick) > t, firstS1);
+    const crossedTick = Number(await player.getAttribute('data-tick'));
+    check('4x playback crosses the recorded safety incident', crossedTick > firstS1,
+      `${startTick} -> ${crossedTick}, incident at ${firstS1}`);
+    await videoPage.locator('[data-testid=key-moment][data-kind=safety]').first().click();
+    await settled();
+    const caption = videoPage.getByTestId('caption');
+    const warning = await videoPage.getByTestId('caption-text').innerText();
+    const namedParcel = warning.match(/\bparcel #(\d+)\b/i)?.[1];
+    check('the recorded safety stop shows the same tick, parcel and warning',
+      await play.getAttribute('aria-pressed') === 'false' &&
+      await player.getAttribute('data-tick') === String(firstS1) &&
+      await viewer.getAttribute('data-selection') === selection &&
+      await caption.isVisible() && await caption.getAttribute('data-tone') === 'safety' &&
+      await caption.getAttribute('data-event-t') === String(firstS1) && namedParcel === String(firstS1Item),
+      `${selection} at tick ${firstS1} – ${warning}`);
+    await videoPage.mouse.move(1, 1);
+    await videoPage.waitForTimeout(6000);
+    await follow.click();
+    await play.click();
+    await videoPage.waitForTimeout(Math.max(3000, 18000 - (performance.now() - started)));
+    const endTick = Number(await player.getAttribute('data-tick'));
+    check('the recording continues beyond the incident', endTick > firstS1, `${firstS1} -> ${endTick}`);
+    // On slow renderers the interaction can exceed 18 seconds. Keep the approach as well as the
+    // warning. Leave headroom for the WebM container and encoder overhead under the 5 MB limit.
+    const video = videoPage.video();
+    await context.close();
+    const raw = await video.path();
+    const seconds = Math.ceil((performance.now() - started) / 1000);
+    const rate = Math.min(1400, Math.floor(32000 / seconds));
     const out=path.join(media,'naive-s1-4x.webm');
     const ffmpeg=path.join(process.env.PLAYWRIGHT_BROWSERS_PATH,'ffmpeg-1010/ffmpeg-linux');
-    const result=spawnSync(ffmpeg,['-y','-sseof','-18','-i',raw,'-t','18','-an','-c:v','libvpx','-b:v','650k','-deadline','realtime',out],{encoding:'utf8'});
+    const result=spawnSync(ffmpeg,['-y','-sseof',`-${seconds}`,'-i',raw,'-an','-c:v','libvpx','-b:v',`${rate}k`,'-deadline','realtime',out],{encoding:'utf8'});
     if(result.status!==0)throw new Error(`video trim failed: ${result.stderr}`);
-    unlinkSync(raw);results.video={path:out,bytes:statSync(out).size,endTick};
-    check('video under 5 MB',statSync(out).size<5_000_000,`${statSync(out).size} bytes`);
+    const bytes = statSync(out).size;
+    results.video = { path: out, bytes, seconds, startTick, firstS1, firstS1Item, crossedTick, endTick };
+    check('video is nonempty and under 5 MB', bytes > 0 && bytes < 5_000_000, `${bytes} bytes`);
+    unlinkSync(raw);
   }
   mkdirSync(path.join(root,'docs'),{recursive:true});
   writeFileSync(path.join(root,'docs/scene-verification.json'),JSON.stringify(results,null,2));

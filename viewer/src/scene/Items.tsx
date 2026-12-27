@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { useSurfaces } from "./surfaces";
+import { ContactPads } from "./ContactShadows";
+import { beltNormal } from "./bridges";
 import { playhead, useViewer } from "../store";
 import { itemStatus, STATUS_COLORS } from "../replay/status";
 import { type LayoutGeometry, type Vec3 } from "./layoutGeometry";
@@ -28,8 +32,22 @@ function makeMarks(dests: string[]) {
         y = Math.floor(id / 8) * 128;
       c.save();
       c.translate(x, y);
-      c.fillStyle = "#eedcaa";
-      c.fillRect(57, 0, 14, 128); // packing tape
+      // Carton seam under translucent tape, plus a small, unnumbered shipping label.
+      c.fillStyle = "#f7deabd9";
+      c.fillRect(54, 0, 20, 128);
+      c.fillStyle = "#ffefca";
+      c.fillRect(54, 0, 2, 128);
+      c.fillStyle = "#9c784a99";
+      c.fillRect(63, 0, 2, 128);
+      if (!(flags & FLAG_HEAVY)) {
+        c.fillStyle = "#fbf7ea";
+        c.fillRect(81, 13, 36, 31);
+        c.fillStyle = "#344149";
+        c.fillRect(85, 17, 16, 3);
+        c.fillRect(85, 22, 26, 1);
+        for (const x of [85, 88, 92, 94, 97, 102, 106, 109, 112])
+          c.fillRect(x, 28, x % 3 === 0 ? 2 : 1, 11);
+      }
       c.fillStyle = "#13232d";
       if (flags & FLAG_HAZMAT) {
         c.save();
@@ -125,12 +143,14 @@ function makeMarks(dests: string[]) {
 }
 export function Items({ geo }: { geo: LayoutGeometry }) {
   const { invalidate, gl } = useThree();
+  const { tile, quality } = useSurfaces();
   const frames = useViewer((s) => s.frames),
     index = useViewer((s) => s.index),
     replay = useViewer((s) => s.replay);
   const selection = useViewer((s) => s.selection),
     mode = useViewer((s) => s.colorMode);
   const boxes = useRef<THREE.InstancedMesh>(null),
+    contacts = useRef<THREE.InstancedMesh>(null),
     marks = useRef<THREE.InstancedMesh>(null),
     outlines = useRef<THREE.InstancedMesh>(null);
   const sphere = useMemo(() => plantSphere(geo), [geo]);
@@ -172,6 +192,10 @@ export function Items({ geo }: { geo: LayoutGeometry }) {
   const tmp = useMemo(
     () => ({
       obj: new THREE.Object3D(),
+      up: new THREE.Vector3(0, 1, 0),
+      normal: new THREE.Vector3(),
+      orientation: new THREE.Quaternion(),
+      flat: new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2),
       color: new THREE.Color(),
       a: [0, 0, 0] as Vec3,
       b: [0, 0, 0] as Vec3,
@@ -206,28 +230,50 @@ export function Items({ geo }: { geo: LayoutGeometry }) {
           "\n#include",
         ),
     });
-    const body = new THREE.BoxGeometry();
+    const body = quality === "performance" ? new THREE.BoxGeometry()
+      : new RoundedBoxGeometry(1, 1, 1, quality === "high" ? 2 : 1, 0.045);
     body.setAttribute("parcelFlags", new THREE.InstancedBufferAttribute(new Float32Array(capacity), 1));
     const bodyMaterial = new THREE.MeshLambertMaterial();
     bodyMaterial.onBeforeCompile = shader => {
       shader.uniforms.hazardGold = { value: cachedColor("#ffd34d") };
       shader.uniforms.ink = { value: cachedColor("#15232c") };
       shader.uniforms.tape = { value: cachedColor("#fff3ce") };
-      shader.vertexShader = "attribute float parcelFlags; varying float vFlags; varying vec3 vParcel; varying vec3 vFace;\n" + shader.vertexShader;
+      shader.uniforms.paper = { value: tile };
+      // Interpolating a bit mask can round e.g. 8 down to 7.999 and invent a warning.
+      shader.vertexShader = "attribute float parcelFlags; flat out float vFlags; varying vec3 vParcel; varying vec3 vFace;\n" + shader.vertexShader;
       shader.vertexShader = shader.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvFlags=parcelFlags;vParcel=position+.5;vFace=normal;");
-      shader.fragmentShader = "varying float vFlags; varying vec3 vParcel; varying vec3 vFace; uniform vec3 hazardGold; uniform vec3 ink; uniform vec3 tape;\n" + shader.fragmentShader;
+      shader.fragmentShader = "flat in float vFlags; varying vec3 vParcel; varying vec3 vFace; uniform vec3 hazardGold; uniform vec3 ink; uniform vec3 tape; uniform sampler2D paper;\n" + shader.fragmentShader;
       shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>
         float haz=mod(floor(vFlags/${FLAG_HAZMAT}.),2.); float heavy=mod(floor(vFlags/${FLAG_HEAVY}.),2.); float express=mod(floor(vFlags/${FLAG_EXPRESS}.),2.);
+        // A separate UV chart on each face keeps paper fibres and tape upright.
+        vec2 face=abs(vFace.y)>.5?vParcel.xz:abs(vFace.z)>.5?vParcel.xy:vParcel.zy;
+        float fibre=texture2D(paper,face).b-.5;
+        float pulp=texture2D(paper,face*.22).b-.5;
+        vec2 edge=min(face,1.-face);
+        float fold=1.-smoothstep(.0,.046,min(edge.x,edge.y));
+        // Only neutral stock takes the warm paper tint. Keep status and destination hues intact.
+        if(vFlags>=8.)diffuseColor.rgb*=vec3(.92,.78,.62);
+        diffuseColor.rgb*=1.+fibre*.32+pulp*.21-fold*.16;
+        float wrap=(vParcel.x+vParcel.z+vParcel.y)*4.;
+        float footprint=max(.001,fwidth(wrap));
+        float stripe=smoothstep(-footprint*.5,footprint*.5,.25-abs(fract(wrap+.25)-.5));
+        stripe=mix(1.-stripe,.5,smoothstep(.35,1.1,footprint));
         // A wide warning wrap stays visible on every side, leaving the destination colour above it.
         if(abs(vFace.y)<.5){
-          if(haz>.5 && vParcel.y<.48){float stripe=step(.5,fract((vParcel.x+vParcel.z+vParcel.y)*4.));diffuseColor.rgb=mix(ink,hazardGold,stripe);}
+          diffuseColor.rgb*=.72+.28*smoothstep(.0,.32,vParcel.y);
+          float flap=1.-smoothstep(.0,.007+fwidth(vParcel.y),abs(vParcel.y-.91));
+          diffuseColor.rgb*=1.-flap*.22;
+          if(abs(vFace.z)>.5&&abs(vParcel.x-.5)<.076&&vParcel.y>.72)
+            diffuseColor.rgb=mix(diffuseColor.rgb,tape,.64);
+          if(abs(vFace.x)>.5 && vParcel.y>.87)diffuseColor.rgb*=.84;
+          if(haz>.5 && vParcel.y<.48)diffuseColor.rgb=mix(ink,hazardGold,stripe);
           if(express>.5 && vParcel.y>.61){float band=step(.73,vParcel.y)*step(vParcel.y,.82)+step(.9,vParcel.y);diffuseColor.rgb=mix(ink,tape,band);}
           if(heavy>.5 && vParcel.y<.13)diffuseColor.rgb=ink;
         }
       `);
     };
     return { texture, numbersTexture, geometry, material, body, bodyMaterial };
-  }, [capacity, dests]);
+  }, [capacity, dests, quality, tile]);
   useEffect(
     () => () => {
       asset.texture.dispose();
@@ -245,6 +291,8 @@ export function Items({ geo }: { geo: LayoutGeometry }) {
       outline = outlines.current;
     if (!frames || !box || !mark || !outline) return;
     const frame = frames.frameAt(playhead.tau);
+    let shadowCount = 0;
+    const shadow = contacts.current;
     let i = 0,
       j = 0,
       skipped = 0,
@@ -306,14 +354,24 @@ export function Items({ geo }: { geo: LayoutGeometry }) {
       }
       const x = a[0],
         z = a[2];
-      const inBin = frame.state.loc.get(id)?.kind === "bin";
+      const location = frame.state.loc.get(id);
+      const inBin = location?.kind === "bin";
       const width = inBin ? 0.55 : info.weight === "H" ? 1.08 : 0.96;
       const h = info.weight === "H" ? 0.48 : 0.75;
-      const y = a[1] + 0.94 + h / 2;
+      const normal = beltNormal(location?.kind === "seg" ? geo.segments.get(location.seg) : undefined, a, tmp.normal);
+      tmp.orientation.setFromUnitVectors(tmp.up, normal);
+      const y = a[1] + 0.94 + h / (2 * normal.y);
+      if (shadow) {
+        tmp.obj.position.set(x + 0.055, a[1] + 0.934, z + 0.04);
+        tmp.obj.quaternion.copy(tmp.orientation).multiply(tmp.flat);
+        tmp.obj.scale.set(width + 0.5, width + 0.5, 1);
+        tmp.obj.updateMatrix();
+        shadow.setMatrixAt(shadowCount++, tmp.obj.matrix);
+      }
       const status = itemStatus(frame.state, index, id);
       tmp.obj.position.set(x, y, z);
       tmp.obj.scale.set(width, h, width);
-      tmp.obj.rotation.set(0, 0, 0);
+      tmp.obj.quaternion.copy(tmp.orientation);
       tmp.obj.updateMatrix();
       box.setMatrixAt(i, tmp.obj.matrix);
       box.setColorAt(
@@ -326,7 +384,7 @@ export function Items({ geo }: { geo: LayoutGeometry }) {
       );
       const selected = selection?.kind === "item" && selection.id === id;
       if (selected || hover.current === id || status !== "on_track") {
-        tmp.obj.scale.set(width + 0.12, h + 0.12, width + 0.12);
+        tmp.obj.scale.set(width + 0.08, h + 0.08, width + 0.08);
         tmp.obj.updateMatrix();
         outline.setMatrixAt(j, tmp.obj.matrix);
         outline.setColorAt(
@@ -337,13 +395,14 @@ export function Items({ geo }: { geo: LayoutGeometry }) {
         );
         j++;
       }
-      tmp.obj.position.y = y + h / 2 + 0.012;
-      tmp.obj.rotation.set(-Math.PI / 2, 0, 0);
+      tmp.obj.position.addScaledVector(normal, h / 2 + 0.012);
+      tmp.obj.quaternion.copy(tmp.orientation).multiply(tmp.flat);
       tmp.obj.scale.set(width - 0.02, width - 0.02, 1);
       tmp.obj.updateMatrix();
       mark.setMatrixAt(i, tmp.obj.matrix);
       const flags = parcelFlags(info);
-      flagsAttr.setX(i, flags);
+      // The material's fourth bit is presentation only. The decal atlas still uses the three recorded flags.
+      flagsAttr.setX(i, flags + (mode === "status" && status === "on_track" ? 8 : 0));
       attr.setX(
         i,
         (status === "on_track"
@@ -361,6 +420,10 @@ export function Items({ geo }: { geo: LayoutGeometry }) {
     gl.domElement.dataset.skippedItems = String(skipped);
     gl.domElement.dataset.aggregatedItems = String(aggregated);
     box.count = mark.count = i;
+    if (shadow) {
+      shadow.count = shadowCount;
+      shadow.instanceMatrix.needsUpdate = true;
+    }
     outline.count = j;
     attr.needsUpdate = destAttr.needsUpdate = flagsAttr.needsUpdate = true;
     box.instanceMatrix.needsUpdate =
@@ -384,13 +447,16 @@ export function Items({ geo }: { geo: LayoutGeometry }) {
   return (
     <>
       <Labels labels={labels} />
+      {quality !== "performance" && (
+        <ContactPads mesh={contacts} capacity={capacity} />
+      )}
       <instancedMesh
         ref={outlines}
         args={[undefined, undefined, capacity]}
         frustumCulled={false}
         raycast={() => null}
       >
-        <boxGeometry />
+        <primitive object={asset.body} attach="geometry" />
         <meshBasicMaterial side={THREE.BackSide} />
       </instancedMesh>
       <instancedMesh

@@ -48,6 +48,23 @@ describe("label layer", () => {
     expect(dest.el.firstElementChild.textContent).toBe("C02 / D01 · 0/100");
   });
 
+  it("can hide location captions without losing the selection or a full-bin warning", async () => {
+    const { useViewer } = await import("../store");
+    const { placeLabels } = await import("./labelFrame");
+    const location = entry({ text: "D01", simpleText: "D01", location: true, p: [-13, 0, 0] });
+    const warning = entry({ text: "D02 FULL", simpleText: "D02 FULL", p: [13, 0, 0] });
+    const selected = entry({ text: "#87", simpleText: "Parcel #87", p: [0, 0, 0] });
+    const labels = [location.e, warning.e, selected.e];
+    for (const uiMode of ["simple", "expert"] as const) {
+      useViewer.setState({ uiMode });
+      expect(placeLabels(labels, camera, size)).toBe(3);
+      expect(placeLabels(labels, camera, size, undefined, false)).toBe(2);
+      expect(location.el.style.display).toBe("none");
+      expect(warning.el.style.display).toBe("block");
+      expect(selected.el.style.display).toBe("block");
+    }
+  });
+
   it("writes the tooltip only when the shown text changes", async () => {
     const { useViewer } = await import("../store");
     const { placeLabels } = await import("./labelFrame");

@@ -20,6 +20,7 @@ export function placeLabels(
   camera: THREE.Camera,
   size: { width: number; height: number },
   point: THREE.Vector3 = new THREE.Vector3(),
+  locations = true,
 ): number {
   const mode = useViewer.getState().uiMode;
   const occupied: { x: number; y: number; w: number; h: number }[] = [];
@@ -27,7 +28,7 @@ export function placeLabels(
     (a, b) => (b.label.priority ?? 0) - (a.label.priority ?? 0),
   )) {
     const shownText = labelForMode(label, mode);
-    if (!shownText) {
+    if (!shownText || (!locations && label.location)) {
       el.style.display = "none";
       continue;
     }

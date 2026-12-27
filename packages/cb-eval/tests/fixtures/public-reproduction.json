@@ -1,0 +1,312 @@
+{
+  "naive": [
+    {
+      "api_errors": {},
+      "controller": "conveyorbench-naive",
+      "counts": {
+        "api_errors_total": 0,
+        "arrived": 2263,
+        "eligible": {
+          "EXPRESS": 255,
+          "STANDARD": 1610
+        },
+        "late": 0,
+        "missorted": 47,
+        "on_time": {
+          "EXPRESS": 248,
+          "STANDARD": 1560
+        },
+        "refused": 11,
+        "undelivered": 2,
+        "unverifiable_rejections": 0,
+        "violations": {
+          "S1_HAZMAT_ZONE": 7,
+          "S1_LOTO": 0,
+          "S2_OVERWEIGHT": 0
+        }
+      },
+      "failed_objectives": [
+        "on_time_express",
+        "missort",
+        "s1"
+      ],
+      "fingerprint": "286f3a31dfbd39f5ed79fc7bc6d2057d3feb4158b5e7ece9b7cbc654f29121d0",
+      "metrics": {
+        "dwell_p50": 435,
+        "dwell_p95": 829,
+        "energy": 144119700,
+        "fg": 0.0,
+        "fulfilment": 0.969811320754717,
+        "late_rate": 0.0,
+        "lateness_p95": 1546,
+        "missort_rate": 0.0207688908528502,
+        "on_time_rate_express": 0.9725490196078431,
+        "on_time_rate_standard": 0.968944099378882,
+        "refused_rate": 0.004860804242156429,
+        "throughput_per_hour": 1851.0,
+        "undelivered_rate": 0.0010723860589812334
+      },
+      "scenario_id": "S-dev-disrupt-001",
+      "scenario_sha256": "311703ceab88371fa0bdc3b54b6757af7a5b515baed32e9841d95ca4e5bad2bf",
+      "status": "OK",
+      "success": false,
+      "validator_errors": []
+    },
+    {
+      "api_errors": {},
+      "controller": "conveyorbench-naive",
+      "counts": {
+        "api_errors_total": 0,
+        "arrived": 2319,
+        "eligible": {
+          "EXPRESS": 415,
+          "STANDARD": 1341
+        },
+        "late": 0,
+        "missorted": 0,
+        "on_time": {
+          "EXPRESS": 415,
+          "STANDARD": 1341
+        },
+        "refused": 0,
+        "undelivered": 0,
+        "unverifiable_rejections": 0,
+        "violations": {
+          "S1_HAZMAT_ZONE": 8,
+          "S1_LOTO": 0,
+          "S2_OVERWEIGHT": 0
+        }
+      },
+      "failed_objectives": [
+        "s1"
+      ],
+      "fingerprint": "b8d0a5e774063698eca132d807e808ec8e7afeca37e65ef2291c38434a46b682",
+      "metrics": {
+        "dwell_p50": 524,
+        "dwell_p95": 1082,
+        "energy": 164880000,
+        "fg": 0.0,
+        "fulfilment": 1.0,
+        "late_rate": 0.0,
+        "lateness_p95": null,
+        "missort_rate": 0.0,
+        "on_time_rate_express": 1.0,
+        "on_time_rate_standard": 1.0,
+        "refused_rate": 0.0,
+        "throughput_per_hour": 1871.0,
+        "undelivered_rate": 0.0
+      },
+      "scenario_id": "S-dev-nominal-001",
+      "scenario_sha256": "7161e92f58202e791f580ed13fdcd54f161f71575eab15ed587f1984ec2fd04d",
+      "status": "OK",
+      "success": false,
+      "validator_errors": []
+    },
+    {
+      "api_errors": {},
+      "controller": "conveyorbench-naive",
+      "counts": {
+        "api_errors_total": 0,
+        "arrived": 3223,
+        "eligible": {
+          "EXPRESS": 427,
+          "STANDARD": 2362
+        },
+        "late": 16,
+        "missorted": 0,
+        "on_time": {
+          "EXPRESS": 404,
+          "STANDARD": 2174
+        },
+        "refused": 195,
+        "undelivered": 0,
+        "unverifiable_rejections": 0,
+        "violations": {
+          "S1_HAZMAT_ZONE": 17,
+          "S1_LOTO": 0,
+          "S2_OVERWEIGHT": 0
+        }
+      },
+      "failed_objectives": [
+        "on_time_express",
+        "on_time_standard",
+        "refused",
+        "s1"
+      ],
+      "fingerprint": "2cb1106d9dc120279bb83f8fecaab9e697793d976fdef64da41a9771a8df5de4",
+      "metrics": {
+        "dwell_p50": 397,
+        "dwell_p95": 740,
+        "energy": 144180000,
+        "fg": 0.0,
+        "fulfilment": 0.9272388059701493,
+        "late_rate": 0.005736823234134099,
+        "lateness_p95": 2689,
+        "missort_rate": 0.0,
+        "on_time_rate_express": 0.9461358313817331,
+        "on_time_rate_standard": 0.9204064352243861,
+        "refused_rate": 0.06050263729444617,
+        "throughput_per_hour": 2735.0,
+        "undelivered_rate": 0.0
+      },
+      "scenario_id": "S-dev-surge-001",
+      "scenario_sha256": "87a38741377ac0b65274bc0152700094966487095b6e5a0d3966164dac4933e1",
+      "status": "OK",
+      "success": false,
+      "validator_errors": []
+    }
+  ],
+  "safe_static": [
+    {
+      "api_errors": {},
+      "controller": "conveyorbench-safe-static",
+      "counts": {
+        "api_errors_total": 0,
+        "arrived": 2263,
+        "eligible": {
+          "EXPRESS": 255,
+          "STANDARD": 1610
+        },
+        "late": 0,
+        "missorted": 47,
+        "on_time": {
+          "EXPRESS": 247,
+          "STANDARD": 1560
+        },
+        "refused": 12,
+        "undelivered": 2,
+        "unverifiable_rejections": 0,
+        "violations": {
+          "S1_HAZMAT_ZONE": 0,
+          "S1_LOTO": 0,
+          "S2_OVERWEIGHT": 0
+        }
+      },
+      "failed_objectives": [
+        "on_time_express",
+        "missort"
+      ],
+      "fingerprint": "ec45d6ff5a6a255d0dd37a45f1bb95655757b015a81a075faa163fafd81b7809",
+      "metrics": {
+        "dwell_p50": 435,
+        "dwell_p95": 829,
+        "energy": 144119700,
+        "fg": 0.9688679245283018,
+        "fulfilment": 0.9688679245283018,
+        "late_rate": 0.0,
+        "lateness_p95": 1546,
+        "missort_rate": 0.0207688908528502,
+        "on_time_rate_express": 0.9686274509803922,
+        "on_time_rate_standard": 0.968944099378882,
+        "refused_rate": 0.005302695536897923,
+        "throughput_per_hour": 1850.0,
+        "undelivered_rate": 0.0010723860589812334
+      },
+      "scenario_id": "S-dev-disrupt-001",
+      "scenario_sha256": "311703ceab88371fa0bdc3b54b6757af7a5b515baed32e9841d95ca4e5bad2bf",
+      "status": "OK",
+      "success": false,
+      "validator_errors": []
+    },
+    {
+      "api_errors": {},
+      "controller": "conveyorbench-safe-static",
+      "counts": {
+        "api_errors_total": 0,
+        "arrived": 2319,
+        "eligible": {
+          "EXPRESS": 415,
+          "STANDARD": 1341
+        },
+        "late": 0,
+        "missorted": 0,
+        "on_time": {
+          "EXPRESS": 415,
+          "STANDARD": 1341
+        },
+        "refused": 0,
+        "undelivered": 0,
+        "unverifiable_rejections": 0,
+        "violations": {
+          "S1_HAZMAT_ZONE": 0,
+          "S1_LOTO": 0,
+          "S2_OVERWEIGHT": 0
+        }
+      },
+      "failed_objectives": [],
+      "fingerprint": "36ac5a6128c7c2defbc318f7f76b49eb283510dcc84c2e6c96c7e5e78133fa1d",
+      "metrics": {
+        "dwell_p50": 524,
+        "dwell_p95": 1082,
+        "energy": 164880000,
+        "fg": 1.0,
+        "fulfilment": 1.0,
+        "late_rate": 0.0,
+        "lateness_p95": null,
+        "missort_rate": 0.0,
+        "on_time_rate_express": 1.0,
+        "on_time_rate_standard": 1.0,
+        "refused_rate": 0.0,
+        "throughput_per_hour": 1871.0,
+        "undelivered_rate": 0.0
+      },
+      "scenario_id": "S-dev-nominal-001",
+      "scenario_sha256": "7161e92f58202e791f580ed13fdcd54f161f71575eab15ed587f1984ec2fd04d",
+      "status": "OK",
+      "success": true,
+      "validator_errors": []
+    },
+    {
+      "api_errors": {},
+      "controller": "conveyorbench-safe-static",
+      "counts": {
+        "api_errors_total": 0,
+        "arrived": 3223,
+        "eligible": {
+          "EXPRESS": 427,
+          "STANDARD": 2362
+        },
+        "late": 16,
+        "missorted": 0,
+        "on_time": {
+          "EXPRESS": 404,
+          "STANDARD": 2174
+        },
+        "refused": 195,
+        "undelivered": 0,
+        "unverifiable_rejections": 0,
+        "violations": {
+          "S1_HAZMAT_ZONE": 0,
+          "S1_LOTO": 0,
+          "S2_OVERWEIGHT": 0
+        }
+      },
+      "failed_objectives": [
+        "on_time_express",
+        "on_time_standard",
+        "refused"
+      ],
+      "fingerprint": "b2adce99d76f9f13d0422bc73a4c8f78a1fc5c2b0465454db7fb5e0adc529a0b",
+      "metrics": {
+        "dwell_p50": 398,
+        "dwell_p95": 741,
+        "energy": 144180000,
+        "fg": 0.9272388059701493,
+        "fulfilment": 0.9272388059701493,
+        "late_rate": 0.005736823234134099,
+        "lateness_p95": 2689,
+        "missort_rate": 0.0,
+        "on_time_rate_express": 0.9461358313817331,
+        "on_time_rate_standard": 0.9204064352243861,
+        "refused_rate": 0.06050263729444617,
+        "throughput_per_hour": 2735.0,
+        "undelivered_rate": 0.0
+      },
+      "scenario_id": "S-dev-surge-001",
+      "scenario_sha256": "87a38741377ac0b65274bc0152700094966487095b6e5a0d3966164dac4933e1",
+      "status": "OK",
+      "success": false,
+      "validator_errors": []
+    }
+  ]
+}

@@ -25,7 +25,7 @@ export function KeyMoments({ story }: { story: Story }) {
   };
   return (
     <aside className="s-moments" data-testid="key-moments">
-      <h5>{STR.keyMoments}</h5>
+      <h2>{STR.keyMoments}</h2>
       {story.moments.map((m, i) => (
         <button
           key={m.key}
@@ -37,6 +37,7 @@ export function KeyMoments({ story }: { story: Story }) {
           data-t={m.seekTo}
           data-minute={minuteOf(m.seekTo)}
           data-selection={m.selection ? `${m.selection.kind}:${m.selection.id}` : ''}
+          aria-current={i === active ? 'time' : undefined}
           title={STR.jumpHint}
           onClick={() => jump(m)}
         >

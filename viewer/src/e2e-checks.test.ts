@@ -9,6 +9,33 @@ import { fixturesDir, tempDir } from './replay/test-util';
 // The browser harness's comparison helpers are plain functions: their negative cases are tested here, without a browser.
 // @ts-expect-error plain ES module without types (tests are not type-checked)
 import * as gaps from '../e2e/shell-gaps.mjs';
+// @ts-expect-error plain ES module without types (tests are not type-checked)
+import { recordedFacts } from '../e2e/scene-check.mjs';
+
+describe('recording the first safety incident', () => {
+  function facts(ticks: { t: number; vio: [string, number, string][] }[]) {
+    const dir = tempDir('cb-video-');
+    try {
+      const file = path.join(dir, 'shift.cbr.jsonl.gz');
+      const lines = ticks.map(tick => JSON.stringify({ type: 'tick', ev: [], ...tick }));
+      writeFileSync(file, gzipSync(lines.join('\n') + '\n'));
+      return recordedFacts(file);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+  it('takes the tick and parcel together from the first S1 event in a replacement replay', () => {
+    const result = facts([
+      { t: 17, vio: [] },
+      { t: 18, vio: [['S1_HAZMAT_ZONE', 81, 'SX2'], ['S1_HAZMAT_ZONE', 12, 'SX3']] },
+      { t: 22, vio: [['S1_HAZMAT_ZONE', 92, 'SX1']] },
+    ]);
+    expect(result).toEqual({ firstS1: 18, firstS1Item: 81, lockouts: 0 });
+  });
+  it('leaves both fields empty when there is no safety incident', () => {
+    expect(facts([{ t: 49, vio: [] }])).toEqual({ firstS1: null, firstS1Item: null, lockouts: 0 });
+  });
+});
 
 // Naive demo replay numbers as the independent scorer reports them (test-fixtures/scorer-results.json).
 const result = {

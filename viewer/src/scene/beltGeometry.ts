@@ -76,24 +76,53 @@ export function beltSections(seg: SegmentGeometry) {
   });
 }
 
-export function buildBeltGeometry(segments: Iterable<SegmentGeometry>) {
+/** Clip only the guard rails. The rubber surface, deck, slot UVs and replay path stay intact. */
+function railSections(sections: ReturnType<typeof beltSections>, ends?: [number, number]) {
+  if (!ends || (!ends[0] && !ends[1]) || sections.length < 2) return sections;
+  const [start, trim] = ends;
+  const end = sections[sections.length - 1]!.d - trim;
+  if (end - start < 0.01) return [];
+  const at = (d: number) => {
+    const next = sections.findIndex((s) => s.d >= d);
+    const b = sections[next]!;
+    if (b.d === d) return b;
+    const a = sections[next - 1]!;
+    const t = (d - a.d) / (b.d - a.d);
+    const lerp = (u: Vec3, v: Vec3): Vec3 => [
+      u[0] + (v[0] - u[0]) * t,
+      u[1] + (v[1] - u[1]) * t,
+      u[2] + (v[2] - u[2]) * t,
+    ];
+    return { d, p: lerp(a.p, b.p), normal: lerp(a.normal, b.normal) };
+  };
+  return [at(start), ...sections.filter((s) => s.d > start && s.d < end), at(end)];
+}
+
+export function buildBeltGeometry(
+  segments: Iterable<SegmentGeometry>,
+  openings?: ReadonlyMap<string, [number, number]>,
+) {
   const positions: number[] = [],
     uv: number[] = [],
     slotSizes: number[] = [];
   const framePositions: number[] = [],
+    frameUv: number[] = [],
+    faceWidths: number[] = [],
     colors: number[] = [];
   const ranges: BeltRange[] = [];
-  const deck = new THREE.Color("#293c48"),
-    rail = new THREE.Color("#778e98");
+  const deck = new THREE.Color("#334857"),
+    rail = new THREE.Color("#9daeb6");
   const triangle = (target: number[], a: Vec3, b: Vec3, c: Vec3) =>
     target.push(...a, ...b, ...c);
   for (const seg of segments) {
-    const sections = beltSections(seg);
+    const deckSections = beltSections(seg);
+    const rails = railSections(deckSections, openings?.get(seg.id));
+    let sections = deckSections;
     const start = positions.length / 3,
       frameStart = framePositions.length / 3;
     const at = (i: number, offset: number, y: number): Vec3 => {
       const { p, normal } = sections[i]!;
-      return [p[0] + normal[0] * offset, y, p[2] + normal[2] * offset];
+      return [p[0] + normal[0] * offset, p[1] + y, p[2] + normal[2] * offset];
     };
     for (let i = 1; i < sections.length; i++) {
       // Identical cross sections at shared points close both the inner and outer corner.
@@ -114,10 +143,18 @@ export function buildBeltGeometry(segments: Iterable<SegmentGeometry>) {
       [-0.975, -0.845, 0.86, 1.1, rail],
       [0.845, 0.975, 0.86, 1.1, rail],
     ] as const) {
-      const quad = (a: Vec3, b: Vec3, c: Vec3, d: Vec3) => {
+      sections = color === rail ? rails : deckSections;
+      const quad = (a: Vec3, b: Vec3, c: Vec3, d: Vec3, from: number, to: number, width: number, acrossFirst: boolean) => {
         triangle(framePositions, a, c, b);
         triangle(framePositions, a, d, c);
-        for (let v = 0; v < 6; v++) colors.push(color.r, color.g, color.b);
+        // The winding alternates between horizontal and vertical faces. Keep U along the belt.
+        const u = acrossFirst ? from : to, v = acrossFirst ? width : 0;
+        const r = acrossFirst ? to : from, s = acrossFirst ? 0 : width;
+        frameUv.push(from, 0, to, width, u, v, from, 0, r, s, to, width);
+        for (let k = 0; k < 6; k++) {
+          colors.push(color.r, color.g, color.b);
+          faceWidths.push(width);
+        }
       };
       for (let i = 1; i < sections.length; i++) {
         const a = at(i - 1, left, bottom),
@@ -128,12 +165,14 @@ export function buildBeltGeometry(segments: Iterable<SegmentGeometry>) {
           f = at(i, right, bottom);
         const g = at(i, right, top),
           h = at(i, left, top);
-        quad(d, c, g, h);
-        quad(a, e, f, b);
-        quad(a, d, h, e);
-        quad(b, f, g, c);
-        if (i === 1) quad(a, b, c, d);
-        if (i === sections.length - 1) quad(e, h, g, f);
+        const from = sections[i - 1]!.d, to = sections[i]!.d;
+        const w = right - left, height = top - bottom;
+        quad(d, c, g, h, from, to, w, true);
+        quad(a, e, f, b, from, to, w, false);
+        quad(a, d, h, e, from, to, height, true);
+        quad(b, f, g, c, from, to, height, false);
+        if (i === 1) quad(a, b, c, d, 0, w, height, false);
+        if (i === sections.length - 1) quad(e, h, g, f, 0, w, height, true);
       }
     }
     ranges.push({
@@ -173,6 +212,8 @@ export function buildBeltGeometry(segments: Iterable<SegmentGeometry>) {
     new THREE.Float32BufferAttribute(framePositions, 3),
   );
   frame.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  frame.setAttribute("uv", new THREE.Float32BufferAttribute(frameUv, 2));
+  frame.setAttribute("faceWidth", new THREE.Float32BufferAttribute(faceWidths, 1));
   frame.computeVertexNormals();
   return { surface, frame, ranges };
 }

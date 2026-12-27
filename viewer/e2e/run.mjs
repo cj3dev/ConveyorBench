@@ -131,12 +131,16 @@ try {
   // The built viewer carries a Content-Security-Policy without 'unsafe-eval', and Playwright's waitForFunction evaluates
   // its predicate with eval: this harness bypasses the policy. e2e/trust-csp.mjs runs the pages under the policy.
   const context = await browser.newContext({ viewport: { width: 1360, height: 860 }, deviceScaleFactor: 1, bypassCSP: true });
-  const page = await context.newPage();
   const pageErrors = [];
-  page.on('pageerror', (e) => pageErrors.push(String(e)));
-  page.on('console', (m) => {
-    if (m.type() === 'error') pageErrors.push(`console.error: ${m.text()}`);
-  });
+  const openPage = async () => {
+    const page = await context.newPage();
+    page.on('pageerror', (e) => pageErrors.push(String(e)));
+    page.on('console', (m) => {
+      if (m.type() === 'error') pageErrors.push(`console.error: ${m.text()}`);
+    });
+    return page;
+  };
+  const page = await openPage();
 
   if (!process.env.SCENE_ONLY && !process.env.VIDEO_ONLY) {
   // --- Small fixture -------------------------------------------------------------------------
@@ -284,6 +288,10 @@ try {
     if (!process.env.VIDEO_ONLY && !process.env.PERF_ONLY) {
       const { checkGalleryPictures } = await import('./gallery-pictures.mjs');
       await checkGalleryPictures({ browser, base, root, check, results });
+      const { checkGraphics } = await import('./graphics.mjs');
+      // Recording closes the scene page. A new tab also gives the preferences test a fresh session.
+      if (!page.isClosed()) await page.close();
+      await checkGraphics({ page: await openPage(), base, check, results, shot });
     }
   }
 

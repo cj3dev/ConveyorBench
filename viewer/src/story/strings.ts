@@ -15,6 +15,11 @@ export const STR = {
   expertView: 'Expert view',
   simpleView: 'Simple view',
   keyMoments: 'Key moments',
+  shiftResults: 'Shift results',
+  allGoals: 'All 6 goals',
+  highlights: 'Highlights',
+  hideDetails: 'Hide results and key moments',
+  showDetails: 'Show results and key moments',
   loading: 'Opening the run…',
   cannotOpen: 'This run could not be opened',
   nothingOpen: 'No run open',
@@ -79,8 +84,8 @@ export const STR = {
 
 /** Every fixed string of the gallery (the list of runs). */
 export const GALLERY = {
-  title: 'Watch programs run a parcel plant',
-  intro: 'Each run is one program running SortHub, a simulated parcel-sorting plant, for one shift. Pick a run to watch it in 3D.',
+  title: 'Replay gallery',
+  intro: 'Watch different programs run SortHub, a parcel-sorting plant, through one simulated shift.',
   /** What opening a listed run checks, and what it does not. Drawn beside a neutral dot, not a check mark. */
   checked: 'A run opened from this list is compared byte for byte with the file this gallery lists. A file you open yourself is compared with nothing.',
   dropHint: 'or drop a replay file anywhere on this page',

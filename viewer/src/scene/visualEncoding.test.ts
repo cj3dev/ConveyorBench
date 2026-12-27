@@ -77,5 +77,8 @@ describe('simple-mode plant labels', () => {
   it('shows only destination ids in simple mode', () => {
     const shown = labels.map(l => labelForMode(l, 'simple')).filter(Boolean);
     expect(new Set(shown)).toEqual(new Set(replay.header.destinations.map(d => d.id)));
+    const chutes = replay.header.layout.nodes.filter(n => n.kind === 'CHUTE');
+    expect(shown).toHaveLength(chutes.length);
+    expect(labels.filter(l => l.simpleText).every(l => l.location === true)).toBe(true);
   });
 });

@@ -1,6 +1,6 @@
 import * as THREE from "three";
 let software: boolean | undefined;
-/** MSAA is enabled on hardware GPUs; software rasterizers keep full DPR without MSAA. */
+/** Hardware GPUs get MSAA. The user's quality setting controls the drawing buffer separately. */
 export function isSoftwareRenderer() {
   if (software !== undefined) return software;
   const probe = document.createElement("canvas");

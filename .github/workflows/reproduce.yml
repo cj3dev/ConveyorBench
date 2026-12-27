@@ -1,0 +1,75 @@
+name: Public practice reproduction
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/reproduce.yml"
+      - "docker/controller-py312/**"
+      - "packages/**"
+      - "scenarios/dev/**"
+      - "tools/validity/protocols/validity-3.json"
+      - "uv.lock"
+      - "pyproject.toml"
+  push:
+    branches: [main, pre-stage]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    name: Build one controller image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: build
+        name: Build the public SDK and record its image ID
+        run: |
+          tag=conveyorbench/controller-py312:reproduction
+          docker/controller-py312/build.sh "$tag"
+          echo "digest=$(docker image inspect --format '{{.Id}}' "$tag")" >> "$GITHUB_OUTPUT"
+          docker image save "$tag" --output "$RUNNER_TEMP/controller.tar"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: public-controller
+          path: ${{ runner.temp }}/controller.tar
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 1
+
+  check:
+    name: Reproduce six results on runner ${{ matrix.host }}
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --all-packages --python 3.12
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: public-controller
+          path: ${{ runner.temp }}
+      - name: Require the same image, scores and trace fingerprints
+        env:
+          CB_EVAL_IMAGE: ${{ needs.image.outputs.digest }}
+          CB_REQUIRE_DOCKER: "1"
+        run: |
+          docker image load --input "$RUNNER_TEMP/controller.tar"
+          test "$(docker image inspect --format '{{.Id}}' conveyorbench/controller-py312:reproduction)" = "$CB_EVAL_IMAGE"
+          uv run --frozen pytest -s -v packages/cb-eval/tests/test_public_reproduction.py

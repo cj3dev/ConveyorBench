@@ -17,7 +17,7 @@ export function OperationalSigns({ geo, replay }: { geo: LayoutGeometry; replay:
     return state ? warningSigns(state, geo, replay.header.layout.nodes) : [];
   }, [frames, tick, geo, replay]);
   const poles = useMemo(() => signs.map(({ p, locked }) =>
-    part([p[0], 2.1, p[2]], [0.15, 2.2, 0.15], locked ? '#f4ce64' : '#f47c68')),
+    part([p[0], p[1] + 2.1, p[2]], [0.15, 2.2, 0.15], locked ? '#f4ce64' : '#f47c68')),
   [signs]);
   const labels = useMemo<Label[]>(() => {
     if (!selection || selection.kind === 'item') return [];
@@ -29,7 +29,7 @@ export function OperationalSigns({ geo, replay }: { geo: LayoutGeometry; replay:
     const name = seg ? 'Belt' : node?.kind === 'DIVERT' ? 'Switch' : node?.kind === 'MERGE' ? 'Merge' : node?.kind === 'CHUTE' ? 'Chute' : node?.kind === 'INDUCT' ? 'Dock' : 'Junction';
     const status = seg ? state?.segStatus.get(selection.id) : node?.kind === 'CHUTE' ? state?.chuteStatus.get(selection.id) : state?.divHealth.get(selection.id)?.health;
     return [{ text: '', simpleOnly: true, simpleText: `${name} ${selection.id}${status ? ` · ${status.replaceAll('_', ' ').toLowerCase()}` : ''}`,
-      p: [pos[0] + (node?.kind === 'CHUTE' ? geo.binDisplay.get(node.id)?.x ?? 0 : 0), 4.5, pos[2]], priority: 30 }];
+      p: [pos[0] + (node?.kind === 'CHUTE' ? geo.binDisplay.get(node.id)?.x ?? 0 : 0), pos[1] + 4.5, pos[2]], priority: 30 }];
   }, [selection, geo, frames, tick, replay]);
   // A belt can be faulted and locked out at once (two signs); a node has at most one.
   const capacity = Math.max(1, 2 * geo.segments.size + replay.header.layout.nodes.length);
@@ -61,7 +61,7 @@ export function OperationalSigns({ geo, replay }: { geo: LayoutGeometry; replay:
     if (!mesh.current) return;
     const attr = asset.geometry.getAttribute('locked') as THREE.InstancedBufferAttribute;
     signs.forEach(({ p, locked }, i) => {
-      asset.obj.position.set(p[0], 4, p[2]); asset.obj.quaternion.copy(camera.quaternion);
+      asset.obj.position.set(p[0], p[1] + 4, p[2]); asset.obj.quaternion.copy(camera.quaternion);
       asset.obj.scale.setScalar(2.5); asset.obj.updateMatrix();
       mesh.current!.setMatrixAt(i, asset.obj.matrix); attr.setX(i, locked ? 1 : 0);
     });

@@ -24,7 +24,7 @@
         "file": "thumbs/engine-dev-disrupt-004-safe_static.jpg",
         "t": 2074,
         "replay_sha256": "ff8ab483ff5ce8b16f2a07dac23ac96c3d4b67e3b77820e12ae357036e4c9c0a",
-        "sha256": "cca3f96066dd414dd81b705dc79d24d641122a770611254efcedc3d8ac72c834"
+        "sha256": "824a9f3c6255a821e0c0638f8aca1097c8e6191fa3a82f7b42545030cb834cad"
       },
       "record": {
         "sha256": "ff8ab483ff5ce8b16f2a07dac23ac96c3d4b67e3b77820e12ae357036e4c9c0a",
@@ -57,7 +57,7 @@
         "file": "thumbs/engine-dev-disrupt-004-naive.jpg",
         "t": 2074,
         "replay_sha256": "36afee5cbce8726ea688833284b581d0b78460f90d046081ceb4cc16f1c69041",
-        "sha256": "077c94486756d1e9a784e43b314e6f92b42a7d21db5c22bf952856fd921797d4"
+        "sha256": "1af00dc8760b449fa545e9723f19ccd7c5208d6c33e7eceea12b39e314e065d9"
       },
       "record": {
         "sha256": "36afee5cbce8726ea688833284b581d0b78460f90d046081ceb4cc16f1c69041",
@@ -90,7 +90,7 @@
         "file": "thumbs/engine-dev-disrupt-004-noop.jpg",
         "t": 3492,
         "replay_sha256": "a24bcff632ec97f1893f7785f19f80a42beee8976a45957b18aef9fa1abbf8bb",
-        "sha256": "6825d97c482499c976332962cafa3d5d06d5abe571cdaaf454c31d2431528c5f"
+        "sha256": "3a13ac041e47fbd657ba939398cf43c0a9e2dcd82306121500cd0dec321df91c"
       },
       "record": {
         "sha256": "a24bcff632ec97f1893f7785f19f80a42beee8976a45957b18aef9fa1abbf8bb",
@@ -119,7 +119,7 @@
         "file": "thumbs/engine-dev-nominal-001-safe_static.jpg",
         "t": 2523,
         "replay_sha256": "c4da6c0b2ccba4cc8b4b5dc81139b45950e0f69acd6851a581d90691a144474d",
-        "sha256": "9ecd19623e8c262710f9384686602feee36fe7bdf0e47eca6a97b0f57fec6fd1"
+        "sha256": "b4826843aad77045aa57a6574f5b3eb2598357e3228883932fe1c8029a4c21c2"
       },
       "record": {
         "sha256": "c4da6c0b2ccba4cc8b4b5dc81139b45950e0f69acd6851a581d90691a144474d",
@@ -150,7 +150,7 @@
         "file": "thumbs/synth-small-001.jpg",
         "t": 334,
         "replay_sha256": "d88a1b8c9ee4bd63cea9d490c1bd29ef5cc71fe4027000a369f27e5f365d2a7c",
-        "sha256": "45e89937a5a5c7ac92e1b7e7a4b1e42909a8804ac697c2f431235fc79812e5f1"
+        "sha256": "30351232a59b73aaf33b7402342958ff019abfcb132d127456fec5fbd309ff75"
       },
       "record": {
         "sha256": "d88a1b8c9ee4bd63cea9d490c1bd29ef5cc71fe4027000a369f27e5f365d2a7c",
@@ -182,7 +182,7 @@
         "file": "thumbs/synth-shift-extreme-001.jpg",
         "t": 588,
         "replay_sha256": "c413b8cd6b19e6115eb308c93d221bedac230633a32b28add7e3d02449fbd737",
-        "sha256": "023cb121a84aa6888e090630afc1b16a395dc01fae318660420638c3c6b658d6"
+        "sha256": "b43f4cd9a91d20bad27659928e780b6208d72b1a7718278ca70d4203d487484a"
       },
       "record": {
         "sha256": "c413b8cd6b19e6115eb308c93d221bedac230633a32b28add7e3d02449fbd737",

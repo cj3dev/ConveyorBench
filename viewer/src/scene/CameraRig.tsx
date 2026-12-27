@@ -75,7 +75,7 @@ export function CameraRig({
   }, [view, mode, selection, revision, camera, gl, invalidate]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement)?.closest("input,textarea,select")) return;
+      if ((e.target as HTMLElement)?.closest("input,textarea,select,.graphics:has(.graphics-panel)")) return;
       const c = controls.current;
       if (!c) return;
       if (e.shiftKey && e.key.startsWith("Arrow")) {
@@ -155,7 +155,7 @@ export function CameraRig({
     const width = geo.bounds.max[0] - geo.bounds.min[0] + 19;
     const depth = geo.bounds.max[2] - geo.bounds.min[2] + 23;
     const span = focused
-      ? 25
+      ? 20
       : Math.max(width / aspect, depth * 0.87 + width * 0.12) * 1.15;
     const alpha = reduced ? 1 : 1 - Math.exp(-dt * 7);
     let zoomSettled = true;
@@ -180,9 +180,9 @@ export function CameraRig({
     } else {
       const distance = span / (2 * Math.tan((38 * Math.PI) / 360));
       tmp.position.copy(tmp.target);
-      tmp.position.x += distance * 0.12;
-      tmp.position.y += distance * 0.78;
-      tmp.position.z += distance * 0.68;
+      tmp.position.x += distance * (focused ? 0.34 : 0.095);
+      tmp.position.y += distance * (focused ? 0.65 : 0.86);
+      tmp.position.z += distance * (focused ? 0.72 : 0.62);
     }
     c.target.lerp(tmp.target, alpha);
     camera.position.lerp(tmp.position, alpha);
